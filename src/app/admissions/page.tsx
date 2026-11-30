@@ -44,8 +44,8 @@ export default function AdmissionsPage() {
     const baseData = TRACK_PRICING[programTrack] || TRACK_PRICING["cpl_me_ir"];
     let baseTotal = baseData.total;
     let flightCost = baseData.flight;
-    let simCost = baseData.sim;
-    let groundCost = baseData.ground;
+    const simCost = baseData.sim;
+    const groundCost = baseData.ground;
     let housingCost = baseData.housing;
     let addonCost = 0;
 

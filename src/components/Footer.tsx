@@ -2,166 +2,162 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-surface-container-low mt-space-xl pt-space-xl pb-space-lg shadow-[0_-1px_12px_rgba(23,36,59,0.02)] border-t border-surface-container">
-      <div className="max-w-7xl mx-auto px-gutter-mobile lg:px-gutter">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter mb-space-xl">
+    <footer className="w-full bg-[#070e1c] text-[#dcdad1] mt-24 border-t border-primary/20 relative overflow-hidden">
+      {/* Subtle luxury glow effect */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-secondary/5 blur-3xl pointer-events-none rounded-full"></div>
+
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 pt-16 pb-12 relative z-10">
+        {/* Top Feature Banner */}
+        <div className="bg-gradient-to-r from-[#0d182e] via-[#111f3b] to-[#0d182e] border border-secondary/25 rounded-2xl p-8 mb-16 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="flex flex-col text-center md:text-left">
+            <span className="text-secondary text-xs uppercase tracking-widest font-bold mb-1">
+              Admissions Open • 2025–2026 Cohorts
+            </span>
+            <h3 className="font-headline-md text-2xl lg:text-3xl text-white font-normal">
+              Ready to take command of the sky?
+            </h3>
+            <p className="text-sm text-[#a5aab8] mt-1 max-w-xl">
+              Accelerate your journey from zero hours to airline commercial pilot with dual-base coastal training in the Philippines.
+            </p>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/admissions"
+              className="px-6 py-3 rounded-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+            >
+              Calculate Tuition
+            </Link>
+            <Link
+              href="/campus-life"
+              className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-semibold tracking-wider transition-all duration-300 border border-white/10"
+            >
+              Explore Campus
+            </Link>
+          </div>
+        </div>
+
+        {/* 4 Main Footer Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand Info */}
-          <div className="lg:col-span-4 flex flex-col gap-space-md">
-            <div className="flex items-center gap-space-sm">
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            <Link href="/" className="flex items-center gap-3">
               <img
-                alt="IP Aviation Solutions Logo"
-                className="h-8 w-auto object-contain"
+                alt="IP Aviation Logo"
+                className="h-8 w-auto object-contain brightness-110"
                 src="https://lh3.googleusercontent.com/aida/ALJJyrABR1bpNhbST3BbWlBcOu8SIYesvxjOC_hFmfHR9nOgnqW0Gj18CWhqxpZTz2WjDtwHwcqqUNXczEw4h10uMWZK8zPjs5xXiLYwu59x50F76P8D--HpkfD1yts5hdCnybM-TELUPDn9mJBhZfiJQK6sQu5WM2SuBh_ylNIHjHVT6TsD_5wRJjY3yqsLHVWIP-oKtiIPrQIZDh87VS-859GuxrTLHH_S1spRpnNZ6kQZ"
               />
-              <span className="font-title-md text-title-md tracking-tight text-primary font-semibold">
-                IP AVIATION SOLUTIONS
+              <span className="font-headline-sm text-lg font-bold text-white tracking-wider">
+                IP AVIATION
               </span>
-            </div>
-            <p className="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
-              Premier aviation training academy developing elite flight officers for international air carriers. Precision Swiss instructional philosophy paired with world-class tropical flight environments.
+            </Link>
+            <p className="text-sm text-[#9aa0b0] leading-relaxed">
+              Premier flight training academy developing world-class commercial pilots. European-standard flight syllabus with dual runway environments in the Philippines.
             </p>
-            <div className="flex flex-wrap gap-space-xs mt-space-xs">
-              <span className="px-space-sm py-1 rounded bg-surface-container text-secondary font-label-caps text-label-caps">
+            <div className="flex flex-wrap gap-2 pt-2">
+              <span className="px-3 py-1 rounded-full bg-white/5 text-secondary text-[11px] font-semibold tracking-wide border border-secondary/20">
                 CAAP ATO #120-21
               </span>
-              <span className="px-space-sm py-1 rounded bg-surface-container text-secondary font-label-caps text-label-caps">
-                ICAO Standards
+              <span className="px-3 py-1 rounded-full bg-white/5 text-secondary text-[11px] font-semibold tracking-wide border border-secondary/20">
+                ICAO Certified
               </span>
-              <span className="px-space-sm py-1 rounded bg-surface-container text-secondary font-label-caps text-label-caps">
+              <span className="px-3 py-1 rounded-full bg-white/5 text-secondary text-[11px] font-semibold tracking-wide border border-secondary/20">
                 DGCA Aligned
               </span>
             </div>
           </div>
 
-          {/* Operational Bases */}
-          <div className="lg:col-span-3 flex flex-col gap-space-sm">
-            <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase font-semibold">
-              Flight Operational Bases
+          {/* Quick Links */}
+          <div className="lg:col-span-2 flex flex-col gap-3">
+            <span className="text-white text-xs uppercase tracking-widest font-bold">
+              Navigation
             </span>
-            <div className="flex flex-col gap-space-xs">
-              <span className="font-title-md text-body-md text-on-surface font-medium">
-                Laoag International (RPLC)
-              </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
-                Ilocos Norte, Northern Flight Operations Center
-              </span>
-            </div>
-            <div className="flex flex-col gap-space-xs mt-space-xs">
-              <span className="font-title-md text-body-md text-on-surface font-medium">
-                Mamburao Airport (RPUM)
-              </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
-                Occidental Mindoro, Primary Flight Base
-              </span>
-            </div>
-            <div className="flex flex-col gap-space-xs mt-space-xs">
-              <span className="font-title-md text-body-md text-on-surface font-medium">
-                International Liaison Office
-              </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
-                New Delhi, India Admissions & DGCA Advisory
-              </span>
-            </div>
-          </div>
-
-          {/* Curricula Links */}
-          <div className="lg:col-span-2 flex flex-col gap-space-sm">
-            <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase font-semibold">
-              Curricula
-            </span>
-            <div className="flex flex-col gap-space-xs">
-              <Link
-                className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                href="/#programmes"
-              >
-                Private Pilot License (PPL)
+            <div className="flex flex-col gap-2 text-sm text-[#9aa0b0]">
+              <Link href="/" className="hover:text-white transition-colors">
+                Home
               </Link>
-              <Link
-                className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                href="/#programmes"
-              >
-                Commercial Pilot (CPL)
+              <Link href="/#programmes" className="hover:text-white transition-colors">
+                Programmes
               </Link>
-              <Link
-                className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                href="/#programmes"
-              >
-                Instrument Rating (IR)
+              <Link href="/#fleet" className="hover:text-white transition-colors">
+                Fleet & Glass Cockpits
               </Link>
-              <Link
-                className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                href="/#programmes"
-              >
-                Multi-Engine Rating (MER)
+              <Link href="/campus-life" className="hover:text-white transition-colors">
+                Campus & Housing
               </Link>
-              <Link
-                className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                href="/admissions"
-              >
-                India DGCA Conversion
+              <Link href="/routes" className="hover:text-white transition-colors">
+                Flight Routes & Airspace
               </Link>
-              <Link
-                className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                href="/routes"
-              >
-                Archipelago Airspace Map
+              <Link href="/admissions" className="hover:text-white transition-colors">
+                Tuition Estimator
               </Link>
             </div>
           </div>
 
-          {/* Admissions Direct Line */}
-          <div className="lg:col-span-3 flex flex-col gap-space-sm">
-            <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase font-semibold">
-              Admissions & Direct Line
+          {/* Aerodromes & Bases */}
+          <div className="lg:col-span-3 flex flex-col gap-3">
+            <span className="text-white text-xs uppercase tracking-widest font-bold">
+              Operational Bases
             </span>
-            <div className="flex flex-col gap-space-xs">
-              <span className="font-title-md text-body-md text-on-surface font-medium">
-                +63 (2) 8800 2345
-              </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
-                admissions@ipaviation.com
-              </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
-                Mon - Fri: 08:00 - 18:00 PHT
-              </span>
+            <div className="flex flex-col gap-3 text-sm">
+              <div className="flex flex-col">
+                <span className="text-white font-medium">Laoag International (RPLC)</span>
+                <span className="text-xs text-[#8c92a4]">2,784m ILS Runway • Commercial ATC Hub</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-white font-medium">Mamburao Coastal (RPUM)</span>
+                <span className="text-xs text-[#8c92a4]">1,400m Seaside Strip • 320+ Clear Flying Days</span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-white font-medium">Delhi Admissions Liaison</span>
+                <span className="text-xs text-[#8c92a4]">DGCA Conversion & Pre-Induction Desk</span>
+              </div>
             </div>
-            <div className="mt-space-sm">
-              <Link
-                className="inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md text-label-md transition-colors"
-                href="/admissions"
-              >
-                Candidate Portal Access
-              </Link>
+          </div>
+
+          {/* Direct Support */}
+          <div className="lg:col-span-3 flex flex-col gap-3">
+            <span className="text-white text-xs uppercase tracking-widest font-bold">
+              Contact Desk
+            </span>
+            <div className="flex flex-col gap-2 text-sm text-[#9aa0b0]">
+              <div className="flex items-center gap-2 text-white font-medium">
+                <span className="material-symbols-outlined text-secondary text-[18px]">
+                  call
+                </span>
+                <span>+63 (2) 8800 2345</span>
+              </div>
+              <div className="flex items-center gap-2 text-white font-medium">
+                <span className="material-symbols-outlined text-secondary text-[18px]">
+                  mail
+                </span>
+                <span>admissions@ipaviation.com</span>
+              </div>
+              <p className="text-xs text-[#8c92a4] pt-1">
+                Mon – Fri: 08:00 – 18:00 PHT (Philippine Time)
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/admissions"
+                  className="inline-flex items-center gap-1.5 text-xs text-secondary hover:text-white font-semibold transition-colors"
+                >
+                  <span>Open Cadet Evaluation Portal</span>
+                  <span className="material-symbols-outlined text-[14px]">
+                    arrow_forward
+                  </span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright and Legals */}
-        <div className="pt-space-lg border-t border-surface-container flex flex-col md:flex-row items-center justify-between gap-space-md">
-          <p className="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left">
-            © 2025–2026 IP Aviation Solutions Inc. All rights reserved. Registered Civil Aviation Training Organization.
-          </p>
-          <div className="flex items-center gap-space-md">
-            <Link
-              className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-              href="/#contact"
-            >
-              Compliance & Privacy
-            </Link>
-            <span className="text-outline-variant">•</span>
-            <Link
-              className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-              href="/#contact"
-            >
-              Aviation Terms
-            </Link>
-            <span className="text-outline-variant">•</span>
-            <Link
-              className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
-              href="/#contact"
-            >
-              Safety Management System
-            </Link>
+        {/* Bottom Credits & Status */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7e8597]">
+          <p>© 2025–2026 IP Aviation Solutions Inc. All rights reserved.</p>
+          <div className="flex items-center gap-2 bg-white/5 px-3 py-1 rounded-full border border-white/10">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="text-white text-[11px] font-medium">
+              Flight Operations: Nominal • VFR CAVOK
+            </span>
           </div>
         </div>
       </div>

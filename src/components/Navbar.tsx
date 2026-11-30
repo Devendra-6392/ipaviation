@@ -2,22 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Exactly 4 clean, focused navbar items
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "About", href: "/#about" },
-    { label: "Training", href: "/#programmes" },
-    { label: "Fleet", href: "/#fleet" },
-    { label: "Locations", href: "/#locations" },
-    { label: "Routes & Airspace", href: "/routes" },
+    { label: "Training & Fleet", href: "/#programmes" },
     { label: "Campus Life", href: "/campus-life" },
-    { label: "Tuition Estimator", href: "/admissions" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Tuition & Admissions", href: "/admissions" },
   ];
 
   const isActive = (href: string) => {
@@ -27,46 +32,52 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-gutter-mobile lg:px-gutter pt-space-xs">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-space-md lg:px-space-lg h-20 bg-surface/90 backdrop-blur-xl shadow-[0_12px_32px_-12px_rgba(23,36,59,0.06)] rounded-lg transition-all border border-surface-container-highest/40">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
+        scrolled
+          ? "py-2 px-4 lg:px-8"
+          : "py-4 px-4 lg:px-8"
+      }`}
+    >
+      <div
+        className={`max-w-6xl mx-auto flex items-center justify-between px-6 transition-all duration-500 ease-out rounded-2xl ${
+          scrolled
+            ? "h-16 bg-surface/90 backdrop-blur-xl shadow-[0_10px_35px_-10px_rgba(2,14,37,0.12)] border border-primary/10"
+            : "h-20 bg-surface/80 backdrop-blur-md shadow-[0_4px_20px_-5px_rgba(2,14,37,0.05)] border border-primary/5"
+        }`}
+      >
         {/* Brand Logo & Name */}
-        <div className="flex items-center gap-space-md">
-          <Link className="flex items-center gap-space-sm group" href="/">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative overflow-hidden rounded-lg p-1 transition-transform duration-300 group-hover:scale-105">
             <img
-              alt="IP Aviation Solutions Logo"
-              className="h-8 w-auto object-contain transition-transform group-hover:scale-105"
+              alt="IP Aviation Solutions"
+              className="h-8 w-auto object-contain"
               src="https://lh3.googleusercontent.com/aida/ALJJyrABR1bpNhbST3BbWlBcOu8SIYesvxjOC_hFmfHR9nOgnqW0Gj18CWhqxpZTz2WjDtwHwcqqUNXczEw4h10uMWZK8zPjs5xXiLYwu59x50F76P8D--HpkfD1yts5hdCnybM-TELUPDn9mJBhZfiJQK6sQu5WM2SuBh_ylNIHjHVT6TsD_5wRJjY3yqsLHVWIP-oKtiIPrQIZDh87VS-859GuxrTLHH_S1spRpnNZ6kQZ"
             />
-            <span className="flex flex-col">
-              <span className="font-title-md text-title-md tracking-tight text-primary font-semibold">
-                IP AVIATION
-              </span>
-              <span className="font-label-caps text-label-caps text-secondary tracking-widest uppercase">
-                Academy Solutions
-              </span>
+          </div>
+          <div className="flex flex-col">
+            <span className="font-headline-sm text-base tracking-wider text-primary font-bold leading-tight group-hover:text-secondary transition-colors duration-300">
+              IP AVIATION
             </span>
-          </Link>
-          <div className="hidden 2xl:flex items-center pl-space-md">
-            <span className="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-caps text-label-caps">
-              <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
-              CAAP ATO No. 120-21 • +63 (2) 8800 2345
+            <span className="text-[10px] text-secondary font-semibold tracking-widest uppercase">
+              Flight Academy
             </span>
           </div>
-        </div>
+        </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-space-md lg:gap-space-lg">
+        {/* Desktop Navigation - EXACTLY 4 Options */}
+        <nav className="hidden md:flex items-center gap-1 bg-surface-container/60 p-1.5 rounded-full border border-surface-container-high/80">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <Link
                 key={link.label}
                 href={link.href}
-                className={
+                className={`relative px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ease-out ${
                   active
-                    ? "transition-colors text-primary font-semibold border-b-2 border-secondary pb-1 text-body-sm font-body-sm"
-                    : "font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors pb-1 border-b-2 border-transparent"
-                }
+                    ? "bg-primary text-on-primary shadow-sm scale-100"
+                    : "text-on-surface-variant hover:text-primary hover:bg-surface-container-high/70"
+                }`}
               >
                 {link.label}
               </Link>
@@ -74,62 +85,66 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Action Controls & Mobile Toggle */}
-        <div className="flex items-center gap-space-sm lg:gap-space-md">
+        {/* Right CTA Button & Mobile Toggle */}
+        <div className="flex items-center gap-3">
           <Link
             href="/admissions"
-            className="inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md tracking-wide shadow-sm hover:bg-primary-container hover:text-secondary-fixed transition-all"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
           >
-            Apply Now
-          </Link>
-
-          <Link
-            href="/admissions"
-            title="Candidate Portal"
-            className="w-8 h-8 rounded-full bg-primary flex items-center justify-center transition-transform hover:scale-105"
-          >
-            <span className="material-symbols-outlined text-on-primary text-[18px]">
-              person
+            <span>Apply Now</span>
+            <span className="material-symbols-outlined text-[15px] transition-transform duration-300 group-hover:translate-x-0.5">
+              arrow_forward
             </span>
           </Link>
 
-          {/* Mobile Menu Hamburger */}
+          {/* Mobile Menu Toggle Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors"
-            aria-label="Toggle Navigation Menu"
+            className="md:hidden w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors"
+            aria-label="Toggle Navigation"
           >
-            <span className="material-symbols-outlined text-[20px]">
+            <span className="material-symbols-outlined text-[22px] transition-transform duration-300">
               {mobileMenuOpen ? "close" : "menu"}
             </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="xl:hidden max-w-7xl mx-auto mt-2 p-space-md bg-surface/95 backdrop-blur-2xl rounded-xl shadow-xl border border-surface-container-highest flex flex-col gap-2">
+      {/* Mobile Drawer with Smooth Fade & Slide */}
+      <div
+        className={`md:hidden max-w-6xl mx-auto mt-2 transition-all duration-300 ease-out overflow-hidden ${
+          mobileMenuOpen
+            ? "max-h-96 opacity-100 scale-100"
+            : "max-h-0 opacity-0 scale-95 pointer-events-none"
+        }`}
+      >
+        <div className="p-4 bg-surface/95 backdrop-blur-2xl rounded-2xl shadow-xl border border-primary/10 flex flex-col gap-1.5">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`px-3 py-2 rounded-lg font-body-sm text-body-sm transition-colors ${
+              className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 isActive(link.href)
-                  ? "bg-primary text-on-primary font-semibold"
-                  : "text-on-surface-variant hover:bg-surface-container hover:text-primary"
+                  ? "bg-primary text-on-primary"
+                  : "text-on-surface hover:bg-surface-container"
               }`}
             >
               {link.label}
             </Link>
           ))}
-          <div className="pt-2 border-t border-surface-container text-xs text-secondary font-label-caps flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-secondary"></span>
-            CAAP ATO No. 120-21 • +63 (2) 8800 2345
+          <div className="pt-2 mt-1 border-t border-surface-container">
+            <Link
+              href="/admissions"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-secondary text-on-primary text-xs font-bold uppercase tracking-wider shadow-sm"
+            >
+              Apply for Cadet Batch 2025
+            </Link>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

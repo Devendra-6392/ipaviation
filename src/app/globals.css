@@ -120,3 +120,20 @@ html, body {
 .font-body-lg, .font-body-md, .font-body-sm, .font-title-lg, .font-title-md, .font-label-md, .font-label-caps {
   font-family: "Manrope", sans-serif;
 }
+
+
+/* Fade-in animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
