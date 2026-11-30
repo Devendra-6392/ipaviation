@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 
 const WAYPOINT_DESCRIPTIONS: Record<string, string> = {
   RPLC: "Base 01: Laoag Int'l (RPLC) — Class D / ILS CAT I Active",
@@ -255,7 +254,7 @@ export default function RoutesPage() {
 <span className="material-symbols-outlined text-secondary text-[22px]">navigation</span>
 <div className="text-on-surface">
 <span className="font-label-caps text-label-caps text-secondary uppercase block">Selected Sector Fix</span>
-<span className="font-title-md text-title-md font-semibold text-primary" id="selected-fix-name">RPLC ➔ RPUM (Cross-Country Phase 3)</span>
+<span className="font-title-md text-title-md font-semibold text-primary" id="selected-fix-name">{getFixName()}RPLC ➔ RPUM (Cross-Country Phase 3)</span>
 </div>
 </div>
 <div className="text-right flex items-center gap-2">
