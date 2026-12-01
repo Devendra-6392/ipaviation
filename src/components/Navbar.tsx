@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const TELEMETRY_MESSAGES = [
-  "CAAP ATO NO. 120-21 • LAOAG RPLC",
-  "FLIGHT STATUS: NOMINAL • CAVOK",
-  "DGCA BATCH 2025 • ADMISSIONS OPEN",
-  "DUAL BASES • 320+ CLEAR FLYING DAYS",
+  "CAAP ACCREDITED • DGCA COMPLIANT",
+  "3 RUNWAY BASES: LAOAG • MAMBURAO • SUBIC BAY",
+  "9–12 MONTHS CPL + IR • 2,000+ GRADUATES",
+  "HOTLINE: +1 800-FLY-HIGH",
 ];
 
 export default function Navbar() {

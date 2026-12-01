@@ -46,12 +46,12 @@ export default function CampusLifePage() {
 <span className="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
 <span>Residential Sanctuary</span>
 <span className="text-outline-variant">•</span>
-<span>Laoag (RPLC) &amp; Mamburao (RPUM) Operational Bases</span>
+<span>Laoag (RPLI), Mamburao &amp; Subic Bay Bases</span>
 </div>
 <div className="flex items-center gap-space-md font-label-caps text-label-caps text-on-surface-variant">
-<span>CAAP ATO Sanctioned 120-21</span>
+<span>Air-Conditioned Student Rooms &amp; Lounge</span>
 <span className="text-outline-variant">/</span>
-<span className="text-primary font-semibold">100% On-Campus Boarding</span>
+<span className="text-primary font-semibold">Ocean-View Terrace</span>
 </div>
 </div>
 {/*  Main Editorial Headline Grid  */}

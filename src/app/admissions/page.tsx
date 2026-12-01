@@ -105,7 +105,7 @@ export default function AdmissionsPage() {
   };
 
   const openConsultModal = () => {
-    alert("Connecting to Admissions Consultation Calendar with Capt. V. Sharma (New Delhi / Manila Liaison Desk).");
+    alert("Connecting to Admissions Consultation with Capt. Sushant Sonuley (+91 996 093 6007 / captsushant@hotmail.com).");
   };
 
   const recalculateTuition = () => { };
@@ -472,7 +472,7 @@ export default function AdmissionsPage() {
                     </div>
                     <div>
                       <span className="font-title-lg text-body-sm font-semibold text-primary block">Need bespoke flight hour tailoring?</span>
-                      <span className="font-body-sm text-[12px] text-on-surface-variant">Speak with Capt. V. Sharma (Liaison Directorate)</span>
+                      <span className="font-body-sm text-[12px] text-on-surface-variant">Speak with Capt. Sushant Sonuley (+91 996 093 6007)</span>
                     </div>
                   </div>
                   <a className="text-secondary font-label-caps text-label-caps font-semibold underline hover:text-primary transition-colors" href="#application-intake">Consult</a>
@@ -558,6 +558,125 @@ export default function AdmissionsPage() {
                   <span className="material-symbols-outlined text-[16px]">check_circle</span>
                   9(f) Visa Concierge
                 </div>
+              </div>
+            </div>
+
+            {/* Official PDF Data: CPL + IR Package ($55,000 - $65,000) & 3-Instalment Schedule */}
+            <div className="bg-[#090e1a] text-white p-6 sm:p-8 rounded-2xl border border-[#020e25] flex flex-col gap-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/15 pb-6">
+                <div>
+                  <span className="text-[#e4a83b] text-xs font-bold uppercase tracking-widest block mb-1">
+                    Programme Investment • CPL + IR Training Package
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                    USD 55,000 – 65,000
+                  </h3>
+                  <p className="text-xs text-[#a5aab8] mt-1">
+                    Final fee confirmed in your written student agreement. No extra bank exchange charges via our strategic partner in India.
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl bg-[#e4a83b]/15 border border-[#e4a83b]/40 max-w-sm">
+                  <span className="text-[#e4a83b] text-xs font-bold uppercase tracking-wider block">
+                    Build Beyond CPL — USD 3,000 Discount
+                  </span>
+                  <p className="text-xs text-[#dcdad1] mt-1">
+                    Additional package available post-CPL: USD 3,000 discount for existing candidates who want to become a Flight Instructor (FI) or build flying hours.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b] block mb-3">
+                  3-Instalment Payment Schedule (50% / 25% / 25%)
+                </span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-xl bg-[#151b2b] border border-white/10">
+                    <span className="text-xs font-bold text-[#e4a83b] block">1. 50% Share</span>
+                    <div className="text-lg font-bold text-white my-1">USD 27,500 – 32,500</div>
+                    <p className="text-xs text-[#a5aab8]">At enrolment / programme commencement</p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#151b2b] border border-white/10">
+                    <span className="text-xs font-bold text-[#e4a83b] block">2. 25% Share</span>
+                    <div className="text-lg font-bold text-white my-1">USD 13,750 – 16,250</div>
+                    <p className="text-xs text-[#a5aab8]">At the mid-programme milestone</p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#151b2b] border border-white/10">
+                    <span className="text-xs font-bold text-[#e4a83b] block">3. 25% Share</span>
+                    <div className="text-lg font-bold text-white my-1">USD 13,750 – 16,250</div>
+                    <p className="text-xs text-[#a5aab8]">Before final training / completion, as agreed in writing</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Official PDF Data: India vs Philippines Comparison & Indian Office Benefits */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-[#d8d4ca] flex flex-col gap-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-1">
+                    India vs Philippines
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#020e25]">
+                    A Practical Comparison for CPL Students
+                  </h3>
+                </div>
+                <div className="overflow-x-auto">
+                  <div className="min-w-[460px] divide-y divide-[#eee8dd] text-xs">
+                    <div className="grid grid-cols-12 gap-3 py-2.5 font-bold uppercase text-[#020e25] bg-[#eee8dd]/60 px-3 rounded-lg">
+                      <div className="col-span-3">Factor</div>
+                      <div className="col-span-4">Training in India</div>
+                      <div className="col-span-5 text-[#b98222]">Training in Philippines</div>
+                    </div>
+                    <div className="grid grid-cols-12 gap-3 py-3 px-3">
+                      <div className="col-span-3 font-bold text-[#020e25]">Student demand</div>
+                      <div className="col-span-4 text-[#62615d]">High demand can create waiting lists and scheduling delays.</div>
+                      <div className="col-span-5 text-[#020e25] font-medium">Cadet-focused programmes offer structured small batches and dedicated instructors.</div>
+                    </div>
+                    <div className="grid grid-cols-12 gap-3 py-3 px-3">
+                      <div className="col-span-3 font-bold text-[#020e25]">Flying continuity</div>
+                      <div className="col-span-4 text-[#62615d]">Aircraft serviceability, instructor availability &amp; weather can interrupt.</div>
+                      <div className="col-span-5 text-[#020e25] font-medium">Favourable weather supports consistent flying days with well-maintained aircraft.</div>
+                    </div>
+                    <div className="grid grid-cols-12 gap-3 py-3 px-3">
+                      <div className="col-span-3 font-bold text-[#020e25]">Training duration</div>
+                      <div className="col-span-4 text-[#62615d]">Often 18–24 months; waiting lists can extend beyond 2 years.</div>
+                      <div className="col-span-5 text-[#020e25] font-medium">Full-time programmes target 9–12 / 10–14 months depending on progress.</div>
+                    </div>
+                    <div className="grid grid-cols-12 gap-3 py-3 px-3">
+                      <div className="col-span-3 font-bold text-[#020e25]">Living support</div>
+                      <div className="col-span-4 text-[#62615d]">Accommodation and support vary by school and location.</div>
+                      <div className="col-span-5 text-[#020e25] font-medium">Residential packages include hotel/resort rooms, food, shuttle &amp; student support.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 bg-[#fbe2c4] p-6 sm:p-8 rounded-2xl border border-[#020e25]/15 flex flex-col justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#795f20] block mb-1">
+                    Your India Connection
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#020e25] mb-3">
+                    Benefits of Our Indian Office
+                  </h3>
+                  <div className="space-y-3 text-xs text-[#4a3a28]">
+                    <div className="p-3 rounded-xl bg-white/80 border border-[#020e25]/10">
+                      <strong className="text-[#020e25] block">No Exchange Service Fees</strong>
+                      Documentation and fee transactions are assisted by our strategic partner in India — saving international transaction charges.
+                    </div>
+                    <div className="p-3 rounded-xl bg-white/80 border border-[#020e25]/10">
+                      <strong className="text-[#020e25] block">Smooth Documentation &amp; Admission</strong>
+                      Our Indian office ensures smooth documentation and consultation to confirm your admission.
+                    </div>
+                    <div className="p-3 rounded-xl bg-white/80 border border-[#020e25]/10">
+                      <strong className="text-[#020e25] block">DGCA Conversion Support</strong>
+                      After you return to India, we assist you with DGCA conversion and DGCA check rides so you get your Indian Pilot Licence.
+                    </div>
+                  </div>
+                </div>
+                <p className="text-xs font-bold italic text-[#020e25]">
+                  &ldquo;We are with you in India.&rdquo; — Optional Career Pathway: CPL+IR → Flight Instructor → Hour Building → ATPL
+                </p>
               </div>
             </div>
             {/*  5-Phase Admissions Timeline Graphic  */}

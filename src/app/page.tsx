@@ -4,82 +4,105 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 
 const TYPEWRITER_PHRASES = [
-  "More hours in the sky.",
-  "Faster to the flight deck.",
-  "Built for airline command.",
+  "Your journey to the cockpit begins here.",
+  "9–12 months from arrival to CPL.",
+  "CAAP Accredited & DGCA Compliant.",
 ];
 
 const DARK_HIGHLIGHTS = [
   {
     id: "alumni",
-    tag: "01 / GLOBAL REACH",
+    tag: "01 / PROVEN TRACK RECORD",
     stat: "2,000+",
-    title: "Alumni in Cockpits",
-    desc: "Graduated commercial & private pilots flying with major airlines across Asia and the Gulf.",
+    title: "Graduates Trained",
+    desc: "Graduates trained under our experienced leadership, advancing in aviation careers in the Philippines and internationally.",
   },
   {
     id: "laoag",
-    tag: "02 / NORTHERN BASE",
+    tag: "02 / NORTHERN LUZON (RPLI)",
     stat: "2,784 m",
-    title: "Laoag Int'l (RPLC)",
-    desc: "Full commercial ILS runway with Class D radar ATC for real airline-environment instrument training.",
+    title: "Laoag Int'l Airport",
+    desc: "Long 2,784-metre concrete runway with established ATC services and real-world international airport procedures.",
   },
   {
     id: "mamburao",
-    tag: "03 / COASTAL BASE",
-    stat: "320+ Days",
-    title: "Mamburao (RPUM)",
-    desc: "Uncongested seaside strip with zero holding delays—100% of engine time dedicated to flying.",
+    tag: "03 / OCCIDENTAL MINDORO",
+    stat: "Ocean-View",
+    title: "Mamburao Airport",
+    desc: "Less congested coastal runway ideal for circuit practice, cross-country flights, coastal navigation, and visual flying.",
   },
   {
-    id: "velocity",
-    tag: "04 / ACCREDITATION",
-    stat: "98% Pass",
-    title: "CAAP & DGCA Aligned",
-    desc: "ATO #120-21 certified fast-track 9–12 month CPL + IR syllabus with Delhi conversion liaison.",
+    id: "runways",
+    tag: "04 / 3 RUNWAY BASES",
+    stat: "9–12 Mos",
+    title: "Laoag · Mamburao · Subic Bay",
+    desc: "CPL course duration once you land in the Philippines — from arrival and documentation to CAAP certification.",
   },
 ];
 
 const JOURNEY_STEPS = [
   {
-    step: "STEP 01",
-    title: "Ground School & Evaluation.",
-    duration: "Months 1–2 • Manila / Laoag",
-    badge: "No prior hours required.",
+    step: "STAGE 01",
+    title: "Month 01 — Laoag Airport Training",
+    duration: "Days 1–30 • Laoag (RPLI)",
+    badge: "Key Outcome: Cadet cleared for flight training",
     summary:
-      "Clear your CAAP Class 1 aeromedical, complete navigation & meteorology theory, and train on ALSIM glass-cockpit simulators before your first engine start.",
+      "Airport arrival and reception, full administrative clearance, uniform fitting, and ground school induction.",
     bullets: [
-      "10+2 Physics & Maths verification & visa onboarding",
-      "Garmin G1000 procedural cockpit drills",
-      "Pre-flight weather & air law mastery",
+      "Day 1 airport arrival, reception & enrolment",
+      "Visa, Special Study Permit (SSP), NBI clearance & Student Pilot Licence (SPL)",
+      "Uniform fitting, ID issuance, ground school & PPL review begin",
+      "Radio-licence processing & Class 1 medical examinations initiated",
     ],
   },
   {
-    step: "STEP 02",
-    title: "Coastal Solo & Cross-Country.",
-    duration: "Months 3–7 • Mamburao (RPUM)",
-    badge: "Zero runway holding delays.",
+    step: "STAGE 02",
+    title: "Month 02–03 — Cross-Country Introduction",
+    duration: "Days 30–105 • Laoag (RPLI)",
+    badge: "Key Outcome: PPL theoretical & practical completed",
     summary:
-      "Transition to our uncongested Mindoro coastal strip for rapid circuit repetitions, historic first solo flight, and scenic 285 NM archipelago cross-country hops.",
+      "Complete PPL ground school, simulator orientation, solo/re-solo flights on Cessna 152, and initial Cessna 172 cross-country.",
     bullets: [
-      "45+ PPL foundation hours & solo checkride",
-      "Night flying & inter-island VFR pilotage",
-      "Dedicated 1:4 instructor-to-cadet mentorship",
+      "Finish PPL ground school & pass official school examination",
+      "5 hours dedicated simulator + 30 hours Cessna 152 (solo / re-solo)",
+      "10 hours Cessna 172 cross-country & PPL theoretical exam",
+      "10 hours C152/C172 review & final PPL checkride",
     ],
   },
   {
-    step: "STEP 03",
-    title: "Instrument Rating & Airline Prep.",
-    duration: "Months 8–12 • Laoag Int'l (RPLC)",
-    badge: "200-Hour CPL + ME + IR.",
+    step: "STAGE 03",
+    title: "Month 04–08 — Mamburao CPL / IR Training",
+    duration: "Days 105–225 • Mamburao Airport",
+    badge: "Key Outcome: CPL/IR, night & navigation proficiency",
     summary:
-      "Return to Laoag International Airport to master precision ILS approaches alongside commercial airliners, multi-engine Piper Seneca training, and DGCA conversion.",
+      "Transfer to Mamburao Training Airport for intensive CPL/IR flight hours, night flying, and 80 hours of cross-country navigation.",
     bullets: [
-      "ILS, VOR/DME & RNAV radar sequencing",
-      "Multi-Engine Rating (asymmetric thrust drills)",
-      "Airline simulator screening & Delhi DGCA filing",
+      "IR ground class review & 40 hours FAA-approved Redbird simulator",
+      "15 hours night flying & 80 hours cross-country/navigation on Cessna 172",
+      "Advanced commercial manoeuvres & tailored CPL/IR checkride prep",
     ],
   },
+  {
+    step: "STAGE 04",
+    title: "Month 09+ — Final CAAP Certification",
+    duration: "Advanced Packages • CAAP Exams",
+    badge: "Key Outcome: CPL/IR certification pathway completed",
+    summary:
+      "Complete final CPL ground-class review, sit official CAAP CPL/IR theoretical examinations, and pass the final CAAP checkride.",
+    bullets: [
+      "CPL ground-class review & CAAP written theoretical examinations",
+      "Final CAAP practical checkride for professional licensing",
+      "Optional Post-CPL: USD 3,000 discount for FI / hour building",
+    ],
+  },
+];
+
+const HOURS_BREAKDOWN = [
+  { label: "Cessna 172 cross-country & navigation", hours: "90 hrs", pct: "45%", color: "bg-[#b98222]" },
+  { label: "Simulator training (Redbird / PPL + CPL)", hours: "45 hrs", pct: "22.5%", color: "bg-[#020e25]" },
+  { label: "Cessna 152 solo / re-solo", hours: "30 hrs", pct: "15%", color: "bg-[#3b6ca8]" },
+  { label: "Review & CAAP check rides", hours: "20 hrs", pct: "10%", color: "bg-[#d4b26a]" },
+  { label: "Night flying (Cessna 172)", hours: "15 hrs", pct: "7.5%", color: "bg-[#17243b]" },
 ];
 
 export default function HomePage() {
@@ -91,10 +114,9 @@ export default function HomePage() {
   const [activeStep, setActiveStep] = useState(0);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  // Smooth typewriter effect for hero italic phrase
   useEffect(() => {
     const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
-    const speed = isDeleting ? 35 : 65;
+    const speed = isDeleting ? 30 : 55;
 
     const timer = setTimeout(() => {
       if (!isDeleting && typedText.length < currentPhrase.length) {
@@ -120,61 +142,57 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full bg-[#f7f4ed] text-[#090909]">
       {/* ==========================================
-          01. ASYMMETRIC TACTILE HERO (Handysolver Feel)
+          01. ASYMMETRIC TACTILE HERO
           ========================================== */}
       <section className="w-full pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column: Editorial Headline + Typewriter + Pill Tags + Tactile CTA */}
             <div className="lg:col-span-6 flex flex-col items-start">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#eee8dd] border border-[#d8d4ca] text-[11px] font-bold tracking-wider uppercase text-[#020e25] mb-6">
                 <span className="w-2 h-2 rounded-full bg-[#e4a83b] animate-pulse"></span>
-                CAAP ATO No. 120-21 • Philippines
+                Pilot Training Academy • Philippines
               </span>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
-                Flight training, untangled.
-                <span className="block mt-1 font-headline-lg italic font-normal text-[#b98222] tracking-normal min-h-[1.25em]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
+                Professional Flight Training.
+                <span className="block mt-1 font-headline-lg italic font-normal text-[#b98222] tracking-normal min-h-[2.4em] sm:min-h-[1.3em]">
                   {typedText}
                   <span className="inline-block w-[2px] h-[0.9em] bg-[#b98222] ml-1 align-middle animate-cursor"></span>
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-[#62615d] leading-relaxed max-w-xl mb-6">
-                Skip congested airspace and outdated gauges. Train on Garmin G1000 glass cockpits across dual coastal-to-ILS Philippine runways with Swiss instructional precision.
+                CAAP-accredited and DGCA-compliant Commercial Pilot Licence &amp; Instrument Rating training across 3 runway bases: Laoag International (RPLI), Mamburao, and Subic Bay.
               </p>
 
-              {/* 3 Crisp Pill Tags */}
               <div className="flex flex-wrap gap-2 mb-8">
                 <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25] shadow-2xs">
-                  Dual Coastal Bases
+                  2,000+ Graduates
                 </span>
                 <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25] shadow-2xs">
-                  Garmin G1000 Fleet
+                  9–12 Months CPL
                 </span>
                 <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25] shadow-2xs">
-                  DGCA & ICAO Aligned
+                  3 Runway Bases
                 </span>
               </div>
 
-              {/* Primary Tactile CTA + Microcopy */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full sm:w-auto">
                 <Link
                   href="/admissions"
                   className="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[#020e25] text-white text-sm font-bold tracking-wide border border-[#020e25] tactile-shadow group"
                 >
-                  <span>Calculate Your Tuition</span>
+                  <span>Explore Tuition &amp; Admissions</span>
                   <span className="material-symbols-outlined text-[18px] text-[#e4a83b] transition-transform duration-300 group-hover:translate-x-1">
                     arrow_forward
                   </span>
                 </Link>
                 <span className="text-xs text-[#62615d] font-medium">
-                  9–12 month CPL+IR track. Zero holding delays.
+                  Hotline: +1 800-FLY-HIGH
                 </span>
               </div>
             </div>
 
-            {/* Right Column: Tactile Visual Showcase with Tilted Sticky Note */}
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-3xl bg-[#e4e8f0] border border-[#d8d4ca] p-3 sm:p-4 tactile-card">
                 <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#020e25]/10">
@@ -185,19 +203,17 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#020e25]/60 via-transparent to-transparent pointer-events-none"></div>
 
-                  {/* Bottom-right action pill inside card */}
                   <Link
                     href="#highlights"
                     className="absolute bottom-4 right-4 px-4 py-2 rounded-full bg-[#f7f4ed] text-[#020e25] text-xs font-bold border border-[#020e25] shadow-[2px_3px_0_#020e25] hover:bg-[#e4a83b] transition-colors flex items-center gap-1.5"
                   >
-                    <span>Explore bases</span>
+                    <span>3 Runway Bases</span>
                     <span className="material-symbols-outlined text-[15px]">arrow_downward</span>
                   </Link>
                 </div>
 
-                {/* Tilted Sticky-Note Callout */}
                 <div className="hidden sm:block absolute -top-4 -left-3 bg-[#f9ea78] text-[#090909] px-4 py-2.5 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] -rotate-3 font-headline-sm italic text-base font-medium">
-                  ready for first solo? we get it.
+                  Excellence. Quality. Safety.
                 </div>
               </div>
             </div>
@@ -213,12 +229,12 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-[#e4a83b] text-xs font-bold uppercase tracking-widest block mb-2">
-                Real Bases. Real Flight Hours.
+                Why Choose IP Aviation?
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.03em] leading-[1.08] text-white">
-                Built for{" "}
+                Training that builds{" "}
                 <span className="font-headline-lg italic font-normal text-[#e4a83b]">
-                  useful outcomes.
+                  confidence.
                 </span>
               </h2>
             </div>
@@ -226,12 +242,11 @@ export default function HomePage() {
               href="/routes"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e4a83b] hover:text-white transition-colors"
             >
-              <span>Inspect Airspace Map</span>
+              <span>Inspect Airspace &amp; Bases</span>
               <span className="material-symbols-outlined text-[16px]">north_east</span>
             </Link>
           </div>
 
-          {/* Interactive Cards: Active card tilts -0.5deg with Gold bg + Cream hard shadow */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {DARK_HIGHLIGHTS.map((item) => {
               const isSelected = activeCard === item.id;
@@ -278,43 +293,91 @@ export default function HomePage() {
           ========================================== */}
       <div className="w-full bg-[#e4a83b] text-[#020e25] py-3.5 border-b border-[#020e25] overflow-hidden">
         <div className="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap">
-          <span>320+ Clear Flying Days</span>
+          <span>2,000+ Graduates</span>
           <span>✳</span>
-          <span>CAAP ATO #120-21</span>
+          <span>CAAP Accredited &amp; DGCA Compliant</span>
           <span>✳</span>
-          <span>Dual Runways: Laoag &amp; Mamburao</span>
+          <span>3 Runway Bases: Laoag · Mamburao · Subic Bay</span>
           <span>✳</span>
-          <span>Garmin G1000 Glass Cockpits</span>
+          <span>9–12 Months CPL Course</span>
           <span>✳</span>
-          <span>DGCA India Conversion Aligned</span>
+          <span>USD 3,000 Post-CPL FI Discount</span>
           <span>✳</span>
-          <span>320+ Clear Flying Days</span>
+          <span>2,000+ Graduates</span>
           <span>✳</span>
-          <span>CAAP ATO #120-21</span>
+          <span>CAAP Accredited &amp; DGCA Compliant</span>
           <span>✳</span>
-          <span>Dual Runways: Laoag &amp; Mamburao</span>
+          <span>3 Runway Bases: Laoag · Mamburao · Subic Bay</span>
           <span>✳</span>
-          <span>Garmin G1000 Glass Cockpits</span>
+          <span>9–12 Months CPL Course</span>
           <span>✳</span>
-          <span>DGCA India Conversion Aligned</span>
+          <span>USD 3,000 Post-CPL FI Discount</span>
           <span>✳</span>
         </div>
       </div>
 
       {/* ==========================================
-          04. 3-TONE TACTILE PROGRAMME CARDS
+          04. VISION, MISSION & HISTORY
+          ========================================== */}
+      <section className="w-full py-14 sm:py-20 bg-[#f7f4ed] border-b border-[#d8d4ca]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-6">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
+                Our History: A Legacy of Aviation Excellence
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25] mb-4">
+                About IP Aviation{" "}
+                <span className="font-headline-lg italic font-normal text-[#b98222]">
+                  Solutions Inc.
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#62615d] leading-relaxed mb-4">
+                IP Aviation Solutions Inc. is a trusted aviation training academy located near the ocean-view runway of Mamburao Airport and Laoag International Airport (RPLI), Philippines. We combine quality ground instruction with practical flight training in a supportive, multicultural learning environment welcoming students from India, Vietnam, the Middle East, and worldwide.
+              </p>
+              <p className="text-xs font-bold text-[#020e25]">
+                KG Kirk Aeronautics Hangar, Laoag International Airport, Laoag City, Philippines
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-6 rounded-2xl bg-[#090e1a] text-white border border-[#020e25] tactile-card">
+                <span className="text-[#e4a83b] text-xs font-bold uppercase tracking-widest block mb-2">
+                  Our Vision
+                </span>
+                <h3 className="text-lg font-bold mb-2">Shaping the Future of Aviation</h3>
+                <p className="text-xs text-[#a5aab8] leading-relaxed">
+                  To become a trusted global destination for quality pilot training, developing skilled, confident, and safety-conscious pilots ready to pursue careers in aviation.
+                </p>
+              </div>
+              <div className="p-6 rounded-2xl bg-[#fbe2c4] text-[#020e25] border border-[#090909]/15 tactile-card">
+                <span className="text-[#795f20] text-xs font-bold uppercase tracking-widest block mb-2">
+                  Our Mission
+                </span>
+                <h3 className="text-lg font-bold mb-2">Turning Aviation Dreams into Reality</h3>
+                <p className="text-xs text-[#4a3a28] leading-relaxed">
+                  To deliver quality ground and flight training through practical experience, professional guidance, and personalized student support.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==========================================
+          05. COURSES & TRAINING FLEET (3-TONE CARDS)
           ========================================== */}
       <section id="programmes" className="w-full py-16 sm:py-24 bg-[#f7f4ed]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
-                What You Master
+                Programmes, Aircraft &amp; Simulators
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.03em] leading-[1.08] text-[#020e25]">
-                Curricula engineered for{" "}
+                7 World-Class Courses &amp;{" "}
                 <span className="font-headline-lg italic font-normal text-[#b98222]">
-                  modern cockpits.
+                  Modern Fleet.
                 </span>
               </h2>
             </div>
@@ -322,98 +385,101 @@ export default function HomePage() {
               href="/admissions"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#020e25] text-xs font-bold text-[#020e25] shadow-[3px_4px_0_#020e25] hover:bg-[#eee8dd] transition-colors self-start md:self-auto"
             >
-              <span>Compare All Fees</span>
+              <span>View Fee Schedule ($55k–$65k)</span>
               <span className="material-symbols-outlined text-[15px]">north_east</span>
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {/* Card 01: Soft Sky Lavender */}
-            <div className="p-7 rounded-2xl bg-[#e4e2f5] border border-[#090909]/15 tactile-card flex flex-col justify-between min-h-[380px]">
+            <div className="p-7 rounded-2xl bg-[#e4e2f5] border border-[#090909]/15 tactile-card flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-5">
                   <span className="text-xs font-bold uppercase tracking-widest text-[#020e25]/70">
-                    01 / Foundation
+                    01 / Foundations Fleet
                   </span>
                   <span className="px-3 py-1 rounded-full bg-white/80 text-[11px] font-bold text-[#020e25] border border-[#090909]/10">
-                    45 Hours • 2–3 Mos
+                    Cessna 152 / 172
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold tracking-tight text-[#020e25] mb-3">
-                  Private Pilot Licence (PPL)
+                  PPL &amp; Commercial Pilot (CPL)
                 </h3>
-                <p className="text-sm text-[#3c3b46] leading-relaxed mb-6">
-                  The essential bedrock of airmanship. Master aerodynamics, radio telephony, visual navigation, and complete your historic first solo flight at Mamburao.
+                <p className="text-sm text-[#3c3b46] leading-relaxed mb-4">
+                  The core of our PPL and CPL flying — from first solo on Cessna 152 to cross-country, navigation, and night operations on Cessna 172.
                 </p>
+                <ul className="text-xs text-[#3c3b46] space-y-1.5 font-medium">
+                  <li>• Private Pilot Licence (PPL) Course</li>
+                  <li>• Commercial Pilot Licence (CPL) Course</li>
+                  <li>• Airline Transport Pilot Licence (ATPL) Theory</li>
+                </ul>
               </div>
-              <div className="pt-4 border-t border-[#090909]/10 flex items-center justify-between">
-                <span className="text-xs font-bold text-[#020e25]">From $17,800 USD</span>
-                <Link
-                  href="/admissions"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#020e25] hover:underline"
-                >
-                  <span>Configure</span>
-                  <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+              <div className="pt-4 mt-5 border-t border-[#090909]/10 flex items-center justify-between">
+                <span className="text-xs font-bold text-[#020e25]">9–12 Months CPL</span>
+                <Link href="/admissions" className="text-xs font-bold text-[#020e25] hover:underline">
+                  Eligibility →
                 </Link>
               </div>
             </div>
 
             {/* Card 02: Warm Peach / Sand */}
-            <div className="p-7 rounded-2xl bg-[#fbe2c4] border border-[#090909]/15 tactile-card flex flex-col justify-between min-h-[380px]">
+            <div className="p-7 rounded-2xl bg-[#fbe2c4] border border-[#090909]/15 tactile-card flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-5">
                   <span className="text-xs font-bold uppercase tracking-widest text-[#020e25]/70">
-                    02 / Airline Track
+                    02 / Multi-Engine &amp; IR
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#020e25] text-white text-[11px] font-bold">
-                    Most Popular • 200h
+                    Piper PA-23 Aztec
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold tracking-tight text-[#020e25] mb-3">
-                  Commercial Pilot (CPL + ME + IR)
+                  Twin-Engine &amp; Flight Simulators
                 </h3>
-                <p className="text-sm text-[#4a3a28] leading-relaxed mb-6">
-                  Zero-to-airline 200-hour syllabus with Garmin G1000 glass cockpits, Piper Seneca Multi-Engine rating, and full ILS instrument approaches at Laoag.
+                <p className="text-sm text-[#4a3a28] leading-relaxed mb-4">
+                  Six-seat twin-engine Piper PA-23 Aztec for short-field &amp; load-carrying performance, paired with FAA-approved Redbird and airline simulators.
                 </p>
+                <ul className="text-xs text-[#4a3a28] space-y-1.5 font-medium">
+                  <li>• Instrument Rating (IR) — Redbird Simulator (40 hrs)</li>
+                  <li>• ATR / Airbus A320 Fixed-Base Simulators</li>
+                  <li>• Hybrid Glass &amp; Analogue Instrumentation</li>
+                </ul>
               </div>
-              <div className="pt-4 border-t border-[#090909]/10 flex items-center justify-between">
-                <span className="text-xs font-bold text-[#020e25]">10–12 Months</span>
-                <Link
-                  href="/admissions"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#020e25] hover:underline"
-                >
-                  <span>Estimate Tuition</span>
-                  <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+              <div className="pt-4 mt-5 border-t border-[#090909]/10 flex items-center justify-between">
+                <span className="text-xs font-bold text-[#020e25]">USD 55,000 – 65,000</span>
+                <Link href="/admissions" className="text-xs font-bold text-[#020e25] hover:underline">
+                  Estimate →
                 </Link>
               </div>
             </div>
 
             {/* Card 03: High-Contrast Dark Card */}
-            <div className="p-7 rounded-2xl bg-[#090e1a] text-white border border-[#090909] tactile-card flex flex-col justify-between min-h-[380px]">
+            <div className="p-7 rounded-2xl bg-[#090e1a] text-white border border-[#090909] tactile-card flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-5">
                   <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b]">
-                    03 / India Pathway
+                    03 / Instructor &amp; DGCA
                   </span>
                   <span className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-[#e4a83b] border border-[#e4a83b]/30">
-                    DGCA Aligned
+                    $3,000 Discount
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold tracking-tight text-white mb-3">
-                  DGCA Reciprocal Track &amp; CFI
+                  Instructor Licences &amp; India Pathway
                 </h3>
-                <p className="text-sm text-[#a5aab8] leading-relaxed mb-6">
-                  Pre-approved DGCA cross-country sorties, night flying logs, and dedicated New Delhi liaison desk for seamless Indian licence conversion.
+                <p className="text-sm text-[#a5aab8] leading-relaxed mb-4">
+                  Build hours after CPL with a USD 3,000 post-CPL discount for Flight Instructor candidates, plus complete DGCA conversion assistance in India.
                 </p>
+                <ul className="text-xs text-[#a5aab8] space-y-1.5 font-medium">
+                  <li>• Ground Instructor Licence (GIL)</li>
+                  <li>• Flight Instructor Licence (FIL)</li>
+                  <li>• Indian DGCA Checkride &amp; Conversion Support</li>
+                </ul>
               </div>
-              <div className="pt-4 border-t border-white/15 flex items-center justify-between">
-                <span className="text-xs font-bold text-[#e4a83b]">Delhi Liaison Support</span>
-                <Link
-                  href="/admissions"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-[#e4a83b] transition-colors"
-                >
-                  <span>View Track</span>
-                  <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+              <div className="pt-4 mt-5 border-t border-white/15 flex items-center justify-between">
+                <span className="text-xs font-bold text-[#e4a83b]">&ldquo;We are with you in India.&rdquo;</span>
+                <Link href="/admissions" className="text-xs font-bold text-white hover:text-[#e4a83b]">
+                  Details →
                 </Link>
               </div>
             </div>
@@ -422,24 +488,24 @@ export default function HomePage() {
       </section>
 
       {/* ==========================================
-          05. INTERACTIVE 3-STEP CADET JOURNEY
+          06. TIMELINE & 200 LOGGED HOURS BREAKDOWN
           ========================================== */}
       <section className="w-full py-16 sm:py-20 bg-[#eee8dd]/70 border-y border-[#d8d4ca]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
-              Your Flight Continuum
+              Programme Schedule • 9 to 12 Months
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
-              Clear milestones.{" "}
+              Your timeline once you{" "}
               <span className="font-headline-lg italic font-normal text-[#b98222]">
-                A lot of forward.
+                land in the Philippines.
               </span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Vertical Stepper */}
+            {/* Left Vertical Stepper (4 Stages) */}
             <div className="lg:col-span-5 flex flex-col gap-3">
               {JOURNEY_STEPS.map((item, idx) => {
                 const isActive = activeStep === idx;
@@ -448,7 +514,7 @@ export default function HomePage() {
                     key={item.step}
                     type="button"
                     onClick={() => setActiveStep(idx)}
-                    className={`text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                    className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
                       isActive
                         ? "bg-[#020e25] text-white border-[#020e25] shadow-[4px_5px_0_#e4a83b] -translate-y-0.5"
                         : "bg-white text-[#020e25] border-[#d8d4ca] hover:border-[#020e25]/40"
@@ -461,34 +527,61 @@ export default function HomePage() {
                     >
                       {item.step} • {item.duration}
                     </span>
-                    <div className="text-lg font-bold tracking-tight">{item.title}</div>
+                    <div className="text-base sm:text-lg font-bold tracking-tight">{item.title}</div>
                   </button>
                 );
               })}
             </div>
 
-            {/* Right Active Step Detail Card */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-[#d8d4ca] tactile-card relative">
-              <div className="inline-block bg-[#020e25] text-[#e4a83b] px-3.5 py-1.5 rounded-lg text-xs font-bold -rotate-1 mb-5 shadow-[2px_3px_0_#e4a83b]">
-                {JOURNEY_STEPS[activeStep].badge}
+            {/* Right Active Stage + 200 Logged Hours Breakdown */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#d8d4ca] tactile-card">
+                <div className="inline-block bg-[#020e25] text-[#e4a83b] px-3.5 py-1.5 rounded-lg text-xs font-bold -rotate-1 mb-4 shadow-[2px_3px_0_#e4a83b]">
+                  {JOURNEY_STEPS[activeStep].badge}
+                </div>
+
+                <h3 className="text-2xl font-bold text-[#020e25] tracking-tight mb-2">
+                  {JOURNEY_STEPS[activeStep].title}
+                </h3>
+                <p className="text-sm text-[#62615d] leading-relaxed mb-5">
+                  {JOURNEY_STEPS[activeStep].summary}
+                </p>
+
+                <div className="space-y-2.5 pt-4 border-t border-[#eee8dd]">
+                  {JOURNEY_STEPS[activeStep].bullets.map((b) => (
+                    <div key={b} className="flex items-start gap-3 text-sm font-medium text-[#020e25]">
+                      <span className="w-5 h-5 rounded-full bg-[#e4a83b]/25 text-[#b98222] flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="material-symbols-outlined text-[14px]">check</span>
+                      </span>
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#020e25] tracking-tight mb-3">
-                {JOURNEY_STEPS[activeStep].title}
-              </h3>
-              <p className="text-sm sm:text-base text-[#62615d] leading-relaxed mb-6">
-                {JOURNEY_STEPS[activeStep].summary}
-              </p>
-
-              <div className="space-y-3 pt-4 border-t border-[#eee8dd]">
-                {JOURNEY_STEPS[activeStep].bullets.map((b) => (
-                  <div key={b} className="flex items-center gap-3 text-sm font-medium text-[#020e25]">
-                    <span className="w-5 h-5 rounded-full bg-[#e4a83b]/25 text-[#b98222] flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-[14px]">check</span>
-                    </span>
-                    <span>{b}</span>
-                  </div>
-                ))}
+              {/* 200 Logged Hours Visual Distribution */}
+              <div className="bg-white rounded-3xl p-6 border border-[#d8d4ca]">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#b98222]">
+                    Where Your Flying Hours Go
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-[#020e25] text-white text-xs font-bold">
+                    200 Logged Hours
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {HOURS_BREAKDOWN.map((row) => (
+                    <div key={row.label} className="flex flex-col gap-1">
+                      <div className="flex justify-between text-xs font-semibold text-[#020e25]">
+                        <span>{row.label}</span>
+                        <span className="font-bold">{row.hours}</span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-[#eee8dd] overflow-hidden">
+                        <div className={`h-full rounded-full ${row.color}`} style={{ width: row.pct }}></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -496,64 +589,105 @@ export default function HomePage() {
       </section>
 
       {/* ==========================================
-          06. CAMPUS LIFE & HOUSING PREVIEW
+          07. MEET OUR LEADERS (INDIA & PHILIPPINES)
           ========================================== */}
       <section className="w-full py-16 sm:py-20 bg-[#f7f4ed]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 flex flex-col gap-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#b98222]">
-                Cadet Sanctuary
+          <div className="mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
+              Leadership
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
+              Meet our{" "}
+              <span className="font-headline-lg italic font-normal text-[#b98222]">
+                experienced leaders.
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
-                Rest, nutrition &amp; focus in{" "}
-                <span className="font-headline-lg italic font-normal text-[#b98222]">
-                  tropical calm.
-                </span>
-              </h2>
-              <p className="text-sm sm:text-base text-[#62615d] leading-relaxed">
-                Aviation demands deep mental clarity. Our on-campus student residences offer air-conditioned acoustic suites, 3× daily chef-prepared meals, study briefing rooms, and coastal wellness facilities.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/campus-life"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-[#020e25] border border-[#020e25] text-xs font-bold uppercase tracking-wider tactile-shadow"
-                >
-                  <span>Tour Suites &amp; Campus</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </Link>
+            </h2>
+            <p className="text-sm text-[#62615d] mt-2">
+              &ldquo;Building people. Connecting opportunities. Transforming the future of aviation.&rdquo;
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            {/* India Co-Founder */}
+            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#d8d4ca] tactile-card flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="px-3 py-1 rounded-full bg-[#fbe2c4] text-[#020e25] text-[11px] font-bold uppercase tracking-wider">
+                    India • Co-Founder &amp; Strategic Partner
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#020e25]">
+                  Capt. Sushant Sonuley
+                </h3>
+                <p className="text-xs text-[#62615d] mb-4">
+                  IP Aviation Partnership Solutions Corp.
+                </p>
+                <p className="text-xs sm:text-sm text-[#62615d] leading-relaxed mb-4">
+                  <strong>Leadership Focus:</strong> Enrollment · Successful Training · International Relations · Students Welfare · DGCA Conversion Assistance
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#eee8dd] flex flex-wrap gap-4 text-xs font-semibold text-[#020e25]">
+                <span>✉ captsushant@hotmail.com</span>
+                <span>✆ +91 996 093 6007</span>
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div className="rounded-2xl overflow-hidden border border-[#d8d4ca] tactile-card aspect-square">
-                <img
-                  alt="Cadet residence bedroom"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz65thYC3HnnOlLCLEoRQ4O8idT_S1aLeeUbUsvLwEWQvFSu-gejSchu7gmuY_eVdQxg"
-                />
+            {/* Philippines CEO */}
+            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#d8d4ca] tactile-card flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="px-3 py-1 rounded-full bg-[#e4e2f5] text-[#020e25] text-[11px] font-bold uppercase tracking-wider">
+                    Philippines • Chief Executive Officer
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#020e25]">
+                  Capt. John Marie Lumdang
+                </h3>
+                <p className="text-xs text-[#62615d] mb-4">
+                  IP Aviation Partnership Solutions Corp.
+                </p>
+                <p className="text-xs sm:text-sm text-[#62615d] leading-relaxed mb-4">
+                  <strong>Leadership Focus:</strong> Safety · Training Quality · Workforce Development · International Partnerships · Sustainable Growth
+                </p>
               </div>
-              <div className="rounded-2xl overflow-hidden border border-[#d8d4ca] tactile-card aspect-square">
-                <img
-                  alt="Cadet study desk and officer bedroom suite"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDensEGGkZAmAui0NzBK2qFAKiI-c5APP4raW0uyAZN5gwhLdiItxlDMpdqxaecP6a8ZG"
-                />
+              <div className="pt-4 border-t border-[#eee8dd] flex flex-wrap gap-4 text-xs font-semibold text-[#020e25]">
+                <span>✉ jmlumdang@gmail.com</span>
+                <span>✆ +63 916 392 0816</span>
               </div>
             </div>
+          </div>
+
+          {/* Core Leaders Bar */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#090e1a] text-white border border-[#020e25] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#e4a83b] block mb-1">
+                Core Leaders
+              </span>
+              <p className="text-sm font-semibold">
+                Atty. Jay, Capt. John Lumdang, Capt. Dennis Baltazar &amp; Capt. Eirel Red
+              </p>
+            </div>
+            <Link
+              href="/campus-life"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e4a83b] text-[#020e25] text-xs font-bold uppercase tracking-wider shrink-0 self-start sm:self-auto"
+            >
+              <span>Tour Campus &amp; Gallery</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* ==========================================
-          07. CLOSING WARM-PEACH CTA + EVALUATION FORM
+          08. CLOSING WARM-PEACH CTA + EVALUATION FORM
           ========================================== */}
       <section className="w-full py-16 sm:py-20 bg-[#fbe2c4] border-t border-[#020e25]/15" id="contact">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#f7f4ed] p-6 sm:p-10 lg:p-12 rounded-3xl border border-[#020e25] shadow-[6px_8px_0_#020e25]">
             <div className="text-center max-w-xl mx-auto mb-8">
               <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-1">
-                2025–2026 Cadet Intake
+                Enrol Now for the Upcoming Cadet Batch
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
                 Ready to start your{" "}
@@ -562,7 +696,7 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="text-xs sm:text-sm text-[#62615d] mt-2">
-                Submit your preliminary details. Our Flight Operations Admissions Board will respond within 24 hours.
+                Limited seats · ipaviationsolutions@gmail.com · +1 800-FLY-HIGH
               </p>
             </div>
 
@@ -575,7 +709,7 @@ export default function HomePage() {
                   Application Dossier Received
                 </h3>
                 <p className="text-xs sm:text-sm text-[#62615d] max-w-md mx-auto">
-                  Thank you. Your preliminary evaluation file has been dispatched to the Admissions Board.
+                  Thank you. Our Admissions Board will reach out to you from ipaviationsolutions@gmail.com.
                 </p>
               </div>
             ) : (
@@ -622,10 +756,10 @@ export default function HomePage() {
                       Target Course Track
                     </label>
                     <select className="w-full px-4 py-3 rounded-xl bg-white border border-[#d8d4ca] text-sm text-[#020e25] focus:outline-none focus:border-[#020e25]">
-                      <option>Commercial Pilot (CPL + IR) - Airline Track</option>
-                      <option>Private Pilot License (PPL)</option>
-                      <option>DGCA India Conversion Track</option>
-                      <option>Flight Instructor (CFI/CFII)</option>
+                      <option>Commercial Pilot (CPL + IR) — $55k–$65k</option>
+                      <option>Private Pilot Licence (PPL)</option>
+                      <option>DGCA India Conversion Pathway</option>
+                      <option>Flight Instructor Licence (FIL) — $3,000 Off</option>
                     </select>
                   </div>
                 </div>

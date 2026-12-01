@@ -46,22 +46,27 @@ export default function Footer() {
                 className="h-8 w-auto object-contain brightness-110"
                 src="https://lh3.googleusercontent.com/aida/ALJJyrABR1bpNhbST3BbWlBcOu8SIYesvxjOC_hFmfHR9nOgnqW0Gj18CWhqxpZTz2WjDtwHwcqqUNXczEw4h10uMWZK8zPjs5xXiLYwu59x50F76P8D--HpkfD1yts5hdCnybM-TELUPDn9mJBhZfiJQK6sQu5WM2SuBh_ylNIHjHVT6TsD_5wRJjY3yqsLHVWIP-oKtiIPrQIZDh87VS-859GuxrTLHH_S1spRpnNZ6kQZ"
               />
-              <span className="font-headline-sm text-lg font-bold text-white tracking-wider">
-                IP AVIATION
-              </span>
+              <div className="flex flex-col">
+                <span className="font-headline-sm text-lg font-bold text-white tracking-wider leading-tight">
+                  IP AVIATION SOLUTIONS INC.
+                </span>
+                <span className="text-[10px] text-secondary font-semibold tracking-widest uppercase">
+                  Excellence. Quality. Safety.
+                </span>
+              </div>
             </Link>
             <p className="text-sm text-[#9aa0b0] leading-relaxed">
-              Premier flight training academy developing world-class commercial pilots. European-standard flight syllabus with dual runway environments in the Philippines.
+              Trusted pilot training academy in the Philippines. 2,000+ graduates trained under experienced leadership with 3 runway bases: Laoag (RPLI), Mamburao, and Subic Bay.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
               <span className="px-3 py-1 rounded-full bg-white/5 text-secondary text-[11px] font-semibold tracking-wide border border-secondary/20">
-                CAAP ATO #120-21
+                CAAP Accredited
               </span>
               <span className="px-3 py-1 rounded-full bg-white/5 text-secondary text-[11px] font-semibold tracking-wide border border-secondary/20">
-                ICAO Certified
+                DGCA Compliant
               </span>
               <span className="px-3 py-1 rounded-full bg-white/5 text-secondary text-[11px] font-semibold tracking-wide border border-secondary/20">
-                DGCA Aligned
+                9–12 Months CPL
               </span>
             </div>
           </div>
@@ -96,20 +101,20 @@ export default function Footer() {
           {/* Aerodromes & Bases */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <span className="text-white text-xs uppercase tracking-widest font-bold">
-              Operational Bases
+              Headquarters &amp; Bases
             </span>
             <div className="flex flex-col gap-3 text-sm">
               <div className="flex flex-col">
-                <span className="text-white font-medium">Laoag International (RPLC)</span>
-                <span className="text-xs text-[#8c92a4]">2,784m ILS Runway • Commercial ATC Hub</span>
+                <span className="text-white font-medium">Laoag HQ (RPLI)</span>
+                <span className="text-xs text-[#8c92a4]">KG Kirk Aeronautics Hangar, Laoag Int&apos;l Airport, Laoag City</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-white font-medium">Mamburao Coastal (RPUM)</span>
-                <span className="text-xs text-[#8c92a4]">1,400m Seaside Strip • 320+ Clear Flying Days</span>
+                <span className="text-white font-medium">Mamburao Operations</span>
+                <span className="text-xs text-[#8c92a4]">Mamburao Airport, Occidental Mindoro, Philippines</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-white font-medium">Delhi Admissions Liaison</span>
-                <span className="text-xs text-[#8c92a4]">DGCA Conversion & Pre-Induction Desk</span>
+                <span className="text-white font-medium">Administration &amp; Mailing</span>
+                <span className="text-xs text-[#8c92a4]">130 BBG Bldg. Rd 20, Brgy. Bahay Toro, Quezon City - 1106</span>
               </div>
             </div>
           </div>
@@ -117,23 +122,23 @@ export default function Footer() {
           {/* Direct Support */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <span className="text-white text-xs uppercase tracking-widest font-bold">
-              Contact Desk
+              Contact Admissions
             </span>
             <div className="flex flex-col gap-2 text-sm text-[#9aa0b0]">
               <div className="flex items-center gap-2 text-white font-medium">
                 <span className="material-symbols-outlined text-secondary text-[18px]">
                   call
                 </span>
-                <span>+63 (2) 8800 2345</span>
+                <span>+1 800-FLY-HIGH</span>
               </div>
-              <div className="flex items-center gap-2 text-white font-medium">
-                <span className="material-symbols-outlined text-secondary text-[18px]">
+              <div className="flex items-center gap-2 text-white font-medium break-all">
+                <span className="material-symbols-outlined text-secondary text-[18px] shrink-0">
                   mail
                 </span>
-                <span>admissions@ipaviation.com</span>
+                <span>ipaviationsolutions@gmail.com</span>
               </div>
               <p className="text-xs text-[#8c92a4] pt-1">
-                Mon – Fri: 08:00 – 18:00 PHT (Philippine Time)
+                India Partner: +91 996 093 6007 • PH CEO: +63 916 392 0816
               </p>
               <div className="pt-2">
                 <Link

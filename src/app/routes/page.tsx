@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 
 const WAYPOINT_DESCRIPTIONS: Record<string, string> = {
-  RPLC: "Base 01: Laoag Int'l (RPLC) — Class D / ILS CAT I Active",
-  RPUM: "Base 02: Mamburao (RPUM) — Class G/E Coastal Aerodrome",
+  RPLC: "Base 01: Laoag Int'l (RPLI) — 2,784m Concrete Runway & ATC",
+  RPUM: "Base 02: Mamburao (RPUM) — Ocean-View Coastal Runway",
   SIA: "Fix SIA: Vigan Aerodrome Visual Sector (85 NM)",
   SFE: "Fix SFE: San Fernando VOR 113.1 MHz Corridor",
   CAB: "Fix CAB: Cabanatuan High-Altitude VOR Enroute Sector",
@@ -19,8 +19,8 @@ export default function RoutesPage() {
     if (selectedWaypoint && WAYPOINT_DESCRIPTIONS[selectedWaypoint]) {
       return WAYPOINT_DESCRIPTIONS[selectedWaypoint];
     }
-    if (filter === "all") return "All Dual-Base Training Sectors Active";
-    if (filter === "xc-trunk") return "RPLC ➔ RPUM (285 NM Cross-Country Trunk)";
+    if (filter === "all") return "All 3 Runway Bases Active (Laoag RPLI · Mamburao · Subic Bay)";
+    if (filter === "xc-trunk") return "RPLI ➔ RPUM (285 NM Cross-Country Trunk)";
     if (filter === "vfr") return "VFR Coastal Pilotage (Ilocos & Lubang Corridors)";
     if (filter === "ifr") return "IFR Airways & VOR Station Intercepts (W1, W2)";
     return "All Dual-Base Training Sectors Active";
