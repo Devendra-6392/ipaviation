@@ -17,13 +17,13 @@ export default function HomePage() {
       {/* ==========================================
           HERO SECTION (Clean, Airy & Impactful)
           ========================================== */}
-      <section className="relative w-full pt-8 pb-16 lg:pt-14 lg:pb-24 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+      <section className="relative w-full pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-24 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Pill Status */}
-          <div className="flex items-center gap-2 mb-6">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary-container/50 text-secondary text-xs font-semibold tracking-wider uppercase border border-secondary/20">
-              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-              CAAP ATO NO. 120-21 • ICAO ACCREDITED
+          <div className="flex items-center gap-2 mb-5 sm:mb-6">
+            <span className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-full bg-secondary-container/50 text-secondary text-[10px] sm:text-xs font-semibold tracking-wider uppercase border border-secondary/20">
+              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse shrink-0"></span>
+              <span>CAAP ATO NO. 120-21 • ICAO ACCREDITED</span>
             </span>
           </div>
 
@@ -72,18 +72,18 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent pointer-events-none"></div>
 
               {/* Minimal floating telemetry pill */}
-              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-surface/90 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm flex items-center gap-2 text-primary text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-secondary"></span>
-                <span>Laoag Hub (RPLC) • Mamburao (RPUM) • VFR CAVOK</span>
+              <div className="absolute top-3 left-3 sm:top-6 sm:left-6 max-w-[calc(100%-1.5rem)] bg-surface/90 backdrop-blur-md px-3 sm:px-4 py-1 sm:py-1.5 rounded-full shadow-sm flex items-center gap-2 text-primary text-[10px] sm:text-xs font-semibold">
+                <span className="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
+                <span className="truncate">Laoag Hub (RPLC) • Mamburao (RPUM) • VFR CAVOK</span>
               </div>
 
               {/* Bottom Caption */}
-              <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 right-4 sm:right-6 flex items-end justify-between text-white">
+              <div className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 right-3 sm:right-6 flex items-end justify-between text-white">
                 <div>
-                  <span className="text-secondary text-xs uppercase tracking-widest font-bold">
+                  <span className="text-secondary text-[10px] sm:text-xs uppercase tracking-widest font-bold">
                     Primary Sector
                   </span>
-                  <p className="font-headline-sm text-xl sm:text-2xl font-normal text-white">
+                  <p className="font-headline-sm text-base sm:text-xl lg:text-2xl font-normal text-white leading-snug">
                     North Luzon Coastal Approaches & Island Routes
                   </p>
                 </div>
@@ -96,9 +96,9 @@ export default function HomePage() {
       {/* ==========================================
           STATS SECTION (Clean 4 Cards)
           ========================================== */}
-      <section className="w-full py-12 bg-surface-bright border-y border-surface-container">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="w-full py-10 sm:py-12 bg-surface-bright border-y border-surface-container">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             <div className="p-6 bg-surface-container-lowest rounded-2xl shadow-sm border border-surface-container flex flex-col justify-between">
               <span className="text-secondary text-xs font-bold uppercase tracking-wider">
                 Alumni in Cockpits
@@ -554,9 +554,9 @@ export default function HomePage() {
       {/* ==========================================
           STREAMLINED ADMISSIONS CTA / APPLICATION FORM
           ========================================== */}
-      <section className="w-full py-20 lg:py-24 bg-surface" id="contact">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <div className="bg-surface-container-lowest p-8 sm:p-12 rounded-3xl shadow-lg border border-surface-container">
+      <section className="w-full py-14 sm:py-20 lg:py-24 bg-surface" id="contact">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-surface-container-lowest p-5 sm:p-8 lg:p-12 rounded-2xl sm:rounded-3xl shadow-lg border border-surface-container">
             <div className="text-center max-w-xl mx-auto mb-8">
               <span className="text-secondary text-xs font-bold uppercase tracking-widest block mb-1">
                 Direct Cadet Intake

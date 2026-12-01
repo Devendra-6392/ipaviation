@@ -23,11 +23,11 @@
   --color-on-error: #ffffff;
   --color-secondary-fixed-dim: #e4c279;
   --color-surface-container-highest: #e5e2da;
-  --color-surface-container-low: #f6f3eb;
+  --color-surface-container-low: #f3efe6;
   --color-surface-dim: #dcdad1;
   --color-primary-fixed-dim: #bac7e5;
   --color-error: #ba1a1a;
-  --color-surface: #fcf9f0;
+  --color-surface: #f7f4ed;
   --color-primary-container: #17243b;
   --color-tertiary: #0e0f0a;
   --color-on-primary-fixed-variant: #3a4760;
@@ -40,14 +40,14 @@
   --color-tertiary-fixed-dim: #c9c6be;
   --color-inverse-on-surface: #f3f1e8;
   --color-on-secondary: #ffffff;
-  --color-secondary: #745b1c;
+  --color-secondary: #b98222;
   --color-on-secondary-container: #795f20;
   --color-primary: #020e25;
   --color-on-tertiary: #ffffff;
   --color-surface-container-lowest: #ffffff;
   --color-surface-tint: #525f78;
   --color-on-secondary-fixed-variant: #5a4304;
-  --color-background: #fcf9f0;
+  --color-background: #f7f4ed;
 
   --spacing-gutter: 2rem;
   --spacing-space-xl: 3rem;
@@ -77,9 +77,22 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #fcf9f0;
-  color: #1c1c17;
+  background-color: #f7f4ed;
+  color: #090909;
   font-family: "Manrope", sans-serif;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+/* Subtle tactile paper grain overlay (Handysolver-inspired warmth) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Material Symbols font configuration */
@@ -100,25 +113,27 @@ html, body {
 }
 
 /* Custom Typography Utility Classes matching Stitch Design Tokens */
-.text-body-sm { font-size: 0.875rem; line-height: 1.45rem; }
-.text-label-md { font-size: 0.875rem; line-height: 1.25rem; }
-.text-title-lg { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.01em; }
-.text-headline-lg-mobile { font-size: 2rem; line-height: 2.5rem; letter-spacing: -0.01em; }
-.text-label-caps { font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.15em; }
-.text-display-mobile { font-size: 2.5rem; line-height: 3rem; letter-spacing: -0.01em; }
-.text-title-md { font-size: 1.125rem; line-height: 1.6rem; }
-.text-headline-lg { font-size: 3rem; line-height: 3.5rem; letter-spacing: -0.015em; }
-.text-headline-sm { font-size: 1.75rem; line-height: 2.25rem; }
-.text-display { font-size: 4rem; line-height: 4.5rem; letter-spacing: -0.02em; }
-.text-body-md { font-size: 1rem; line-height: 1.65rem; }
-.text-headline-md { font-size: 2.25rem; line-height: 2.75rem; letter-spacing: -0.01em; }
-.text-body-lg { font-size: 1.125rem; line-height: 1.85rem; }
+@layer components {
+  .text-body-sm { font-size: 0.875rem; line-height: 1.45rem; }
+  .text-label-md { font-size: 0.875rem; line-height: 1.25rem; }
+  .text-title-lg { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); line-height: 1.65rem; letter-spacing: -0.01em; }
+  .text-headline-lg-mobile { font-size: clamp(1.5rem, 1.25rem + 1.25vw, 2rem); line-height: 1.25; letter-spacing: -0.01em; }
+  .text-label-caps { font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.15em; }
+  .text-display-mobile { font-size: clamp(1.875rem, 1.5rem + 1.75vw, 2.5rem); line-height: 1.2; letter-spacing: -0.01em; }
+  .text-title-md { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); line-height: 1.55rem; }
+  .text-headline-lg { font-size: clamp(1.875rem, 1.35rem + 2.2vw, 3rem); line-height: 1.16; letter-spacing: -0.015em; }
+  .text-headline-sm { font-size: clamp(1.375rem, 1.15rem + 0.85vw, 1.75rem); line-height: 1.28; }
+  .text-display { font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem); line-height: 1.12; letter-spacing: -0.02em; }
+  .text-body-md { font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem); line-height: 1.65rem; }
+  .text-headline-md { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); line-height: 1.22; letter-spacing: -0.01em; }
+  .text-body-lg { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); line-height: 1.75rem; }
 
-.font-display, .font-headline-lg, .font-headline-md, .font-headline-sm, .font-display-mobile, .font-headline-lg-mobile {
-  font-family: "EB Garamond", serif;
-}
-.font-body-lg, .font-body-md, .font-body-sm, .font-title-lg, .font-title-md, .font-label-md, .font-label-caps {
-  font-family: "Manrope", sans-serif;
+  .font-display, .font-headline-lg, .font-headline-md, .font-headline-sm, .font-display-mobile, .font-headline-lg-mobile {
+    font-family: "EB Garamond", serif;
+  }
+  .font-body-lg, .font-body-md, .font-body-sm, .font-title-lg, .font-title-md, .font-label-md, .font-label-caps {
+    font-family: "Manrope", sans-serif;
+  }
 }
 
 
@@ -202,4 +217,53 @@ html, body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+
+/* Tactile Editorial-SaaS Utilities */
+.tactile-shadow {
+  box-shadow: 4px 5px 0px #020e25;
+  transition: transform 0.25s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.tactile-shadow:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 7px 0px #020e25;
+}
+.tactile-shadow:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 3px 0px #020e25;
+}
+
+.tactile-card {
+  box-shadow: 0 3px 0 rgba(184, 170, 152, 0.28), 0 12px 23px -17px rgba(52, 40, 24, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 0.4s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.tactile-card:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-cursor {
+  animation: blinkCursor 1s step-end infinite;
 }

@@ -6,9 +6,9 @@ export default function Footer() {
       {/* Subtle luxury glow effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-secondary/5 blur-3xl pointer-events-none rounded-full"></div>
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 pt-16 pb-12 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12 relative z-10">
         {/* Top Feature Banner */}
-        <div className="bg-gradient-to-r from-[#0d182e] via-[#111f3b] to-[#0d182e] border border-secondary/25 rounded-2xl p-8 mb-16 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="bg-gradient-to-r from-[#0d182e] via-[#111f3b] to-[#0d182e] border border-secondary/25 rounded-2xl p-6 sm:p-8 mb-12 sm:mb-16 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="flex flex-col text-center md:text-left">
             <span className="text-secondary text-xs uppercase tracking-widest font-bold mb-1">
               Admissions Open • 2025–2026 Cohorts
@@ -20,16 +20,16 @@ export default function Footer() {
               Accelerate your journey from zero hours to airline commercial pilot with dual-base coastal training in the Philippines.
             </p>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
             <Link
               href="/admissions"
-              className="px-6 py-3 rounded-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+              className="px-6 py-3 rounded-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold uppercase tracking-wider text-center transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
             >
               Calculate Tuition
             </Link>
             <Link
               href="/campus-life"
-              className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-semibold tracking-wider transition-all duration-300 border border-white/10"
+              className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-semibold tracking-wider text-center transition-all duration-300 border border-white/10"
             >
               Explore Campus
             </Link>

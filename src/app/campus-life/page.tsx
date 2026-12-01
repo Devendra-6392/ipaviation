@@ -92,19 +92,19 @@ export default function CampusLifePage() {
 <section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-lg lg:mt-space-xl">
 <div className="flex items-center justify-between pb-space-xs border-b border-surface-variant overflow-x-auto no-scrollbar">
 <div className="flex items-center gap-space-xs lg:gap-space-sm min-w-max" id="gallery-tabs">
-<button className="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all" onClick={() => setCategory("all")}>
+<button className={`filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all ${category === "all" ? "bg-primary text-on-primary shadow-sm" : "bg-surface-container hover:bg-surface-container-high text-on-surface"}`} onClick={() => setCategory("all")}>
           All Highlights
         </button>
-<button className="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface transition-all" onClick={() => setCategory("suites")}>
+<button className={`filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all ${category === "suites" ? "bg-primary text-on-primary shadow-sm" : "bg-surface-container hover:bg-surface-container-high text-on-surface"}`} onClick={() => setCategory("suites")}>
           Officer Suites &amp; Dorms
         </button>
-<button className="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface transition-all" onClick={() => setCategory("dining")}>
+<button className={`filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all ${category === "dining" ? "bg-primary text-on-primary shadow-sm" : "bg-surface-container hover:bg-surface-container-high text-on-surface"}`} onClick={() => setCategory("dining")}>
           Dining &amp; Nutrition
         </button>
-<button className="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface transition-all" onClick={() => setCategory("study")}>
+<button className={`filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all ${category === "study" ? "bg-primary text-on-primary shadow-sm" : "bg-surface-container hover:bg-surface-container-high text-on-surface"}`} onClick={() => setCategory("study")}>
           Study &amp; Mission Briefing
         </button>
-<button className="filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface transition-all" onClick={() => setCategory("recreation")}>
+<button className={`filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all ${category === "recreation" ? "bg-primary text-on-primary shadow-sm" : "bg-surface-container hover:bg-surface-container-high text-on-surface"}`} onClick={() => setCategory("recreation")}>
           Coastal Recreation &amp; Wellness
         </button>
 </div>
@@ -118,7 +118,7 @@ export default function CampusLifePage() {
 <section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-md">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md" id="gallery-container">
 {/*  Card 1: Officer Suite (Large 7 cols)  */}
-<article className="gallery-item lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex flex-col gap-space-md transition-all duration-300" data-category="suites">
+<article className={`gallery-item lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "suites" ? "flex" : "hidden"}`} data-category="suites">
 <div className="relative w-full h-80 lg:h-[420px] rounded-lg overflow-hidden group">
 <img alt="Cadet study desk and officer bedroom suite" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDensEGGkZAmAui0NzBK2qFAKiI-c5APP4raW0uyAZN5gwhLdiItxlDMpdqxaecP6a8ZGdhumlU-CANBka1eAFHmsBXqAS2PN6uKcXbmipR_q3yvQxWnxlTo3YCjlEcYALKl4SbpPO1mBeu0jh-yMoP0oY71TFoCpZiwA1jxWhJusDB4Q3BmhKNvVG62Cb9mzz8baEJGSGF-V4DaLdo1LOLzJVv6i7XCm8mmOHvDhQ"/>
 <div className="absolute top-4 left-4">
@@ -147,7 +147,7 @@ export default function CampusLifePage() {
 </div>
 </article>
 {/*  Card 2: Coastal Recreation & Pool (5 cols)  */}
-<article className="gallery-item lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex flex-col gap-space-md transition-all duration-300" data-category="recreation">
+<article className={`gallery-item lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "recreation" ? "flex" : "hidden"}`} data-category="recreation">
 <div className="relative w-full h-80 lg:h-[420px] rounded-lg overflow-hidden group">
 <img alt="Cadets enjoying the seaside swimming pool at Mamburao base" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf_pNbHXhhFyYIpYJ-UFHGh1-0Ed1owe5HwKMCSACN6H_aKoNj_E0EgM_qOe5bWpKHmS_1Lzsrg6B7y6tfhN6aSkwjdug_IqrIMwFe0DEEJtkWgW0-v3C07e1pHZSsLS0PNbb_VQOHSq8PLyJF7RjMk-gcw4d7P16H-OXshPo4Ffdb2_Gmpfn8wMxZUGPFxoCIVZotlTS0PY4dBrJEz02KT3BrtYylkd10vgRApv8"/>
 <div className="absolute top-4 left-4">
@@ -176,7 +176,7 @@ export default function CampusLifePage() {
 </div>
 </article>
 {/*  Card 3: Aviators Bistro & Dining (5 cols)  */}
-<article className="gallery-item lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex flex-col gap-space-md transition-all duration-300" data-category="dining">
+<article className={`gallery-item lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "dining" ? "flex" : "hidden"}`} data-category="dining">
 <div className="relative w-full h-80 rounded-lg overflow-hidden group">
 <img alt="Cadets dining together in the high-ceiling Aviators Bistro" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6M_tP1lb1QE4M8ypDJ_m8hcvZ1dowHAicAdc8vNmGhNnJFq-aZ6s6pafostkHnzPcyvx5BKrjsYMHaXNIsJfvQzijQGBSP0i76WD91yL5pIRCx_ycUZkDcGliQw6Wqk2tZAOUcEMyp92P9vl96Lz72Fh1iXWeLwBZEQd6ZgeLDnJj1oZUTvhpKJAABMDa-cSLrgI7AbaPK84XDIaKm-l9ARLhpeF1uSwE9tF83qc"/>
 <div className="absolute top-4 left-4">
@@ -197,7 +197,7 @@ export default function CampusLifePage() {
 </div>
 </article>
 {/*  Card 4: Study Library & Briefing Hub (7 cols)  */}
-<article className="gallery-item lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex flex-col gap-space-md transition-all duration-300" data-category="study">
+<article className={`gallery-item lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "study" ? "flex" : "hidden"}`} data-category="study">
 <div className="relative w-full h-80 rounded-lg overflow-hidden group">
 <img alt="Student pilots studying aeronautical charts and flight screens in the campus library" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4jrAN7C0eTBGhPaWMvTIYLaoKC8gCHQ7_CMjzA-v462qypnjqseb2KDEXpYu75ZaxDz2BkmZzWE0AW20GfpkgM9dlshYdI-NOL-hxTligtgNU_2lGxb9exqltRsQAqGQHbNH7B2sLUhzVWLKKe45nRCw5Ndkhffu-2hIqYNDbvK6SMGnq6KUjW6MpwWGmGF0kFAtNzL7F1DlJBYbJOw3aCsGdEduPwI_6G1pBdmE"/>
 <div className="absolute top-4 left-4">

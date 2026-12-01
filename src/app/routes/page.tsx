@@ -108,7 +108,8 @@ export default function RoutesPage() {
 </div>
 </div>
 {/*  Vector Aeronautical Map Canvas  */}
-<div className="relative w-full h-[540px] bg-[#EBF1F5] overflow-hidden select-none">
+<div className="w-full overflow-x-auto bg-[#EBF1F5]">
+<div className="relative w-full min-w-[540px] md:min-w-full h-[480px] sm:h-[540px] bg-[#EBF1F5] overflow-hidden select-none">
 {/*  Subtle Topographic & Water Pattern  */}
 <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -248,13 +249,14 @@ export default function RoutesPage() {
 </div>
 </div>
 </div>
+</div>
 {/*  Interactive Map Controls Drawer  */}
 <div className="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-sm">
 <span className="material-symbols-outlined text-secondary text-[22px]">navigation</span>
 <div className="text-on-surface">
 <span className="font-label-caps text-label-caps text-secondary uppercase block">Selected Sector Fix</span>
-<span className="font-title-md text-title-md font-semibold text-primary" id="selected-fix-name">{getFixName()}RPLC ➔ RPUM (Cross-Country Phase 3)</span>
+<span className="font-title-md text-title-md font-semibold text-primary" id="selected-fix-name">{getFixName()}</span>
 </div>
 </div>
 <div className="text-right flex items-center gap-2">
