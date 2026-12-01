@@ -158,9 +158,15 @@ export default function HomePage() {
 
               <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
                 Professional Flight Training.
-                <span className="block mt-1 font-headline-lg italic font-normal text-[#b98222] tracking-normal min-h-[2.4em] sm:min-h-[1.3em]">
-                  {typedText}
-                  <span className="inline-block w-[2px] h-[0.9em] bg-[#b98222] ml-1 align-middle animate-cursor"></span>
+                <span className="relative block mt-1.5 font-headline-lg italic font-normal text-[#b98222] tracking-normal">
+                  {/* Invisible ghost text reserves exact height across all breakpoints = zero layout shift */}
+                  <span className="opacity-0 select-none pointer-events-none block" aria-hidden="true">
+                    Your journey to the cockpit begins here.
+                  </span>
+                  <span className="absolute inset-0 block">
+                    {typedText}
+                    <span className="inline-block w-[2px] h-[0.9em] bg-[#b98222] ml-1 align-middle animate-cursor"></span>
+                  </span>
                 </span>
               </h1>
 
@@ -183,11 +189,11 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full sm:w-auto">
                 <Link
                   href="/admissions"
-                  className="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[#020e25] text-white text-sm font-bold tracking-wide border border-[#020e25] tactile-shadow group"
+                  className="inline-flex items-center justify-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#e4a83b] text-[#020e25] text-sm font-bold tracking-wide border border-[#020e25] tactile-shadow group"
                 >
                   <span>Explore Tuition &amp; Admissions</span>
-                  <span className="material-symbols-outlined text-[18px] text-[#e4a83b] transition-transform duration-300 group-hover:translate-x-1">
-                    arrow_forward
+                  <span className="w-8 h-8 rounded-full bg-[#020e25] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+                    <span className="material-symbols-outlined text-[16px]">north_east</span>
                   </span>
                 </Link>
                 <span className="text-xs text-[#62615d] font-medium">
