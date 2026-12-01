@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 interface TrackPricing {
   total: number;
@@ -203,7 +204,7 @@ export default function AdmissionsPage() {
             {/* Right Summary Card with Tilted Sticky Note */}
             <div className="lg:col-span-5 relative">
               <div className="bg-[#090e1a] text-white rounded-3xl p-6 sm:p-8 border border-[#020e25] tactile-card relative">
-                <div className="hidden sm:block absolute -top-4 -right-3 bg-[#f9ea78] text-[#090909] px-4 py-2 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] rotate-2 font-headline-sm italic text-sm font-bold">
+                <div className="hidden sm:block absolute -top-4 -right-3 bg-[#f9ea78] text-[#090909] px-4 py-2 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] animate-float-slow font-headline-sm italic text-sm font-bold">
                   $3,000 off post-CPL FI!
                 </div>
 
@@ -511,17 +512,19 @@ export default function AdmissionsPage() {
           ========================================== */}
       <section className="w-full py-16 sm:py-24 bg-[#f7f4ed]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
-              Basic Eligibility Criteria
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
-              Clear standards for{" "}
-              <span className="font-headline-lg italic font-normal text-[#b98222]">
-                every intake.
+          <Reveal>
+            <div className="mb-10">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
+                Basic Eligibility Criteria
               </span>
-            </h2>
-          </div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
+                Clear standards for{" "}
+                <span className="font-headline-lg italic font-normal text-[#b98222]">
+                  every intake.
+                </span>
+              </h2>
+            </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {/* PPL Eligibility */}

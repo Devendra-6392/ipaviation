@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import ComparisonSlider from "@/components/ComparisonSlider";
 
 const TYPEWRITER_PHRASES = [
   "Your journey to the cockpit begins here.",
@@ -212,7 +214,7 @@ export default function HomePage() {
                   </Link>
                 </div>
 
-                <div className="hidden sm:block absolute -top-4 -left-3 bg-[#f9ea78] text-[#090909] px-4 py-2.5 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] -rotate-3 font-headline-sm italic text-base font-medium">
+                <div className="hidden sm:block absolute -top-4 -left-3 bg-[#f9ea78] text-[#090909] px-4 py-2.5 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] animate-float-slow font-headline-sm italic text-base font-medium">
                   Excellence. Quality. Safety.
                 </div>
               </div>
@@ -361,6 +363,27 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Interactive Draggable Comparison Slider */}
+          <Reveal delay={100} className="mt-14 pt-12 border-t border-[#d8d4ca]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-1">
+                  India vs Philippines
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#020e25]">
+                  Same ambition.{" "}
+                  <span className="font-headline-lg italic font-normal text-[#b98222]">
+                    Less waiting.
+                  </span>
+                </h3>
+              </div>
+              <span className="text-xs text-[#62615d] font-medium">
+                Slide to compare typical training timelines
+              </span>
+            </div>
+            <ComparisonSlider />
+          </Reveal>
         </div>
       </section>
 
@@ -559,30 +582,52 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* 200 Logged Hours Visual Distribution */}
-              <div className="bg-white rounded-3xl p-6 border border-[#d8d4ca]">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#b98222]">
-                    Where Your Flying Hours Go
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-[#020e25] text-white text-xs font-bold">
-                    200 Logged Hours
-                  </span>
-                </div>
-                <div className="space-y-3">
-                  {HOURS_BREAKDOWN.map((row) => (
-                    <div key={row.label} className="flex flex-col gap-1">
-                      <div className="flex justify-between text-xs font-semibold text-[#020e25]">
-                        <span>{row.label}</span>
-                        <span className="font-bold">{row.hours}</span>
-                      </div>
-                      <div className="w-full h-2 rounded-full bg-[#eee8dd] overflow-hidden">
-                        <div className={`h-full rounded-full ${row.color}`} style={{ width: row.pct }}></div>
-                      </div>
+              {/* 200 Logged Hours Boarding-Pass / Flight Logbook Showcase */}
+              <Reveal delay={120}>
+                <div className="bg-white rounded-3xl border border-[#020e25] shadow-[5px_6px_0_#020e25] overflow-hidden relative">
+                  {/* Top Flight Strip Header */}
+                  <div className="bg-[#020e25] text-white px-6 py-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-sm font-bold text-[#e4a83b]">RPLI</span>
+                      <span className="text-white/40 text-xs">── ✈ ──</span>
+                      <span className="font-mono text-sm font-bold text-[#e4a83b]">RPUM</span>
                     </div>
-                  ))}
+                    <span className="px-3 py-1 rounded-full bg-[#e4a83b] text-[#020e25] text-[11px] font-bold uppercase tracking-wider">
+                      200 Logged Hours
+                    </span>
+                  </div>
+
+                  {/* Perforated Tear Line with Semicircular Ticket Notches */}
+                  <div className="relative h-4 bg-white flex items-center">
+                    <div className="w-3 h-6 rounded-r-full bg-[#eee8dd] border-r border-y border-[#020e25] -ml-[1px]"></div>
+                    <div className="flex-1 border-t-2 border-dashed border-[#d8d4ca] mx-2"></div>
+                    <div className="w-3 h-6 rounded-l-full bg-[#eee8dd] border-l border-y border-[#020e25] -mr-[1px]"></div>
+                  </div>
+
+                  {/* Logbook Hours Bars */}
+                  <div className="px-6 pb-6 pt-2">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#b98222] block mb-4">
+                      Where Your Flying Hours Go
+                    </span>
+                    <div className="space-y-3">
+                      {HOURS_BREAKDOWN.map((row) => (
+                        <div key={row.label} className="flex flex-col gap-1">
+                          <div className="flex justify-between text-xs font-semibold text-[#020e25]">
+                            <span>{row.label}</span>
+                            <span className="font-mono font-bold">{row.hours}</span>
+                          </div>
+                          <div className="w-full h-2.5 rounded-full bg-[#eee8dd] overflow-hidden border border-[#d8d4ca]/60">
+                            <div
+                              className={`h-full rounded-full transition-all duration-1000 ${row.color}`}
+                              style={{ width: row.pct }}
+                            ></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -593,20 +638,22 @@ export default function HomePage() {
           ========================================== */}
       <section className="w-full py-16 sm:py-20 bg-[#f7f4ed]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
-              Leadership
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
-              Meet our{" "}
-              <span className="font-headline-lg italic font-normal text-[#b98222]">
-                experienced leaders.
+          <Reveal>
+            <div className="mb-10">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-2">
+                Leadership
               </span>
-            </h2>
-            <p className="text-sm text-[#62615d] mt-2">
-              &ldquo;Building people. Connecting opportunities. Transforming the future of aviation.&rdquo;
-            </p>
-          </div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
+                Meet our{" "}
+                <span className="font-headline-lg italic font-normal text-[#b98222]">
+                  experienced leaders.
+                </span>
+              </h2>
+              <p className="text-sm text-[#62615d] mt-2">
+                &ldquo;Building people. Connecting opportunities. Transforming the future of aviation.&rdquo;
+              </p>
+            </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             {/* India Co-Founder */}

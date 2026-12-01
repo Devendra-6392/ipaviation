@@ -267,3 +267,26 @@ body::before {
 .animate-cursor {
   animation: blinkCursor 1s step-end infinite;
 }
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-shimmer-gold,
+  .animate-sweep-shine,
+  .animate-radar-wave {
+    animation: none !important;
+  }
+}

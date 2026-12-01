@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 const CAMPUS_METRICS = [
   {
@@ -219,7 +220,7 @@ export default function CampusLifePage() {
                   </div>
                 </div>
 
-                <div className="hidden sm:block absolute -top-4 -left-3 bg-[#f9ea78] text-[#090909] px-4 py-2.5 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] -rotate-3 font-headline-sm italic text-base font-medium">
+                <div className="hidden sm:block absolute -top-4 -left-3 bg-[#f9ea78] text-[#090909] px-4 py-2.5 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] animate-float-slow font-headline-sm italic text-base font-medium">
                   built for focus &amp; rest.
                 </div>
               </div>
@@ -356,32 +357,33 @@ export default function CampusLifePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {visibleGallery.map((item) => (
-              <article
-                key={item.id}
-                className={`rounded-2xl border border-[#090909]/15 p-5 sm:p-6 tactile-card flex flex-col justify-between gap-5 ${item.surface}`}
-              >
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#090909]/10">
-                  <img
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    src={item.fallbackImage || item.image}
-                  />
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-[#020e25] text-[11px] font-bold border border-[#090909]/10">
-                    {item.badge}
-                  </span>
-                </div>
+            {visibleGallery.map((item, idx) => (
+              <Reveal key={item.id} delay={idx * 80}>
+                <article
+                  className={`rounded-2xl border border-[#090909]/15 p-5 sm:p-6 tactile-card flex flex-col justify-between gap-5 h-full ${item.surface}`}
+                >
+                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#090909]/10">
+                    <img
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      src={item.fallbackImage || item.image}
+                    />
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-[#020e25] text-[11px] font-bold border border-[#090909]/10">
+                      {item.badge}
+                    </span>
+                  </div>
 
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest opacity-75 block mb-1">
-                    {item.tag}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">
-                    {item.title}
-                  </h3>
-                  <p className={`text-sm leading-relaxed ${item.descColor}`}>{item.desc}</p>
-                </div>
-              </article>
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-widest opacity-75 block mb-1">
+                      {item.tag}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">
+                      {item.title}
+                    </h3>
+                    <p className={`text-sm leading-relaxed ${item.descColor}`}>{item.desc}</p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
