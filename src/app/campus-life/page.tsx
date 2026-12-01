@@ -148,81 +148,98 @@ export default function CampusLifePage() {
   return (
     <div className="flex flex-col w-full bg-[#f7f4ed] text-[#090909]">
       {/* ==========================================
-          01. ASYMMETRIC TACTILE HERO
+          01. CENTERED EDITORIAL + 3-PHOTO BENTO HERO
           ========================================== */}
       <section className="w-full pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-start">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#eee8dd] border border-[#d8d4ca] text-[11px] font-bold tracking-wider uppercase text-[#020e25] mb-6">
-                <span className="w-2 h-2 rounded-full bg-[#e4a83b] animate-pulse"></span>
-                Residential Sanctuary • Laoag &amp; Mamburao
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#eee8dd] border border-[#d8d4ca] text-[11px] font-bold tracking-wider uppercase text-[#020e25] mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#e4a83b] animate-pulse"></span>
+              Residential Sanctuary • Laoag &amp; Mamburao
+            </span>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
+              Living &amp; thriving{" "}
+              <span className="font-headline-lg italic font-normal text-[#b98222] tracking-normal">
+                above the horizon.
               </span>
+            </h1>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
-                Living &amp; thriving
-                <span className="block mt-1 font-headline-lg italic font-normal text-[#b98222] tracking-normal">
-                  above the horizon.
-                </span>
-              </h1>
+            <p className="text-base sm:text-lg text-[#62615d] leading-relaxed mb-7">
+              Air-conditioned cadet suites, ocean-view terraces, chef-prepared dining, and dedicated ground &amp; simulator briefing rooms built for deep aeronautical focus.
+            </p>
 
-              <p className="text-base sm:text-lg text-[#62615d] leading-relaxed max-w-xl mb-6">
-                Air-conditioned cadet suites, ocean-view terraces, chef-prepared dining, and dedicated ground &amp; simulator briefing rooms built for deep aeronautical focus.
-              </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <Link
+                href="#gallery"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#e4a83b] text-[#020e25] text-xs font-bold uppercase tracking-wider border border-[#020e25] tactile-shadow"
+              >
+                <span>Explore Campus Gallery</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+              </Link>
+              <Link
+                href="/admissions"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#020e25] text-xs font-bold uppercase tracking-wider border border-[#020e25] shadow-[3px_4px_0_#020e25] hover:bg-[#eee8dd] transition-colors"
+              >
+                <span>View Housing Fees</span>
+                <span className="material-symbols-outlined text-[15px]">north_east</span>
+              </Link>
+            </div>
+          </div>
 
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25]">
-                  Air-Conditioned Rooms
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25]">
-                  Indian &amp; Int&apos;l Dining
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25]">
-                  Ocean-View Terrace
+          {/* 3-Photo Staggered Bento Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            <div className="rounded-3xl bg-[#e4e2f5] border border-[#020e25]/15 p-3 tactile-card flex flex-col gap-3">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#020e25]/10">
+                <img
+                  alt="Air-conditioned cadet residence suite"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDensEGGkZAmAui0NzBK2qFAKiI-c5APP4raW0uyAZN5gwhLdiItxlDMpdqxaecP6a8ZGdhumlU-CANBka1eAFHmsBXqAS2PN6uKcXbmipR_q3yvQxWnxlTo3YCjlEcYALKl4SbpPO1mBeu0jh-yMoP0oY71TFoCpZiwA1jxWhJusDB4Q3BmhKNvVG62Cb9mzz8baEJGSGF-V4DaLdo1LOLzJVv6i7XCm8mmOHvDhQ"
+                />
+                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#020e25] text-[10px] font-bold uppercase tracking-wider">
+                  Air-Conditioned Suites
                 </span>
               </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full sm:w-auto">
-                <Link
-                  href="#gallery"
-                  className="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[#020e25] text-white text-sm font-bold tracking-wide border border-[#020e25] tactile-shadow group"
-                >
-                  <span>Explore Campus Gallery</span>
-                  <span className="material-symbols-outlined text-[18px] text-[#e4a83b] transition-transform duration-300 group-hover:translate-x-1">
-                    arrow_forward
-                  </span>
-                </Link>
-                <Link
-                  href="/admissions"
-                  className="text-xs font-bold text-[#020e25] underline underline-offset-4 hover:text-[#b98222] transition-colors"
-                >
-                  View Residential Fee Packages ↗
-                </Link>
+              <div className="px-2 pb-1 flex items-center justify-between text-xs font-bold text-[#020e25]">
+                <span>Private &amp; Twin Rooms</span>
+                <span className="text-[#62615d]">Rw 42dB Quiet</span>
               </div>
             </div>
 
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-3xl bg-[#e4e8f0] border border-[#d8d4ca] p-3 sm:p-4 tactile-card">
-                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#020e25]/10">
-                  <img
-                    alt="Cadet study desk and officer bedroom suite"
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDensEGGkZAmAui0NzBK2qFAKiI-c5APP4raW0uyAZN5gwhLdiItxlDMpdqxaecP6a8ZGdhumlU-CANBka1eAFHmsBXqAS2PN6uKcXbmipR_q3yvQxWnxlTo3YCjlEcYALKl4SbpPO1mBeu0jh-yMoP0oY71TFoCpZiwA1jxWhJusDB4Q3BmhKNvVG62Cb9mzz8baEJGSGF-V4DaLdo1LOLzJVv6i7XCm8mmOHvDhQ"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#020e25]/60 via-transparent to-transparent pointer-events-none"></div>
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                    <span className="text-xs font-bold uppercase tracking-wider">
-                      Officer Suite • Acoustic Pod
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#e4a83b] text-[#020e25] text-[11px] font-bold">
-                      100% On-Campus
-                    </span>
-                  </div>
-                </div>
+            <div className="rounded-3xl bg-[#fbe2c4] border border-[#020e25]/15 p-3 tactile-card flex flex-col gap-3 md:-translate-y-2 relative">
+              <div className="hidden sm:block absolute -top-3 right-4 z-10 bg-[#f9ea78] text-[#090909] px-3 py-1 rounded-lg border border-[#090909] shadow-[2px_3px_0_#090909] rotate-2 font-headline-sm italic text-xs font-bold">
+                ocean-view terrace
+              </div>
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#020e25]/10">
+                <img
+                  alt="Coastal recreation pool and terrace"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz65thYC3HnnOlLCLEoRQ4O8idT_S1aLeeUbUsvLwEWQvFSu-gejSchu7gmuY_eVdQxg"
+                />
+                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#020e25] text-[#e4a83b] text-[10px] font-bold uppercase tracking-wider">
+                  Lounge &amp; Pool
+                </span>
+              </div>
+              <div className="px-2 pb-1 flex items-center justify-between text-xs font-bold text-[#020e25]">
+                <span>Seaside Recovery</span>
+                <span className="text-[#795f20]">Occidental Mindoro</span>
+              </div>
+            </div>
 
-                <div className="hidden sm:block absolute -top-4 -left-3 bg-[#f9ea78] text-[#090909] px-4 py-2.5 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] animate-float-slow font-headline-sm italic text-base font-medium">
-                  built for focus &amp; rest.
-                </div>
+            <div className="rounded-3xl bg-[#090e1a] text-white border border-[#020e25] p-3 tactile-card flex flex-col gap-3">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10">
+                <img
+                  alt="Aviators Bistro dining hall"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6M_tP1lb1QE4M8ypDJ_m8hcvZ1dowHAicAdc8vNmGhNnJFq-aZ6s6pafostkHnzPcyvx5BKrjsYMHaXNIsJfvQzijQGBSP0i76WD91yL5pIRCx_ycUZkDcGliQw6Wqk2tZAOUcEMyp92P9vl96Lz72Fh1iXWeLwBZEQd6ZgeLDnJj1oZUTvhpKJAABMDa-cSLrgI7AbaPK84XDIaKm-l9ARLhpeF1uSwE9tF83qc"
+                />
+                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#e4a83b] text-[#020e25] text-[10px] font-bold uppercase tracking-wider">
+                  3× Daily Meals
+                </span>
+              </div>
+              <div className="px-2 pb-1 flex items-center justify-between text-xs font-bold">
+                <span>Aviators Bistro</span>
+                <span className="text-[#e4a83b]">Indian &amp; Int&apos;l</span>
               </div>
             </div>
           </div>

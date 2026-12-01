@@ -151,340 +151,92 @@ export default function AdmissionsPage() {
   return (
     <div className="flex flex-col w-full bg-[#f7f4ed] text-[#090909]">
       {/* ==========================================
-          01. ASYMMETRIC TACTILE HERO
+          01. DARK NAVY BRIEFING HERO + 3-COLUMN FEE TICKET STRIP
           ========================================== */}
-      <section className="w-full pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 flex flex-col items-start">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#eee8dd] border border-[#d8d4ca] text-[11px] font-bold tracking-wider uppercase text-[#020e25] mb-6">
+      <section className="w-full bg-[#090e1a] text-white pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-[#020e25] relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#e4a83b]/10 blur-3xl rounded-full pointer-events-none"></div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#e4a83b]/40 text-[11px] font-bold tracking-wider uppercase text-[#e4a83b] mb-5">
                 <span className="w-2 h-2 rounded-full bg-[#e4a83b] animate-pulse"></span>
-                Programme Investment &amp; Admissions
+                Programme Investment • 2025–2026 Cadet Cohorts
               </span>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
-                Invest in your aviation career,
-                <span className="block mt-1 font-headline-lg italic font-normal text-[#b98222] tracking-normal">
-                  clear fees, zero surprises.
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.08] text-white mb-4">
+                Invest in your wings,{" "}
+                <span className="font-headline-lg italic font-normal text-[#e4a83b] tracking-normal">
+                  zero hidden fees.
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#62615d] leading-relaxed max-w-xl mb-6">
-                CPL + IR training package from <strong>USD 55,000 – 65,000</strong> with a transparent 50% / 25% / 25% instalment schedule and zero bank exchange fees through our Indian strategic partner.
+              <p className="text-base sm:text-lg text-[#a5aab8] leading-relaxed">
+                Transparent CPL + IR fee structure with a 3-instalment milestone plan and zero international bank exchange charges through our Indian strategic partner.
               </p>
-
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25]">
-                  50% / 25% / 25% Instalments
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25]">
-                  No Extra Exchange Fees
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25]">
-                  $3,000 Post-CPL FI Discount
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <a
-                  href="#tuition-calculator"
-                  className="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[#020e25] text-white text-sm font-bold tracking-wide border border-[#020e25] tactile-shadow group"
-                >
-                  <span>Configure Your Estimate</span>
-                  <span className="material-symbols-outlined text-[18px] text-[#e4a83b]">
-                    calculate
-                  </span>
-                </a>
-                <span className="text-xs text-[#62615d] font-medium">
-                  ipaviationsolutions@gmail.com • +1 800-FLY-HIGH
-                </span>
-              </div>
             </div>
 
-            {/* Right Summary Card with Tilted Sticky Note */}
-            <div className="lg:col-span-5 relative">
-              <div className="bg-[#090e1a] text-white rounded-3xl p-6 sm:p-8 border border-[#020e25] tactile-card relative">
-                <div className="hidden sm:block absolute -top-4 -right-3 bg-[#f9ea78] text-[#090909] px-4 py-2 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] animate-float-slow font-headline-sm italic text-sm font-bold">
-                  $3,000 off post-CPL FI!
-                </div>
-
-                <span className="text-[#e4a83b] text-xs font-bold uppercase tracking-widest block mb-2">
-                  CPL + IR Training Package
-                </span>
-                <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
-                  USD 55,000 – 65,000
-                </div>
-                <p className="text-xs text-[#a5aab8] mb-6">
-                  Final fee confirmed in your written student agreement.
-                </p>
-
-                <div className="space-y-3 pt-4 border-t border-white/15 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-[#a5aab8]">1. At Enrolment (50%)</span>
-                    <span className="font-bold text-[#e4a83b]">USD 27,500 – 32,500</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#a5aab8]">2. Mid-Programme (25%)</span>
-                    <span className="font-bold text-white">USD 13,750 – 16,250</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#a5aab8]">3. Before Completion (25%)</span>
-                    <span className="font-bold text-white">USD 13,750 – 16,250</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==========================================
-          02. INTERACTIVE TUITION ESTIMATOR (DARK BREAK)
-          ========================================== */}
-      <section
-        id="tuition-calculator"
-        className="w-full bg-[#090e1a] text-[#fffaf3] py-16 sm:py-20 border-y border-[#020e25]"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header & Currency Switcher */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="text-[#e4a83b] text-xs font-bold uppercase tracking-widest block mb-2">
-                Interactive Ledger
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
-                Configure your{" "}
-                <span className="font-headline-lg italic font-normal text-[#e4a83b]">
-                  cadet syllabus.
-                </span>
-              </h2>
-            </div>
-
-            <div className="inline-flex items-center gap-1 bg-[#151b2b] p-1.5 rounded-full border border-white/15 self-start sm:self-auto">
-              {(["USD", "INR", "PHP"] as const).map((curr) => (
-                <button
-                  key={curr}
-                  type="button"
-                  onClick={() => setCurrency(curr)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                    currency === curr
-                      ? "bg-[#e4a83b] text-[#020e25]"
-                      : "text-white/75 hover:text-white"
-                  }`}
-                >
-                  {curr}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Configurator Controls */}
-            <div className="lg:col-span-7 flex flex-col gap-5">
-              {/* Step 1: Track */}
-              <div className="p-6 rounded-2xl bg-[#151b2b] border border-white/15">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b] block mb-4">
-                  01 / Select Course Track
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {Object.entries(TRACK_PRICING).map(([key, info]) => {
-                    const active = programTrack === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setProgramTrack(key)}
-                        className={`text-left p-4 rounded-xl border transition-all cursor-pointer ${
-                          active
-                            ? "bg-[#e4a83b] text-[#090909] border-[#090909] shadow-[3px_4px_0_#fffaf3]"
-                            : "bg-[#090e1a] text-white border-white/15 hover:border-[#e4a83b]/50"
-                        }`}
-                      >
-                        <div className="text-xs font-bold mb-1">{info.label}</div>
-                        <div
-                          className={`text-base font-bold ${
-                            active ? "text-[#090909]" : "text-[#e4a83b]"
-                          }`}
-                        >
-                          {formatPrice(info.total)}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Step 2: Base & Housing */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="p-6 rounded-2xl bg-[#151b2b] border border-white/15">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b] block mb-3">
-                    02 / Runway Base
-                  </span>
-                  <div className="space-y-2.5">
-                    {[
-                      { val: "laoag_and_mamburao", label: "Laoag + Mamburao (Standard)" },
-                      { val: "laoag_only", label: "Laoag Int'l Dedicated (+$1,500)" },
-                    ].map((opt) => (
-                      <button
-                        key={opt.val}
-                        type="button"
-                        onClick={() => setFlightBase(opt.val)}
-                        className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                          flightBase === opt.val
-                            ? "bg-[#e4a83b] text-[#090909] border-[#090909]"
-                            : "bg-[#090e1a] text-white border-white/15"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#151b2b] border border-white/15">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b] block mb-3">
-                    03 / Student Room
-                  </span>
-                  <div className="space-y-2.5">
-                    {[
-                      { val: "twin_dorm", label: "Twin-Share AC Room (Included)" },
-                      { val: "private_suite", label: "Private Officer Suite (+$3,400)" },
-                    ].map((opt) => (
-                      <button
-                        key={opt.val}
-                        type="button"
-                        onClick={() => setHousing(opt.val)}
-                        className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                          housing === opt.val
-                            ? "bg-[#e4a83b] text-[#090909] border-[#090909]"
-                            : "bg-[#090e1a] text-white border-white/15"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 4: Add-ons */}
-              <div className="p-6 rounded-2xl bg-[#151b2b] border border-white/15">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b] block mb-3">
-                  04 / Optional Training Enhancements
-                </span>
-                <div className="flex flex-wrap gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setAddonG1000(!addonG1000)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                      addonG1000
-                        ? "bg-[#e4a83b] text-[#090909] border-[#090909]"
-                        : "bg-[#090e1a] text-white border-white/20"
-                    }`}
-                  >
-                    {addonG1000 ? "✓ " : "+ "}Glass Cockpit Pack ({formatPrice(2200)})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAddonTwinExtra(!addonTwinExtra)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                      addonTwinExtra
-                        ? "bg-[#e4a83b] text-[#090909] border-[#090909]"
-                        : "bg-[#090e1a] text-white border-white/20"
-                    }`}
-                  >
-                    {addonTwinExtra ? "✓ " : "+ "}PA-23 Multi-Engine +15h ({formatPrice(4800)})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAddonDgcaConcierge(!addonDgcaConcierge)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                      addonDgcaConcierge
-                        ? "bg-[#e4a83b] text-[#090909] border-[#090909]"
-                        : "bg-[#090e1a] text-white border-white/20"
-                    }`}
-                  >
-                    {addonDgcaConcierge ? "✓ " : "+ "}India DGCA Liaison ({formatPrice(1850)})
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Sticky Live Summary Card */}
-            <div className="lg:col-span-5 lg:sticky lg:top-24 bg-[#f7f4ed] text-[#020e25] rounded-3xl p-6 sm:p-8 border border-[#020e25] shadow-[6px_8px_0_#e4a83b]">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-1">
-                Estimated Total Investment
-              </span>
-              <div className="text-3xl sm:text-4xl font-bold tracking-tight text-[#020e25] mb-1">
-                {formatPrice(calculation.grandTotal)}
-              </div>
-              <p className="text-xs text-[#62615d] mb-6">
-                {calculation.label} • {calculation.housingLabel}
-              </p>
-
-              <div className="space-y-2.5 py-4 border-y border-[#d8d4ca] text-xs">
-                <div className="flex justify-between">
-                  <span className="text-[#62615d]">Flight Operations &amp; Fuel</span>
-                  <span className="font-bold">{formatPrice(calculation.flightCost)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#62615d]">Redbird / Fixed-Base Simulators</span>
-                  <span className="font-bold">{formatPrice(calculation.simCost)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#62615d]">Ground School &amp; Exams</span>
-                  <span className="font-bold">{formatPrice(calculation.groundCost)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#62615d]">Cadet Accommodation</span>
-                  <span className="font-bold">{formatPrice(calculation.housingCost)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[#62615d]">Selected Enhancements</span>
-                  <span className="font-bold">{formatPrice(calculation.addonCost)}</span>
-                </div>
-              </div>
-
-              <div className="mt-5 mb-6">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#020e25] block mb-2.5">
-                  3-Instalment Schedule (50% / 25% / 25%)
-                </span>
-                <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="p-2.5 rounded-xl bg-white border border-[#d8d4ca]">
-                    <span className="text-[10px] text-[#62615d] block">50% Start</span>
-                    <span className="font-bold text-[#020e25]">
-                      {formatPrice(calculation.tranche1)}
-                    </span>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white border border-[#d8d4ca]">
-                    <span className="text-[10px] text-[#62615d] block">25% Mid</span>
-                    <span className="font-bold text-[#020e25]">
-                      {formatPrice(calculation.tranche2)}
-                    </span>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white border border-[#d8d4ca]">
-                    <span className="text-[10px] text-[#62615d] block">25% Final</span>
-                    <span className="font-bold text-[#020e25]">
-                      {formatPrice(calculation.tranche3)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+              <a
+                href="#tuition-calculator"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#e4a83b] text-[#020e25] text-xs font-bold uppercase tracking-wider border border-[#020e25] shadow-[4px_5px_0_#fffaf3] hover:-translate-y-0.5 transition-all"
+              >
+                <span>Open Tuition Estimator</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
+              </a>
               <a
                 href="#application-intake"
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#e4a83b] text-[#020e25] border border-[#020e25] text-xs font-bold uppercase tracking-wider tactile-shadow"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold uppercase tracking-wider border border-white/20 transition-colors"
               >
-                <span>Lock In This Estimate</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <span>Direct Cadet Application</span>
+                <span className="material-symbols-outlined text-[15px]">north_east</span>
               </a>
             </div>
           </div>
+
+          {/* 3-Column Fee Ticket Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-6 rounded-2xl bg-[#e4a83b] text-[#020e25] border border-[#090909] shadow-[4px_5px_0_#fffaf3] -rotate-[0.5deg]">
+              <span className="text-[10px] font-bold uppercase tracking-widest opacity-80 block mb-1">
+                01 / CPL + IR Package
+              </span>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight mb-1">
+                USD 55,000 – 65,000
+              </div>
+              <p className="text-xs font-medium opacity-85">
+                Final fee confirmed in your written student agreement.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#151b2b] border border-white/15 flex flex-col justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#e4a83b] block mb-1">
+                02 / 3-Instalment Schedule
+              </span>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">
+                50% · 25% · 25%
+              </div>
+              <p className="text-xs text-[#a5aab8]">
+                $27.5k–$32.5k start • $13.75k–$16.25k mid • $13.75k–$16.25k final
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#151b2b] border border-white/15 flex flex-col justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#e4a83b] block mb-1">
+                03 / Build Beyond CPL
+              </span>
+              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">
+                USD 3,000 Off
+              </div>
+              <p className="text-xs text-[#a5aab8]">
+                Post-CPL Flight Instructor (FI) discount + no bank exchange charges.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ==========================================
-          03. GOLD MARQUEE STRIP
+          02. GOLD MARQUEE STRIP
           ========================================== */}
       <div className="w-full bg-[#e4a83b] text-[#020e25] py-3.5 border-b border-[#020e25] overflow-hidden">
         <div className="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap">
@@ -506,6 +258,251 @@ export default function AdmissionsPage() {
           <span>✳</span>
         </div>
       </div>
+
+      {/* ==========================================
+          03. INTERACTIVE TUITION ESTIMATOR (LIGHT TACTILE SECTION)
+          ========================================== */}
+      <section
+        id="tuition-calculator"
+        className="w-full bg-[#eee8dd]/75 text-[#090909] py-16 sm:py-20 border-b border-[#d8d4ca]"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header & Currency Switcher */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="text-[#b98222] text-xs font-bold uppercase tracking-widest block mb-2">
+                Interactive Ledger
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#020e25]">
+                Configure your{" "}
+                <span className="font-headline-lg italic font-normal text-[#b98222]">
+                  cadet syllabus.
+                </span>
+              </h2>
+            </div>
+
+            <div className="inline-flex items-center gap-1 bg-white p-1.5 rounded-full border border-[#d8d4ca] self-start sm:self-auto">
+              {(["USD", "INR", "PHP"] as const).map((curr) => (
+                <button
+                  key={curr}
+                  type="button"
+                  onClick={() => setCurrency(curr)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    currency === curr
+                      ? "bg-[#020e25] text-white"
+                      : "text-[#020e25]/70 hover:text-[#020e25]"
+                  }`}
+                >
+                  {curr}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Configurator Controls */}
+            <div className="lg:col-span-7 flex flex-col gap-5">
+              {/* Step 1: Track */}
+              <div className="p-6 rounded-2xl bg-white border border-[#d8d4ca]">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-4">
+                  01 / Select Course Track
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {Object.entries(TRACK_PRICING).map(([key, info]) => {
+                    const active = programTrack === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setProgramTrack(key)}
+                        className={`text-left p-4 rounded-xl border transition-all cursor-pointer ${
+                          active
+                            ? "bg-[#020e25] text-white border-[#020e25] shadow-[3px_4px_0_#e4a83b]"
+                            : "bg-[#f7f4ed] text-[#020e25] border-[#d8d4ca] hover:border-[#020e25]/40"
+                        }`}
+                      >
+                        <div className="text-xs font-bold mb-1">{info.label}</div>
+                        <div
+                          className={`text-base font-bold ${
+                            active ? "text-[#e4a83b]" : "text-[#020e25]"
+                          }`}
+                        >
+                          {formatPrice(info.total)}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 2: Base & Housing */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="p-6 rounded-2xl bg-white border border-[#d8d4ca]">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-3">
+                    02 / Runway Base
+                  </span>
+                  <div className="space-y-2.5">
+                    {[
+                      { val: "laoag_and_mamburao", label: "Laoag + Mamburao (Standard)" },
+                      { val: "laoag_only", label: "Laoag Int'l Dedicated (+$1,500)" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.val}
+                        type="button"
+                        onClick={() => setFlightBase(opt.val)}
+                        className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                          flightBase === opt.val
+                            ? "bg-[#020e25] text-white border-[#020e25]"
+                            : "bg-[#f7f4ed] text-[#020e25] border-[#d8d4ca]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-white border border-[#d8d4ca]">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-3">
+                    03 / Student Room
+                  </span>
+                  <div className="space-y-2.5">
+                    {[
+                      { val: "twin_dorm", label: "Twin-Share AC Room (Included)" },
+                      { val: "private_suite", label: "Private Officer Suite (+$3,400)" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.val}
+                        type="button"
+                        onClick={() => setHousing(opt.val)}
+                        className={`w-full text-left px-4 py-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                          housing === opt.val
+                            ? "bg-[#020e25] text-white border-[#020e25]"
+                            : "bg-[#f7f4ed] text-[#020e25] border-[#d8d4ca]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 4: Add-ons */}
+              <div className="p-6 rounded-2xl bg-white border border-[#d8d4ca]">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#b98222] block mb-3">
+                  04 / Optional Training Enhancements
+                </span>
+                <div className="flex flex-wrap gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setAddonG1000(!addonG1000)}
+                    className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                      addonG1000
+                        ? "bg-[#e4a83b] text-[#020e25] border-[#020e25]"
+                        : "bg-[#f7f4ed] text-[#020e25] border-[#d8d4ca]"
+                    }`}
+                  >
+                    {addonG1000 ? "✓ " : "+ "}Glass Cockpit Pack ({formatPrice(2200)})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAddonTwinExtra(!addonTwinExtra)}
+                    className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                      addonTwinExtra
+                        ? "bg-[#e4a83b] text-[#020e25] border-[#020e25]"
+                        : "bg-[#f7f4ed] text-[#020e25] border-[#d8d4ca]"
+                    }`}
+                  >
+                    {addonTwinExtra ? "✓ " : "+ "}PA-23 Multi-Engine +15h ({formatPrice(4800)})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAddonDgcaConcierge(!addonDgcaConcierge)}
+                    className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                      addonDgcaConcierge
+                        ? "bg-[#e4a83b] text-[#020e25] border-[#020e25]"
+                        : "bg-[#f7f4ed] text-[#020e25] border-[#d8d4ca]"
+                    }`}
+                  >
+                    {addonDgcaConcierge ? "✓ " : "+ "}India DGCA Liaison ({formatPrice(1850)})
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Sticky Live Summary Card */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24 bg-[#090e1a] text-white rounded-3xl p-6 sm:p-8 border border-[#020e25] shadow-[6px_8px_0_#e4a83b]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b] block mb-1">
+                Estimated Total Investment
+              </span>
+              <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1">
+                {formatPrice(calculation.grandTotal)}
+              </div>
+              <p className="text-xs text-[#a5aab8] mb-6">
+                {calculation.label} • {calculation.housingLabel}
+              </p>
+
+              <div className="space-y-2.5 py-4 border-y border-white/15 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-[#a5aab8]">Flight Operations &amp; Fuel</span>
+                  <span className="font-bold text-white">{formatPrice(calculation.flightCost)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#a5aab8]">Redbird / Fixed-Base Simulators</span>
+                  <span className="font-bold text-white">{formatPrice(calculation.simCost)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#a5aab8]">Ground School &amp; Exams</span>
+                  <span className="font-bold text-white">{formatPrice(calculation.groundCost)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#a5aab8]">Cadet Accommodation</span>
+                  <span className="font-bold text-white">{formatPrice(calculation.housingCost)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#a5aab8]">Selected Enhancements</span>
+                  <span className="font-bold text-[#e4a83b]">{formatPrice(calculation.addonCost)}</span>
+                </div>
+              </div>
+
+              <div className="mt-5 mb-6">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#e4a83b] block mb-2.5">
+                  3-Instalment Schedule (50% / 25% / 25%)
+                </span>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="p-2.5 rounded-xl bg-[#151b2b] border border-white/10">
+                    <span className="text-[10px] text-[#a5aab8] block">50% Start</span>
+                    <span className="font-bold text-white">
+                      {formatPrice(calculation.tranche1)}
+                    </span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-[#151b2b] border border-white/10">
+                    <span className="text-[10px] text-[#a5aab8] block">25% Mid</span>
+                    <span className="font-bold text-white">
+                      {formatPrice(calculation.tranche2)}
+                    </span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-[#151b2b] border border-white/10">
+                    <span className="text-[10px] text-[#a5aab8] block">25% Final</span>
+                    <span className="font-bold text-white">
+                      {formatPrice(calculation.tranche3)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="#application-intake"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#e4a83b] text-[#020e25] border border-[#020e25] text-xs font-bold uppercase tracking-wider shadow-[3px_4px_0_#fffaf3] hover:-translate-y-0.5 transition-all"
+              >
+                <span>Lock In This Estimate</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ==========================================
           04. 3-TONE ELIGIBILITY & INDIA PATHWAY CARDS
