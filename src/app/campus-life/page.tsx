@@ -39,7 +39,7 @@ export default function CampusLifePage() {
     <div className="flex flex-col w-full">
 <div className="flex flex-col w-full">
 {/*  Top Telemetry & Editorial Header  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter pt-space-md lg:pt-space-lg">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter pt-space-md lg:pt-space-lg">
 {/*  Meta Telemetry Ribbon  */}
 <div className="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-surface-variant">
 <div className="flex items-center gap-space-xs font-label-caps text-label-caps text-secondary uppercase tracking-widest">
@@ -89,7 +89,7 @@ export default function CampusLifePage() {
 </div>
 </section>
 {/*  Gallery Interactive Category Navigation  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-lg lg:mt-space-xl">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter mt-space-lg lg:mt-space-xl">
 <div className="flex items-center justify-between pb-space-xs border-b border-surface-variant overflow-x-auto no-scrollbar">
 <div className="flex items-center gap-space-xs lg:gap-space-sm min-w-max" id="gallery-tabs">
 <button className={`filter-tab px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-all ${category === "all" ? "bg-primary text-on-primary shadow-sm" : "bg-surface-container hover:bg-surface-container-high text-on-surface"}`} onClick={() => setCategory("all")}>
@@ -115,10 +115,10 @@ export default function CampusLifePage() {
 </div>
 </section>
 {/*  Featured Asymmetric Editorial Gallery Showcase  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-md">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter mt-space-md">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md" id="gallery-container">
 {/*  Card 1: Officer Suite (Large 7 cols)  */}
-<article className={`gallery-item lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "suites" ? "flex" : "hidden"}`} data-category="suites">
+<article className={`gallery-item lg:col-span-7 bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "suites" ? "flex" : "hidden"}`} data-category="suites">
 <div className="relative w-full h-80 lg:h-[420px] rounded-lg overflow-hidden group">
 <img alt="Cadet study desk and officer bedroom suite" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDensEGGkZAmAui0NzBK2qFAKiI-c5APP4raW0uyAZN5gwhLdiItxlDMpdqxaecP6a8ZGdhumlU-CANBka1eAFHmsBXqAS2PN6uKcXbmipR_q3yvQxWnxlTo3YCjlEcYALKl4SbpPO1mBeu0jh-yMoP0oY71TFoCpZiwA1jxWhJusDB4Q3BmhKNvVG62Cb9mzz8baEJGSGF-V4DaLdo1LOLzJVv6i7XCm8mmOHvDhQ"/>
 <div className="absolute top-4 left-4">
@@ -147,7 +147,7 @@ export default function CampusLifePage() {
 </div>
 </article>
 {/*  Card 2: Coastal Recreation & Pool (5 cols)  */}
-<article className={`gallery-item lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "recreation" ? "flex" : "hidden"}`} data-category="recreation">
+<article className={`gallery-item lg:col-span-5 bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "recreation" ? "flex" : "hidden"}`} data-category="recreation">
 <div className="relative w-full h-80 lg:h-[420px] rounded-lg overflow-hidden group">
 <img alt="Cadets enjoying the seaside swimming pool at Mamburao base" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf_pNbHXhhFyYIpYJ-UFHGh1-0Ed1owe5HwKMCSACN6H_aKoNj_E0EgM_qOe5bWpKHmS_1Lzsrg6B7y6tfhN6aSkwjdug_IqrIMwFe0DEEJtkWgW0-v3C07e1pHZSsLS0PNbb_VQOHSq8PLyJF7RjMk-gcw4d7P16H-OXshPo4Ffdb2_Gmpfn8wMxZUGPFxoCIVZotlTS0PY4dBrJEz02KT3BrtYylkd10vgRApv8"/>
 <div className="absolute top-4 left-4">
@@ -176,7 +176,7 @@ export default function CampusLifePage() {
 </div>
 </article>
 {/*  Card 3: Aviators Bistro & Dining (5 cols)  */}
-<article className={`gallery-item lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "dining" ? "flex" : "hidden"}`} data-category="dining">
+<article className={`gallery-item lg:col-span-5 bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "dining" ? "flex" : "hidden"}`} data-category="dining">
 <div className="relative w-full h-80 rounded-lg overflow-hidden group">
 <img alt="Cadets dining together in the high-ceiling Aviators Bistro" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6M_tP1lb1QE4M8ypDJ_m8hcvZ1dowHAicAdc8vNmGhNnJFq-aZ6s6pafostkHnzPcyvx5BKrjsYMHaXNIsJfvQzijQGBSP0i76WD91yL5pIRCx_ycUZkDcGliQw6Wqk2tZAOUcEMyp92P9vl96Lz72Fh1iXWeLwBZEQd6ZgeLDnJj1oZUTvhpKJAABMDa-cSLrgI7AbaPK84XDIaKm-l9ARLhpeF1uSwE9tF83qc"/>
 <div className="absolute top-4 left-4">
@@ -197,7 +197,7 @@ export default function CampusLifePage() {
 </div>
 </article>
 {/*  Card 4: Study Library & Briefing Hub (7 cols)  */}
-<article className={`gallery-item lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "study" ? "flex" : "hidden"}`} data-category="study">
+<article className={`gallery-item lg:col-span-7 bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] p-space-md lg:p-space-lg shadow-sm flex-col gap-space-md transition-all duration-300 ${category === "all" || category === "study" ? "flex" : "hidden"}`} data-category="study">
 <div className="relative w-full h-80 rounded-lg overflow-hidden group">
 <img alt="Student pilots studying aeronautical charts and flight screens in the campus library" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4jrAN7C0eTBGhPaWMvTIYLaoKC8gCHQ7_CMjzA-v462qypnjqseb2KDEXpYu75ZaxDz2BkmZzWE0AW20GfpkgM9dlshYdI-NOL-hxTligtgNU_2lGxb9exqltRsQAqGQHbNH7B2sLUhzVWLKKe45nRCw5Ndkhffu-2hIqYNDbvK6SMGnq6KUjW6MpwWGmGF0kFAtNzL7F1DlJBYbJOw3aCsGdEduPwI_6G1pBdmE"/>
 <div className="absolute top-4 left-4">
@@ -223,7 +223,7 @@ export default function CampusLifePage() {
 </div>
 </section>
 {/*  Interactive Virtual Floor Plan & Architectural Schematic  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
 <div className="bg-surface-container-low rounded-xl p-space-md lg:p-space-xl shadow-sm">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
 {/*  Interactive Schematic Visual  */}
@@ -295,7 +295,7 @@ export default function CampusLifePage() {
 </div>
 {/*  Hotspot Dynamic Inspector Card  */}
 <div className="lg:col-span-5 flex flex-col gap-space-md">
-<div className="bg-surface-container-lowest p-space-md lg:p-space-lg rounded-xl shadow-sm" id="hotspot-detail">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md lg:p-space-lg rounded-xl shadow-sm" id="hotspot-detail">
 <div className="flex items-center gap-space-xs text-secondary font-label-caps text-label-caps mb-1 uppercase">
 <span className="material-symbols-outlined text-[18px]">verified_user</span>
 <span>Cadet Ergonomics Standard</span>
@@ -347,7 +347,7 @@ export default function CampusLifePage() {
 </div>
 </section>
 {/*  Accommodation Tier Comparison Cards  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
 <div className="flex flex-col gap-space-xs text-center max-w-2xl mx-auto mb-space-lg">
 <span className="font-label-caps text-label-caps text-secondary tracking-widest uppercase font-semibold">Tiered Boarding Structure</span>
 <h2 className="font-headline-lg text-headline-lg text-primary">Residence Options Tailored for Focus</h2>
@@ -357,7 +357,7 @@ export default function CampusLifePage() {
 </div>
 <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md lg:gap-space-lg">
 {/*  Tier 1: Twin Suite  */}
-<div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] p-space-lg shadow-sm flex flex-col justify-between">
 <div className="flex flex-col gap-space-sm">
 <div className="flex items-center justify-between">
 <span className="px-space-sm py-1 rounded-full bg-surface-container text-primary font-label-caps text-label-caps">Included In Tuition</span>
@@ -401,7 +401,7 @@ export default function CampusLifePage() {
 </div>
 </div>
 {/*  Tier 2: Private Officer Suite (Prominent)  */}
-<div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col justify-between relative ring-2 ring-secondary/40">
+<div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] p-space-lg shadow-md flex flex-col justify-between relative ring-2 ring-secondary/40">
 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-secondary text-on-secondary px-space-md py-0.5 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-sm">
           Recommended for Senior Cadets
         </div>
@@ -448,7 +448,7 @@ export default function CampusLifePage() {
 </div>
 </div>
 {/*  Tier 3: Mamburao Beachfront Bungalow  */}
-<div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] p-space-lg shadow-sm flex flex-col justify-between">
 <div className="flex flex-col gap-space-sm">
 <div className="flex items-center justify-between">
 <span className="px-space-sm py-1 rounded-full bg-surface-container text-primary font-label-caps text-label-caps">Cross-Country Base</span>
@@ -494,7 +494,7 @@ export default function CampusLifePage() {
 </div>
 </section>
 {/*  Horizontal Rhythmic Timeline: A Day in Cadet Life  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
 <div className="bg-surface-container-low rounded-xl p-space-md lg:p-space-xl shadow-sm">
 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mb-space-lg">
 <div>
@@ -509,7 +509,7 @@ export default function CampusLifePage() {
 {/*  Horizontal Step Cards  */}
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
 {/*  Event 1  */}
-<div className="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
 <span className="font-label-caps text-label-caps text-secondary font-bold">06:00 AM • MORNING CALL</span>
 <h4 className="font-title-lg text-title-lg text-primary">Weather Briefing &amp; Nutrition</h4>
 <p className="font-body-sm text-body-sm text-on-surface-variant">
@@ -517,7 +517,7 @@ export default function CampusLifePage() {
           </p>
 </div>
 {/*  Event 2  */}
-<div className="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
 <span className="font-label-caps text-label-caps text-secondary font-bold">07:30 AM • RUNWAY SORTIE</span>
 <h4 className="font-title-lg text-title-lg text-primary">Flight Block Sortie 1</h4>
 <p className="font-body-sm text-body-sm text-on-surface-variant">
@@ -525,7 +525,7 @@ export default function CampusLifePage() {
           </p>
 </div>
 {/*  Event 3  */}
-<div className="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
 <span className="font-label-caps text-label-caps text-secondary font-bold">12:30 PM • MIDDAY RECESS</span>
 <h4 className="font-title-lg text-title-lg text-primary">Hot Lunch &amp; Instructor Debrief</h4>
 <p className="font-body-sm text-body-sm text-on-surface-variant">
@@ -533,7 +533,7 @@ export default function CampusLifePage() {
           </p>
 </div>
 {/*  Event 4  */}
-<div className="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-lg shadow-sm flex flex-col gap-space-xs">
 <span className="font-label-caps text-label-caps text-secondary font-bold">05:30 PM • DOWNTIME &amp; PREP</span>
 <h4 className="font-title-lg text-title-lg text-primary">Seaside Swim &amp; Next-Day Plan</h4>
 <p className="font-body-sm text-body-sm text-on-surface-variant">
@@ -544,7 +544,7 @@ export default function CampusLifePage() {
 </div>
 </section>
 {/*  Health, Safety & Cultural Wellbeing Infrastructure  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl">
 <div className="flex flex-col gap-space-xs max-w-2xl mb-space-lg">
 <span className="font-label-caps text-label-caps text-secondary tracking-widest uppercase font-semibold">Institutional Safety Shield</span>
 <h2 className="font-headline-lg text-headline-lg text-primary">Complete Resident Welfare &amp; Support</h2>
@@ -554,7 +554,7 @@ export default function CampusLifePage() {
 </div>
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
 {/*  Welfare Card 1  */}
-<div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
 <div className="w-10 h-10 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-2">
 <span className="material-symbols-outlined text-[22px]">medical_services</span>
 </div>
@@ -564,7 +564,7 @@ export default function CampusLifePage() {
         </p>
 </div>
 {/*  Welfare Card 2  */}
-<div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
 <div className="w-10 h-10 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-2">
 <span className="material-symbols-outlined text-[22px]">shield</span>
 </div>
@@ -574,7 +574,7 @@ export default function CampusLifePage() {
         </p>
 </div>
 {/*  Welfare Card 3  */}
-<div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
 <div className="w-10 h-10 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-2">
 <span className="material-symbols-outlined text-[22px]">restaurant</span>
 </div>
@@ -584,7 +584,7 @@ export default function CampusLifePage() {
         </p>
 </div>
 {/*  Welfare Card 4  */}
-<div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg rounded-xl shadow-sm flex flex-col gap-space-xs">
 <div className="w-10 h-10 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary mb-2">
 <span className="material-symbols-outlined text-[22px]">support_agent</span>
 </div>
@@ -596,7 +596,7 @@ export default function CampusLifePage() {
 </div>
 </section>
 {/*  Reservation & Virtual Tour Call-to-Action Panel  */}
-<section className="w-full max-w-7xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl mb-space-xl">
+<section className="w-full max-w-6xl mx-auto px-gutter-mobile lg:px-gutter mt-space-xl mb-space-xl">
 <div className="bg-primary text-on-primary rounded-xl p-space-lg lg:p-space-xl shadow-md relative overflow-hidden">
 {/*  Decorative faint aeronautical compass SVG bg  */}
 <div className="absolute -right-20 -bottom-20 w-96 h-96 opacity-10 pointer-events-none">

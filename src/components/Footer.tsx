@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#070e1c] text-[#dcdad1] mt-24 border-t border-primary/20 relative overflow-hidden">
+    <footer className="w-full bg-[#090e1a] text-[#dcdad1] border-t border-[#020e25] relative overflow-hidden">
       {/* Subtle luxury glow effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-secondary/5 blur-3xl pointer-events-none rounded-full"></div>
 

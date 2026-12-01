@@ -115,7 +115,7 @@ export default function AdmissionsPage() {
       <div className="flex flex-col w-full">
         {/*  Telemetry Bar  */}
         <section className="w-full bg-surface-container-low py-space-sm px-gutter-mobile lg:px-gutter shadow-[0_1px_0_0_rgba(23,36,59,0.06)]">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-2 text-on-surface-variant font-label-caps text-label-caps">
+          <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-y-2 text-on-surface-variant font-label-caps text-label-caps">
             <div className="flex items-center gap-space-sm">
               <span className="inline-flex w-2 h-2 rounded-full bg-secondary"></span>
               <span className="tracking-widest uppercase">ADMISSIONS PORTAL // CADET CLASS 2025–2026</span>
@@ -134,7 +134,7 @@ export default function AdmissionsPage() {
         </section>
         {/*  Editorial Page Hero  */}
         <section className="w-full px-gutter-mobile lg:px-gutter pt-space-xl pb-space-lg bg-surface">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
             <div className="lg:col-span-8 flex flex-col gap-space-md">
               <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-caps text-label-caps">
                 <span className="material-symbols-outlined text-[14px]">calculate</span>
@@ -171,7 +171,7 @@ export default function AdmissionsPage() {
         </section>
         {/*  Interactive Calculator Engine Section  */}
         <section className="w-full px-gutter-mobile lg:px-gutter py-space-xl bg-surface-container-low" id="tuition-calculator">
-          <div className="max-w-7xl mx-auto flex flex-col gap-space-lg">
+          <div className="max-w-6xl mx-auto flex flex-col gap-space-lg">
             {/*  Currency Switcher Header  */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-space-md gap-4">
               <div>
@@ -190,7 +190,7 @@ export default function AdmissionsPage() {
               {/*  Left: Configuration Controls  */}
               <div className="lg:col-span-7 flex flex-col gap-space-xl">
                 {/*  Step 1: Syllabus Track  */}
-                <div className="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md">
+                <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-space-sm">
                       <span className="w-7 h-7 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-label-caps text-label-caps font-bold">01</span>
@@ -272,7 +272,7 @@ export default function AdmissionsPage() {
                   </div>
                 </div>
                 {/*  Step 2: Base & Accommodation Tier  */}
-                <div className="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md">
+                <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md">
                   <div className="flex items-center gap-space-sm">
                     <span className="w-7 h-7 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-label-caps text-label-caps font-bold">02</span>
                     <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase">Flight Base &amp; Residence Environment</span>
@@ -331,7 +331,7 @@ export default function AdmissionsPage() {
                   </div>
                 </div>
                 {/*  Step 3: Aircraft Avionics & Sim Upgrades  */}
-                <div className="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md">
+                <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md">
                   <div className="flex items-center gap-space-sm">
                     <span className="w-7 h-7 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-label-caps text-label-caps font-bold">03</span>
                     <span className="font-label-caps text-label-caps text-primary tracking-widest uppercase">Fleet Glass Cockpit &amp; Sim Package</span>
@@ -375,7 +375,7 @@ export default function AdmissionsPage() {
               </div>
               {/*  Right: Dynamic Investment Summary Panel (Sticky)  */}
               <div className="lg:col-span-5 sticky top-28 flex flex-col gap-space-md">
-                <div className="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-lg flex flex-col gap-space-md">
+                <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg lg:p-space-xl rounded-xl shadow-lg flex flex-col gap-space-md">
                   {/*  Header of card  */}
                   <div className="flex items-center justify-between pb-space-sm">
                     <div>
@@ -431,17 +431,17 @@ export default function AdmissionsPage() {
                       <span className="text-secondary">Escrow Protected</span>
                     </span>
                     <div className="grid grid-cols-3 gap-2 text-center pt-2">
-                      <div className="bg-surface-container-lowest p-2 rounded flex flex-col shadow-xs">
+                      <div className="bg-surface-container-lowest border border-[#d8d4ca] p-2 rounded flex flex-col shadow-xs">
                         <span className="font-label-caps text-label-caps text-on-surface-variant">STAGE 1 (50%)</span>
                         <span className="font-title-lg text-body-sm font-semibold text-primary" id="tranche-1-val">$30,350</span>
                         <span className="text-[10px] text-on-surface-variant leading-tight mt-0.5">Enrolment &amp; PPL</span>
                       </div>
-                      <div className="bg-surface-container-lowest p-2 rounded flex flex-col shadow-xs">
+                      <div className="bg-surface-container-lowest border border-[#d8d4ca] p-2 rounded flex flex-col shadow-xs">
                         <span className="font-label-caps text-label-caps text-on-surface-variant">STAGE 2 (25%)</span>
                         <span className="font-title-lg text-body-sm font-semibold text-primary" id="tranche-2-val">$15,175</span>
                         <span className="text-[10px] text-on-surface-variant leading-tight mt-0.5">Solo Cross-Country</span>
                       </div>
-                      <div className="bg-surface-container-lowest p-2 rounded flex flex-col shadow-xs">
+                      <div className="bg-surface-container-lowest border border-[#d8d4ca] p-2 rounded flex flex-col shadow-xs">
                         <span className="font-label-caps text-label-caps text-on-surface-variant">STAGE 3 (25%)</span>
                         <span className="font-title-lg text-body-sm font-semibold text-primary" id="tranche-3-val">$15,175</span>
                         <span className="text-[10px] text-on-surface-variant leading-tight mt-0.5">Multi-Engine/CPL</span>
@@ -483,7 +483,7 @@ export default function AdmissionsPage() {
         </section>
         {/*  Editorial Section: Cadet Admissions Journey & Eligibility Criteria  */}
         <section className="w-full px-gutter-mobile lg:px-gutter py-space-xl bg-surface">
-          <div className="max-w-7xl mx-auto flex flex-col gap-space-xl">
+          <div className="max-w-6xl mx-auto flex flex-col gap-space-xl">
             {/*  Section Title  */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
               <div className="max-w-2xl">
@@ -561,7 +561,7 @@ export default function AdmissionsPage() {
               </div>
             </div>
             {/*  5-Phase Admissions Timeline Graphic  */}
-            <div className="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg">
+            <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg lg:p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg">
               <div className="flex flex-col gap-1">
                 <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Chronological Roadmap</span>
                 <h3 className="font-headline-sm text-headline-sm text-primary">The 5 Phases of Cadet Induction</h3>
@@ -618,7 +618,7 @@ export default function AdmissionsPage() {
         </section>
         {/*  Editorial Section: Upcoming Batch Cadences & Live Seat Availability  */}
         <section className="w-full px-gutter-mobile lg:px-gutter py-space-xl bg-surface-container-low">
-          <div className="max-w-7xl mx-auto flex flex-col gap-space-lg">
+          <div className="max-w-6xl mx-auto flex flex-col gap-space-lg">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
               <div>
                 <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest block">Cadet Cohorts</span>
@@ -631,7 +631,7 @@ export default function AdmissionsPage() {
             {/*  Cohorts Table/Cards  */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
               {/*  Batch Alpha 2025  */}
-              <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md relative overflow-hidden">
+              <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md relative overflow-hidden">
                 <div className="absolute top-0 right-0 bg-error text-on-error px-3 py-1 font-label-caps text-[10px] uppercase font-bold tracking-widest rounded-bl-lg">
                   Final 3 Slots
                 </div>
@@ -662,7 +662,7 @@ export default function AdmissionsPage() {
                 </a>
               </div>
               {/*  Batch Bravo 2026  */}
-              <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md relative overflow-hidden">
+              <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md relative overflow-hidden">
                 <div className="absolute top-0 right-0 bg-secondary text-on-secondary px-3 py-1 font-label-caps text-[10px] uppercase font-bold tracking-widest rounded-bl-lg">
                   Recommended
                 </div>
@@ -693,7 +693,7 @@ export default function AdmissionsPage() {
                 </a>
               </div>
               {/*  Batch Charlie 2026  */}
-              <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md relative overflow-hidden">
+              <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-lg rounded-xl shadow-sm flex flex-col justify-between gap-space-md relative overflow-hidden">
                 <div>
                   <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest block">Cohort 2026.2</span>
                   <h3 className="font-headline-sm text-headline-sm text-primary mt-1">Batch Charlie 2026</h3>
@@ -725,7 +725,7 @@ export default function AdmissionsPage() {
         </section>
         {/*  Editorial Section: Direct Cadet Application Intake Form  */}
         <section className="w-full px-gutter-mobile lg:px-gutter py-space-xl bg-surface" id="application-intake">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
             {/*  Left Column: Context, Advisory & Contact  */}
             <div className="lg:col-span-5 flex flex-col gap-space-lg">
               <div>
@@ -757,7 +757,7 @@ export default function AdmissionsPage() {
                 </div>
               </div>
               {/*  Testimonial Editorial Snip  */}
-              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-xs border-l-2 border-secondary flex flex-col gap-2">
+              <div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-xs border-l-2 border-secondary flex flex-col gap-2">
                 <p className="font-body-sm text-body-sm text-on-surface italic">
                   "The transparent milestone payment schedule and the seamless DGCA reciprocal conversion docket from IP Aviation allowed me to clear my India airline exams within 90 days of returning from Laoag."
                 </p>
@@ -767,7 +767,7 @@ export default function AdmissionsPage() {
               </div>
             </div>
             {/*  Right Column: Structured Intake Form  */}
-            <div className="lg:col-span-7 bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm">
+            <div className="lg:col-span-7 bg-surface-container-lowest border border-[#d8d4ca] p-space-lg lg:p-space-xl rounded-xl shadow-sm">
               <form className="flex flex-col gap-space-md" id="cadet-application-form" onSubmit={handleCadetSubmit}>
                 <div className="flex items-center justify-between pb-space-xs">
                   <span className="font-title-lg text-title-lg text-primary font-semibold">Cadet Candidate Dossier</span>
@@ -893,7 +893,7 @@ export default function AdmissionsPage() {
             </div>
             <div className="flex flex-col gap-space-sm" id="faq-container">
               {/*  FAQ 1  */}
-              <div className="bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden">
+              <div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-xs overflow-hidden">
                 <button className="w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-low/50 transition-colors" onClick={() => toggleFaq(1)} type="button">
                   <span className="font-title-lg text-body-md font-semibold text-primary">Are there any hidden costs (fuel surcharges, landing fees, or checkride retakes)?</span>
                   <span className="material-symbols-outlined text-secondary transition-transform duration-200" id="faq-icon-1">expand_more</span>
@@ -905,7 +905,7 @@ export default function AdmissionsPage() {
                 </div>
               </div>
               {/*  FAQ 2  */}
-              <div className="bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden">
+              <div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-xs overflow-hidden">
                 <button className="w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-low/50 transition-colors" onClick={() => toggleFaq(2)} type="button">
                   <span className="font-title-lg text-body-md font-semibold text-primary">How does the DGCA conversion process work once I return to India?</span>
                   <span className="material-symbols-outlined text-secondary transition-transform duration-200" id="faq-icon-2">expand_more</span>
@@ -917,7 +917,7 @@ export default function AdmissionsPage() {
                 </div>
               </div>
               {/*  FAQ 3  */}
-              <div className="bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden">
+              <div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-xs overflow-hidden">
                 <button className="w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-low/50 transition-colors" onClick={() => toggleFaq(3)} type="button">
                   <span className="font-title-lg text-body-md font-semibold text-primary">Can I pay in instalments and what educational financing options exist?</span>
                   <span className="material-symbols-outlined text-secondary transition-transform duration-200" id="faq-icon-3">expand_more</span>
@@ -929,7 +929,7 @@ export default function AdmissionsPage() {
                 </div>
               </div>
               {/*  FAQ 4  */}
-              <div className="bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden">
+              <div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-xs overflow-hidden">
                 <button className="w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-low/50 transition-colors" onClick={() => toggleFaq(4)} type="button">
                   <span className="font-title-lg text-body-md font-semibold text-primary">What happens if weather conditions delay my flight training schedule?</span>
                   <span className="material-symbols-outlined text-secondary transition-transform duration-200" id="faq-icon-4">expand_more</span>

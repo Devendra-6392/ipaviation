@@ -30,7 +30,7 @@ export default function RoutesPage() {
     <div className="flex flex-col w-full">
 <div className="flex flex-col w-full">
 {/*  AIRSPACE TELEMETRY OVERVIEW & EDITORIAL TITLE  */}
-<section className="w-full px-gutter-mobile lg:px-gutter max-w-7xl mx-auto pt-space-lg pb-space-md">
+<section className="w-full px-gutter-mobile lg:px-gutter max-w-6xl mx-auto pt-space-lg pb-space-md">
 <div className="flex flex-col gap-space-sm mb-space-md">
 <div className="flex flex-wrap items-center gap-space-xs text-secondary">
 <span className="inline-flex items-center gap-1.5 px-space-sm py-1 rounded bg-secondary-container/30 text-secondary font-label-caps text-label-caps uppercase tracking-widest">
@@ -65,22 +65,22 @@ export default function RoutesPage() {
 </div>
 {/*  FAST METRICS BAR  */}
 <div className="grid grid-cols-2 lg:grid-cols-4 gap-space-sm mt-space-sm">
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-1">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col gap-1">
 <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Training Reach</span>
 <div className="font-headline-md text-headline-md text-primary">300<span className="font-headline-sm text-headline-sm text-secondary font-light">+</span> <span className="font-label-md text-label-md text-on-surface-variant font-normal">NM</span></div>
 <span className="font-body-sm text-body-sm text-on-surface-variant">Dual-base training radius</span>
 </div>
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-1">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col gap-1">
 <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Permanent Hubs</span>
 <div className="font-headline-md text-headline-md text-primary">02 <span className="font-label-md text-label-md text-secondary font-semibold">ATO Bases</span></div>
 <span className="font-body-sm text-body-sm text-on-surface-variant">RPLC (Laoag) &amp; RPUM (Mamburao)</span>
 </div>
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-1">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col gap-1">
 <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Approved Reporting</span>
 <div className="font-headline-md text-headline-md text-primary">08 <span className="font-label-md text-label-md text-on-surface-variant font-normal">Waypoints</span></div>
 <span className="font-body-sm text-body-sm text-on-surface-variant">VOR, DME &amp; GNSS fixes</span>
 </div>
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-1">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col gap-1">
 <span className="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Curriculum Exposure</span>
 <div className="font-headline-md text-headline-md text-primary">100%</div>
 <span className="font-body-sm text-body-sm text-secondary font-medium">Radar sequencing &amp; visual coastal</span>
@@ -88,10 +88,10 @@ export default function RoutesPage() {
 </div>
 </section>
 {/*  INTERACTIVE AERONAUTICAL MAP & FLIGHT STRIP LOG  */}
-<section className="w-full px-gutter-mobile lg:px-gutter max-w-7xl mx-auto py-space-md">
+<section className="w-full px-gutter-mobile lg:px-gutter max-w-6xl mx-auto py-space-md">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
 {/*  MAP DISPLAY (8 COLS)  */}
-<div className="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div className="lg:col-span-8 bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-sm overflow-hidden flex flex-col">
 {/*  Map Utility Header  */}
 <div className="px-space-md py-space-sm bg-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
 <div className="flex items-center gap-space-sm">
@@ -268,7 +268,7 @@ export default function RoutesPage() {
 {/*  RIGHT SIDE: FLIGHT STRIP & NAV LOG (4 COLS)  */}
 <div className="lg:col-span-4 flex flex-col gap-space-md">
 {/*  Live Route Dispatch Log  */}
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
 <div className="flex items-center justify-between">
 <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Aeronautical Dispatch</span>
 <span className="px-2 py-0.5 rounded bg-secondary-container/40 text-secondary font-label-caps text-label-caps font-semibold">ICAO FLIGHT PLAN</span>
@@ -345,7 +345,7 @@ export default function RoutesPage() {
           </a>
 </div>
 {/*  Flight Operations Room Photo Inspiration Callout  */}
-<div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div className="bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-sm overflow-hidden flex flex-col">
 <div className="relative h-44 w-full">
 <img className="w-full h-full object-cover" data-alt="Aviation flight cadets in crisp dark navy pilot uniforms collaborating over aeronautical sectional navigation charts in a bright, modern glass flight operations briefing center overlooking hangars with high ceilings and suspended industrial fixtures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpeco8Kenm0am-pf2IsodAOsWBE2Si8J5TpfLoFC8sMQBO9metJAR5TRnerRwfUQAgKxaLWa2EhURr9iBYWXaMI82CvaJyhQXNDdOO3_kVqBY0DkDCdKv9Jt_9TzTZrjR_UKpLqaBMpJrmcslqFG_O-xctE-Abf57MGqSqeGRoZ1DuEgbKu8SpzzdmQiFiob-5sWX1Sf1AkK1OixAUSUuSvc-Oe20b-RrR6M2WV9Y"/>
 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent flex items-end p-space-md">
@@ -361,7 +361,7 @@ export default function RoutesPage() {
 </div>
 </section>
 {/*  DUAL-BASE STRATEGIC ADVANTAGE (ASYMMETRIC EDITORIAL COMPARISON)  */}
-<section className="w-full px-gutter-mobile lg:px-gutter max-w-7xl mx-auto py-space-xl">
+<section className="w-full px-gutter-mobile lg:px-gutter max-w-6xl mx-auto py-space-xl">
 <div className="flex flex-col gap-space-xs mb-space-lg text-center max-w-3xl mx-auto">
 <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Dual Hub Architecture</span>
 <h2 className="font-headline-lg text-headline-lg text-primary tracking-tight">The Dual-Base Strategic Advantage</h2>
@@ -371,7 +371,7 @@ export default function RoutesPage() {
 </div>
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
 {/*  BASE 01: LAOAG INTERNATIONAL  */}
-<div className="lg:col-span-6 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col justify-between">
+<div className="lg:col-span-6 bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-sm overflow-hidden flex flex-col justify-between">
 <div>
 <div className="relative h-60 w-full overflow-hidden">
 <img className="w-full h-full object-cover" data-alt="Expansive runway at Laoag International Airport in northern Philippines under soft daylight with commercial airliners and modern flight school training aircraft parked along the ramp with ILS antennas visible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz65thYC3HnnOlLCLEoRQ4O8idT_S1aLeeUbUsvLwEWQvFSu-gejSchu7gmuY_eVdQxgHiiiI2plPhfPE4i6p2bKXsfzKjE8zdDOX5DtJcQc2r-C7ehriIAt6dQC6LNymrRWyxtIY7aa1jayiICH3rgVdreygx3sVPJ7pLuxjc0ATbLIj7JHZCUfgv3iQ8oP9fT1-Rz1L5TkKxoowmDEUuOKGNCy0g434e5XcONwE"/>
@@ -423,7 +423,7 @@ export default function RoutesPage() {
 </div>
 </div>
 {/*  BASE 02: MAMBURAO AIRPORT  */}
-<div className="lg:col-span-6 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col justify-between">
+<div className="lg:col-span-6 bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] shadow-sm overflow-hidden flex flex-col justify-between">
 <div>
 <div className="relative h-60 w-full overflow-hidden">
 <img className="w-full h-full object-cover" data-alt="Mamburao coastal aerodrome in Occidental Mindoro Philippines next to turquoise tropical ocean waters and coconut palms with general aviation trainer airplanes on a sun-drenched tarmac." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChYUHh33YsT_mWE5YvFryL-DnEYm9k30laWUvrYTaMQM1Kts5OJm3V_LKxzX741RClidtxLIJkSiwsaSYgEtYW0xtDkMiRnrT4fqgbs8PXmOAFuk6Dx3ZmnF8M1M1eUu-spGorgsFifCX_tmc7Vwhkh8i5BgoGXUFhPbkNLYh4Jdf4m5P1-SP7MFm85EWcbsG25AAdcIzYa0-OiDLwLiMV_1HPCY7VIRcANtWgK04"/>
@@ -477,7 +477,7 @@ export default function RoutesPage() {
 </div>
 </section>
 {/*  CAAP-SANCTIONED CROSS-COUNTRY SORTIE CATALOG  */}
-<section className="w-full px-gutter-mobile lg:px-gutter max-w-7xl mx-auto py-space-lg">
+<section className="w-full px-gutter-mobile lg:px-gutter max-w-6xl mx-auto py-space-lg">
 <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
 <div className="flex flex-col gap-space-xs">
 <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Syllabus Flight Tracks</span>
@@ -492,7 +492,7 @@ export default function RoutesPage() {
 </div>
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
 {/*  SORTIE 01  */}
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
 <div className="flex flex-col gap-space-sm">
 <div className="flex items-center justify-between text-secondary">
 <span className="font-label-caps text-label-caps font-semibold uppercase">Sortie 01 • Solo</span>
@@ -518,7 +518,7 @@ export default function RoutesPage() {
 </div>
 </div>
 {/*  SORTIE 02  */}
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
 <div className="flex flex-col gap-space-sm">
 <div className="flex items-center justify-between text-secondary">
 <span className="font-label-caps text-label-caps font-semibold uppercase">Sortie 02 • Commercial</span>
@@ -544,7 +544,7 @@ export default function RoutesPage() {
 </div>
 </div>
 {/*  SORTIE 03  */}
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
 <div className="flex flex-col gap-space-sm">
 <div className="flex items-center justify-between text-secondary">
 <span className="font-label-caps text-label-caps font-semibold uppercase">Sortie 03 • Airline Trunk</span>
@@ -570,7 +570,7 @@ export default function RoutesPage() {
 </div>
 </div>
 {/*  SORTIE 04  */}
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col justify-between hover:-translate-y-1 transition-transform">
 <div className="flex flex-col gap-space-sm">
 <div className="flex items-center justify-between text-secondary">
 <span className="font-label-caps text-label-caps font-semibold uppercase">Sortie 04 • Overwater</span>
@@ -598,7 +598,7 @@ export default function RoutesPage() {
 </div>
 </section>
 {/*  METEOROLOGY & WEATHER GUARANTEE (EDITORIAL DATA PANELS)  */}
-<section className="w-full px-gutter-mobile lg:px-gutter max-w-7xl mx-auto py-space-xl">
+<section className="w-full px-gutter-mobile lg:px-gutter max-w-6xl mx-auto py-space-xl">
 <div className="bg-surface-container rounded-2xl p-space-lg lg:p-space-xl shadow-sm">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
 {/*  Left: Meteorology Philosophy  */}
@@ -611,14 +611,14 @@ export default function RoutesPage() {
             </p>
 </div>
 <div className="flex flex-col gap-space-sm">
-<div className="p-space-md bg-surface-container-lowest rounded-xl flex items-start gap-space-sm shadow-sm">
+<div className="p-space-md bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] flex items-start gap-space-sm shadow-sm">
 <span className="material-symbols-outlined text-secondary text-[24px] mt-0.5">cyclone</span>
 <div>
 <span className="font-title-md text-title-md font-semibold text-primary">Southwest Monsoon (Habagat)</span>
 <p className="font-body-sm text-body-sm text-on-surface-variant">When Habagat brings coastal rain to Mindoro, North Luzon (Laoag) sits in the dry rain-shadow of the Central Cordilleras with CAVOK flying conditions.</p>
 </div>
 </div>
-<div className="p-space-md bg-surface-container-lowest rounded-xl flex items-start gap-space-sm shadow-sm">
+<div className="p-space-md bg-surface-container-lowest rounded-2xl border border-[#d8d4ca] flex items-start gap-space-sm shadow-sm">
 <span className="material-symbols-outlined text-secondary text-[24px] mt-0.5">air</span>
 <div>
 <span className="font-title-md text-title-md font-semibold text-primary">Northeast Monsoon (Amihan)</span>
@@ -629,7 +629,7 @@ export default function RoutesPage() {
 </div>
 {/*  Right: Live Simulated METAR / TAF Data Feed  */}
 <div className="lg:col-span-6 flex flex-col gap-space-sm">
-<div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div className="bg-surface-container-lowest border border-[#d8d4ca] p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
 <div className="flex items-center justify-between border-b-0 pb-1">
 <div className="flex items-center gap-2">
 <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
@@ -689,7 +689,7 @@ export default function RoutesPage() {
 </div>
 </section>
 {/*  FLIGHT OPERATIONS ROOM & SAFETY PROTOCOLS (PHOTO + TEXT MOSAIC)  */}
-<section className="w-full px-gutter-mobile lg:px-gutter max-w-7xl mx-auto py-space-lg">
+<section className="w-full px-gutter-mobile lg:px-gutter max-w-6xl mx-auto py-space-lg">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
 {/*  PHOTO INSPIRATION: 7 COLS  */}
 <div className="lg:col-span-7 rounded-2xl overflow-hidden shadow-sm relative">
@@ -737,7 +737,7 @@ export default function RoutesPage() {
 </div>
 </section>
 {/*  CALL TO ACTION SECTION  */}
-<section className="w-full px-gutter-mobile lg:px-gutter max-w-7xl mx-auto py-space-xl">
+<section className="w-full px-gutter-mobile lg:px-gutter max-w-6xl mx-auto py-space-xl">
 <div className="bg-surface-container-lowest rounded-2xl p-space-lg lg:p-space-xl shadow-sm text-center flex flex-col items-center gap-space-md">
 <div className="w-12 h-12 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary">
 <span className="material-symbols-outlined text-[28px]">flight</span>
