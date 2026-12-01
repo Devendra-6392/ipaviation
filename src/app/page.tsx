@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ComparisonSlider from "@/components/ComparisonSlider";
+import SpotlightCard from "@/components/SpotlightCard";
 
 const TYPEWRITER_PHRASES = [
   "Your journey to the cockpit begins here.",
@@ -199,9 +200,9 @@ export default function HomePage() {
               <div className="relative rounded-3xl bg-[#e4e8f0] border border-[#d8d4ca] p-3 sm:p-4 tactile-card">
                 <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#020e25]/10">
                   <img
-                    alt="IP Aviation Cessna over Philippine tropical islands"
+                    alt="IP Aviation Cessna 172 Skyhawk over Philippine coastline"
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaNEegGlwXC9glsuhmxozibjXEC3cz7D8Z0eGDTpAEfelOxns-yEoHyYAfkCzuk543DM0nkjmlMRxZ2i0Kak3JkCBH6GCT51OjBG7CTUiiqzNI24_6t4tYH32S_5Q86bUS2bQ39AdIlJN6xsh9lnD-Qp8YAQdSV_3bZ4ogL_KBKByszSsXYlbWqLFTH5n3RODL9hap-GjPYIJth5-6pzYeVMuKzqJ0SLFluCq0alI"
+                    src="/images/hero-aviation.jpg"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#020e25]/60 via-transparent to-transparent pointer-events-none"></div>
 
@@ -656,53 +657,107 @@ export default function HomePage() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            {/* India Co-Founder */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#d8d4ca] tactile-card flex flex-col justify-between">
+            {/* India Co-Founder — SpotlightCard */}
+            <SpotlightCard
+              theme="dark"
+              spotlightColor="#e4a83b"
+              intensity={0.22}
+              spotlightSize={280}
+              softness={0.7}
+              shape="circle"
+              borderGlow={0.75}
+              proximity={80}
+              smoothing={0.3}
+              grain={0.05}
+              ambient
+              flare
+              style={{ "--spotlight-card-surface": "#090e1a" } as React.CSSProperties}
+              className="flex flex-col justify-between text-white border border-white/10"
+            >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="px-3 py-1 rounded-full bg-[#fbe2c4] text-[#020e25] text-[11px] font-bold uppercase tracking-wider">
+                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/15 mb-5 shadow-lg">
+                  <img
+                    src="/images/capt-sushant.jpg"
+                    alt="Capt. Sushant Sonuley"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#e4a83b] text-[#020e25] text-[10px] font-bold uppercase tracking-wider shadow-sm">
                     India • Co-Founder &amp; Strategic Partner
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#020e25]">
+
+                <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
                   Capt. Sushant Sonuley
                 </h3>
-                <p className="text-xs text-[#62615d] mb-4">
+                <p className="text-xs text-[#a5aab8] mt-0.5 mb-4">
                   IP Aviation Partnership Solutions Corp.
                 </p>
-                <p className="text-xs sm:text-sm text-[#62615d] leading-relaxed mb-4">
-                  <strong>Leadership Focus:</strong> Enrollment · Successful Training · International Relations · Students Welfare · DGCA Conversion Assistance
+
+                <p className="text-xs sm:text-sm text-[#dcdad1] leading-relaxed mb-5">
+                  <strong className="text-[#e4a83b]">Leadership Focus:</strong> Enrollment · Successful Training · International Relations · Students Welfare · DGCA Conversion Assistance
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#eee8dd] flex flex-wrap gap-4 text-xs font-semibold text-[#020e25]">
-                <span>✉ captsushant@hotmail.com</span>
-                <span>✆ +91 996 093 6007</span>
-              </div>
-            </div>
 
-            {/* Philippines CEO */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#d8d4ca] tactile-card flex flex-col justify-between">
+              <div className="pt-4 border-t border-white/15 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white">
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#e4a83b]">✉</span> captsushant@hotmail.com
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#e4a83b]">✆</span> +91 996 093 6007
+                </span>
+              </div>
+            </SpotlightCard>
+
+            {/* Philippines CEO — SpotlightCard */}
+            <SpotlightCard
+              theme="dark"
+              spotlightColor="#e4a83b"
+              intensity={0.22}
+              spotlightSize={280}
+              softness={0.7}
+              shape="circle"
+              borderGlow={0.75}
+              proximity={80}
+              smoothing={0.3}
+              grain={0.05}
+              ambient
+              flare
+              style={{ "--spotlight-card-surface": "#090e1a" } as React.CSSProperties}
+              className="flex flex-col justify-between text-white border border-white/10"
+            >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="px-3 py-1 rounded-full bg-[#e4e2f5] text-[#020e25] text-[11px] font-bold uppercase tracking-wider">
+                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/15 mb-5 shadow-lg">
+                  <img
+                    src="/images/capt-john.jpg"
+                    alt="Capt. John Marie Lumdang"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#e4e2f5] text-[#020e25] text-[10px] font-bold uppercase tracking-wider shadow-sm">
                     Philippines • Chief Executive Officer
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#020e25]">
+
+                <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
                   Capt. John Marie Lumdang
                 </h3>
-                <p className="text-xs text-[#62615d] mb-4">
+                <p className="text-xs text-[#a5aab8] mt-0.5 mb-4">
                   IP Aviation Partnership Solutions Corp.
                 </p>
-                <p className="text-xs sm:text-sm text-[#62615d] leading-relaxed mb-4">
-                  <strong>Leadership Focus:</strong> Safety · Training Quality · Workforce Development · International Partnerships · Sustainable Growth
+
+                <p className="text-xs sm:text-sm text-[#dcdad1] leading-relaxed mb-5">
+                  <strong className="text-[#e4a83b]">Leadership Focus:</strong> Safety · Training Quality · Workforce Development · International Partnerships · Sustainable Growth
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#eee8dd] flex flex-wrap gap-4 text-xs font-semibold text-[#020e25]">
-                <span>✉ jmlumdang@gmail.com</span>
-                <span>✆ +63 916 392 0816</span>
+
+              <div className="pt-4 border-t border-white/15 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-white">
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#e4a83b]">✉</span> jmlumdang@gmail.com
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[#e4a83b]">✆</span> +63 916 392 0816
+                </span>
               </div>
-            </div>
+            </SpotlightCard>
           </div>
 
           {/* Core Leaders Bar */}

@@ -43,8 +43,7 @@ const GALLERY_ITEMS = [
     badge: "Air-Conditioned Suites",
     title: "Officer Residential Suites & Twin Dorms",
     desc: "Minimalist, quiet sleeping quarters with acoustic insulation, dedicated study desks, and daily housekeeping.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDensEGGkZAmAui0NzBK2qFAKiI-c5APP4raW0uyAZN5gwhLdiItxlDMpdqxaecP6a8ZGdhumlU-CANBka1eAFHmsBXqAS2PN6uKcXbmipR_q3yvQxWnxlTo3YCjlEcYALKl4SbpPO1mBeu0jh-yMoP0oY71TFoCpZiwA1jxWhJusDB4Q3BmhKNvVG62Cb9mzz8baEJGSGF-V4DaLdo1LOLzJVv6i7XCm8mmOHvDhQ",
+    image: "/images/campus-suite.png",
     surface: "bg-[#e4e2f5] text-[#020e25]",
     descColor: "text-[#3c3b46]",
   },
@@ -55,10 +54,7 @@ const GALLERY_ITEMS = [
     badge: "Coastal Wellness",
     title: "Seaside Pool, Lounge & Terrace",
     desc: "Relax after flight hours at the coastal recreation pool, open lounge area, and fitness center.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAz65thYC3HnnOlLCLEoRQ4O8idT_S1aLeeUbUsvLwEWQvFSu-gejSchu7gmuY_eVdQxgI1p29w_qQ2J7zL9_hE4k2Z2cR1v7Y2l3bM5k1g3Y8s5q4h6b7Z9o1e4t3r2w1a9p8s7d6f5g4h3j2k1l0m",
-    fallbackImage:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAz65thYC3HnnOlLCLEoRQ4O8idT_S1aLeeUbUsvLwEWQvFSu-gejSchu7gmuY_eVdQxg",
+    image: "/images/campus-pool.jpg",
     surface: "bg-[#fbe2c4] text-[#020e25]",
     descColor: "text-[#4a3a28]",
   },
@@ -69,8 +65,7 @@ const GALLERY_ITEMS = [
     badge: "3 Daily Meals",
     title: "Aviators Bistro & Nutritional Mess",
     desc: "Bright architectural dining space serving Indian, Filipino, and continental menus tailored for cadets.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuC6M_tP1lb1QE4M8ypDJ_m8hcvZ1dowHAicAdc8vNmGhNnJFq-aZ6s6pafostkHnzPcyvx5BKrjsYMHaXNIsJfvQzijQGBSP0i76WD91yL5pIRCx_ycUZkDcGliQw6Wqk2tZAOUcEMyp92P9vl96Lz72Fh1iXWeLwBZEQd6ZgeLDnJj1oZUTvhpKJAABMDa-cSLrgI7AbaPK84XDIaKm-l9ARLhpeF1uSwE9tF83qc",
+    image: "/images/campus-dining.jpg",
     surface: "bg-[#090e1a] text-white",
     descColor: "text-[#a5aab8]",
   },
@@ -81,8 +76,7 @@ const GALLERY_ITEMS = [
     badge: "24/7 Access",
     title: "Ground Class & Flight Planning Library",
     desc: "Charting tables, Jeppesen airways charts, METAR/TAF displays, and Cessna/Redbird simulator briefing rooms.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB4jrAN7C0eTBGhPaWMvTIYLaoKC8gCHQ7_CMjzA-v462qypnjqseb2KDEXpYu75ZaxDz2BkmZzWE0AW20GfpkgM9dlshYdI-NOL-hxTligtgNU_2lGxb9exqltRsQAqGQHbNH7B2sLUhzVWLKKe45nRCw5Ndkhffu-2hIqYNDbvK6SMGnq6KUjW6MpwWGmGF0kFAtNzL7F1DlJBYbJOw3aCsGdEduPwI_6G1pBdmE",
+    image: "/images/campus-study.png",
     surface: "bg-white text-[#020e25]",
     descColor: "text-[#62615d]",
   },
@@ -194,7 +188,7 @@ export default function CampusLifePage() {
                 <img
                   alt="Air-conditioned cadet residence suite"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDensEGGkZAmAui0NzBK2qFAKiI-c5APP4raW0uyAZN5gwhLdiItxlDMpdqxaecP6a8ZGdhumlU-CANBka1eAFHmsBXqAS2PN6uKcXbmipR_q3yvQxWnxlTo3YCjlEcYALKl4SbpPO1mBeu0jh-yMoP0oY71TFoCpZiwA1jxWhJusDB4Q3BmhKNvVG62Cb9mzz8baEJGSGF-V4DaLdo1LOLzJVv6i7XCm8mmOHvDhQ"
+                  src="/images/campus-suite.png"
                 />
                 <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#020e25] text-[10px] font-bold uppercase tracking-wider">
                   Air-Conditioned Suites
@@ -214,7 +208,7 @@ export default function CampusLifePage() {
                 <img
                   alt="Coastal recreation pool and terrace"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz65thYC3HnnOlLCLEoRQ4O8idT_S1aLeeUbUsvLwEWQvFSu-gejSchu7gmuY_eVdQxg"
+                  src="/images/campus-pool.jpg"
                 />
                 <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#020e25] text-[#e4a83b] text-[10px] font-bold uppercase tracking-wider">
                   Lounge &amp; Pool
@@ -231,7 +225,7 @@ export default function CampusLifePage() {
                 <img
                   alt="Aviators Bistro dining hall"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6M_tP1lb1QE4M8ypDJ_m8hcvZ1dowHAicAdc8vNmGhNnJFq-aZ6s6pafostkHnzPcyvx5BKrjsYMHaXNIsJfvQzijQGBSP0i76WD91yL5pIRCx_ycUZkDcGliQw6Wqk2tZAOUcEMyp92P9vl96Lz72Fh1iXWeLwBZEQd6ZgeLDnJj1oZUTvhpKJAABMDa-cSLrgI7AbaPK84XDIaKm-l9ARLhpeF1uSwE9tF83qc"
+                  src="/images/campus-dining.jpg"
                 />
                 <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#e4a83b] text-[#020e25] text-[10px] font-bold uppercase tracking-wider">
                   3× Daily Meals
@@ -383,7 +377,7 @@ export default function CampusLifePage() {
                     <img
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                      src={item.fallbackImage || item.image}
+                      src={item.image}
                     />
                     <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-[#020e25] text-[11px] font-bold border border-[#090909]/10">
                       {item.badge}
