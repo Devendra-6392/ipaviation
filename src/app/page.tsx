@@ -343,6 +343,71 @@ export default function HomePage() {
               );
             })}
           </div>
+
+          {/* Real Satellite Runway Showcase (Laoag & Mamburao) */}
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <Link
+              href="/routes"
+              className="group relative rounded-2xl overflow-hidden border border-white/15 bg-[#151b2b] hover:border-[#e4a83b]/60 transition-all"
+            >
+              <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+                <img
+                  src="/images/runway-laoag.jpg"
+                  alt="Laoag International Airport (RPLI) 2,784 m concrete runway satellite view"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090e1a] via-[#090e1a]/30 to-transparent" />
+                <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
+                  <span className="px-2.5 py-1 rounded-full bg-[#090e1a]/85 backdrop-blur-md border border-[#e4a83b]/50 text-[10px] font-bold uppercase tracking-wider text-[#e4a83b]">
+                    Laoag International Airport • RPLI
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#090e1a]/85 backdrop-blur-md border border-white/20 text-[10px] font-bold uppercase tracking-wider text-white">
+                    Runway 2,784 m
+                  </span>
+                </div>
+                <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
+                  <div>
+                    <div className="text-sm font-bold text-white">Northern Luzon • Philippines</div>
+                    <div className="text-xs text-[#dcdad1]">Concrete runway with established ATC services</div>
+                  </div>
+                  <span className="w-8 h-8 rounded-full bg-[#e4a83b] text-[#020e25] flex items-center justify-center shrink-0 group-hover:rotate-45 transition-transform">
+                    <span className="material-symbols-outlined text-[16px]">north_east</span>
+                  </span>
+                </div>
+              </div>
+            </Link>
+
+            <Link
+              href="/routes"
+              className="group relative rounded-2xl overflow-hidden border border-white/15 bg-[#151b2b] hover:border-[#e4a83b]/60 transition-all"
+            >
+              <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+                <img
+                  src="/images/runway-mamburao.jpg"
+                  alt="Mamburao Airport coastal ocean-view runway satellite view in Occidental Mindoro"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090e1a] via-[#090e1a]/30 to-transparent" />
+                <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
+                  <span className="px-2.5 py-1 rounded-full bg-[#090e1a]/85 backdrop-blur-md border border-[#e4a83b]/50 text-[10px] font-bold uppercase tracking-wider text-[#e4a83b]">
+                    Mamburao Airport • Occidental Mindoro
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#090e1a]/85 backdrop-blur-md border border-white/20 text-[10px] font-bold uppercase tracking-wider text-white">
+                    Ocean-View Runway
+                  </span>
+                </div>
+                <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
+                  <div>
+                    <div className="text-sm font-bold text-white">Occidental Mindoro • Philippines</div>
+                    <div className="text-xs text-[#dcdad1]">Circuit practice, cross-country &amp; coastal navigation</div>
+                  </div>
+                  <span className="w-8 h-8 rounded-full bg-[#e4a83b] text-[#020e25] flex items-center justify-center shrink-0 group-hover:rotate-45 transition-transform">
+                    <span className="material-symbols-outlined text-[16px]">north_east</span>
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </div>
         </div>
       </section>
 
