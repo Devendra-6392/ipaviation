@@ -817,8 +817,8 @@ export default function RoutesPage() {
             <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#020e25] shadow-[4px_5px_0_#020e25] relative">
               <img
                 className="w-full h-[380px] object-cover"
-                alt="Cessna cockpit view during flight training in the Philippines"
-                src="/images/hero-aviation.jpg"
+                alt="Single-engine training aircraft cockpit overlooking coastal Philippine runway"
+                src="/images/dispatch-readiness.jpg"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090e1a]/85 via-transparent to-transparent flex items-end p-6">
                 <div>
