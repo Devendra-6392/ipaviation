@@ -184,9 +184,9 @@ export default function HomePage() {
           <source src="/videos/hero_section_video.mp4" type="video/mp4" />
         </video>
 
-        {/* Cinematic Navy Gradient Overlays for Razor-Sharp Text Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#090e1a]/92 via-[#090e1a]/72 to-[#090e1a]/40 pointer-events-none"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090e1a]/80 via-transparent to-[#090e1a]/35 pointer-events-none"></div>
+        {/* Cinematic Navy Gradient Overlays for Text Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090e1a]/75 via-[#090e1a]/50 to-[#090e1a]/20 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090e1a]/55 via-transparent to-[#090e1a]/20 pointer-events-none"></div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-14 sm:py-20">
           <div className="max-w-2xl flex flex-col items-start">
@@ -317,8 +317,8 @@ export default function HomePage() {
                   type="button"
                   onClick={() => setActiveCard(item.id)}
                   className={`text-left p-6 rounded-xl transition-all duration-300 flex flex-col justify-between min-h-[210px] cursor-pointer ${isSelected
-                      ? "bg-[#e4a83b] text-[#090909] -translate-y-1 -rotate-1 shadow-[4px_5px_0_#fffaf3] border border-[#090909]"
-                      : "bg-[#151b2b] text-[#fffaf3] border border-white/15 hover:border-[#e4a83b]/50 hover:-translate-y-0.5"
+                    ? "bg-[#e4a83b] text-[#090909] -translate-y-1 -rotate-1 shadow-[4px_5px_0_#fffaf3] border border-[#090909]"
+                    : "bg-[#151b2b] text-[#fffaf3] border border-white/15 hover:border-[#e4a83b]/50 hover:-translate-y-0.5"
                     }`}
                 >
                   <div>
@@ -594,8 +594,8 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setActiveStep(idx)}
                     className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${isActive
-                        ? "bg-[#020e25] text-white border-[#020e25] shadow-[4px_5px_0_#e4a83b] -translate-y-0.5"
-                        : "bg-white text-[#020e25] border-[#d8d4ca] hover:border-[#020e25]/40"
+                      ? "bg-[#020e25] text-white border-[#020e25] shadow-[4px_5px_0_#e4a83b] -translate-y-0.5"
+                      : "bg-white text-[#020e25] border-[#d8d4ca] hover:border-[#020e25]/40"
                       }`}
                   >
                     <span
