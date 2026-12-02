@@ -36,18 +36,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
-        scrolled
-          ? "py-1.5 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/92 backdrop-blur-xl border-b border-[#d8d4ca]/80 shadow-[0_6px_24px_-8px_rgba(2,14,37,0.08)]"
-          : "py-2 sm:py-2.5 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/85 backdrop-blur-md border-b border-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${scrolled
+          ? "py-0.5 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/92 backdrop-blur-xl border-b border-[#d8d4ca]/80 shadow-[0_6px_24px_-8px_rgba(2,14,37,0.08)]"
+          : "py-1 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/85 backdrop-blur-md border-b border-transparent"
+        }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 relative">
         {/* Left: Direct Logo (No Container, No Padding) */}
-        <Link href="/" className="flex items-center group shrink-0">
+        <Link href="/" className="flex items-center p-0 m-0 group shrink-0">
           <img
             alt="IP Aviation Solutions Inc."
-            className="h-9 sm:h-10 lg:h-11 w-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-[40px] sm:h-[44px] lg:h-[64px] w-[124px] sm:w-[118px] lg:w-[130px] object-contain p-0 m-0 rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
             src="/images/logo.jpg"
           />
         </Link>
@@ -66,11 +65,10 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onMouseEnter={() => setHoveredIdx(idx)}
-                className={`relative lg:px-4 xl:px-5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ease-out z-10 flex items-center gap-1.5 whitespace-nowrap ${
-                  active
+                className={`relative lg:px-4 xl:px-5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ease-out z-10 flex items-center gap-1.5 whitespace-nowrap ${active
                     ? "text-white font-bold"
                     : "text-[#090909]/75 hover:text-[#090909]"
-                }`}
+                  }`}
               >
                 {active && (
                   <span className="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse shrink-0"></span>
@@ -108,9 +106,8 @@ export default function Navbar() {
             aria-label="Toggle Navigation"
           >
             <span
-              className={`material-symbols-outlined text-[22px] transition-transform duration-300 ${
-                mobileMenuOpen ? "rotate-90 text-secondary" : "rotate-0"
-              }`}
+              className={`material-symbols-outlined text-[22px] transition-transform duration-300 ${mobileMenuOpen ? "rotate-90 text-secondary" : "rotate-0"
+                }`}
             >
               {mobileMenuOpen ? "close" : "menu"}
             </span>
@@ -120,11 +117,10 @@ export default function Navbar() {
 
       {/* Mobile & Tablet Slide Drawer */}
       <div
-        className={`lg:hidden max-w-6xl mx-auto mt-2 transition-all duration-400 ease-out overflow-hidden ${
-          mobileMenuOpen
+        className={`lg:hidden max-w-6xl mx-auto mt-2 transition-all duration-400 ease-out overflow-hidden ${mobileMenuOpen
             ? "max-h-96 opacity-100 scale-100"
             : "max-h-0 opacity-0 scale-95 pointer-events-none"
-        }`}
+          }`}
       >
         <div className="p-4 bg-[#f7f4ed]/98 backdrop-blur-2xl rounded-2xl shadow-2xl border border-[#d8d4ca] flex flex-col gap-1.5">
           {navLinks.map((link) => (
@@ -132,11 +128,10 @@ export default function Navbar() {
               key={link.label}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-between ${
-                isActive(link.href)
+              className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-between ${isActive(link.href)
                   ? "bg-primary text-white"
                   : "text-[#090909] hover:bg-[#eee8dd]"
-              }`}
+                }`}
             >
               <span>{link.label}</span>
               {isActive(link.href) && (
