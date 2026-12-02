@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ComparisonSlider from "@/components/ComparisonSlider";
@@ -117,6 +117,29 @@ export default function HomePage() {
   const [activeStep, setActiveStep] = useState(0);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const togglePlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => { });
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+
   useEffect(() => {
     const currentPhrase = TYPEWRITER_PHRASES[phraseIdx];
     const speed = isDeleting ? 30 : 55;
@@ -145,86 +168,115 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full bg-[#f7f4ed] text-[#090909]">
       {/* ==========================================
-          01. ASYMMETRIC TACTILE HERO
+          01. FULL-WIDTH CINEMATIC BACKGROUND VIDEO HERO
           ========================================== */}
-      <section className="w-full pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-start">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#eee8dd] border border-[#d8d4ca] text-[11px] font-bold tracking-wider uppercase text-[#020e25] mb-6">
-                <span className="w-2 h-2 rounded-full bg-[#e4a83b] animate-pulse"></span>
-                Pilot Training Academy • Philippines
+      <section className="relative w-full min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden bg-[#090e1a] text-white border-b border-[#020e25]">
+        {/* Full-Bleed Background Video (falls back to poster="/images/hero-aviation.jpg" until /videos/hero.mp4 is added) */}
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/hero-aviation.jpg"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+        >
+          <source src="/videos/hero_section_video.mp4" type="video/mp4" />
+        </video>
+
+        {/* Cinematic Navy Gradient Overlays for Razor-Sharp Text Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090e1a]/92 via-[#090e1a]/72 to-[#090e1a]/40 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090e1a]/80 via-transparent to-[#090e1a]/35 pointer-events-none"></div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-14 sm:py-20">
+          <div className="max-w-2xl flex flex-col items-start">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-[#e4a83b]/40 text-[11px] font-bold tracking-wider uppercase text-[#e4a83b] mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#e4a83b] animate-pulse"></span>
+              Pilot Training Academy • Philippines
+            </span>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-[-0.035em] leading-[1.08] text-white mb-4 drop-shadow-sm">
+              Professional Flight Training.
+              <span className="relative block mt-1.5 font-headline-lg italic font-normal text-[#e4a83b] tracking-normal">
+                {/* Invisible ghost text reserves exact height across all breakpoints = zero layout shift */}
+                <span className="opacity-0 select-none pointer-events-none block" aria-hidden="true">
+                  Your journey to the cockpit begins here.
+                </span>
+                <span className="absolute inset-0 block">
+                  {typedText}
+                  <span className="inline-block w-[2px] h-[0.9em] bg-[#e4a83b] ml-1 align-middle animate-cursor"></span>
+                </span>
               </span>
+            </h1>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
-                Professional Flight Training.
-                <span className="relative block mt-1.5 font-headline-lg italic font-normal text-[#b98222] tracking-normal">
-                  {/* Invisible ghost text reserves exact height across all breakpoints = zero layout shift */}
-                  <span className="opacity-0 select-none pointer-events-none block" aria-hidden="true">
-                    Your journey to the cockpit begins here.
-                  </span>
-                  <span className="absolute inset-0 block">
-                    {typedText}
-                    <span className="inline-block w-[2px] h-[0.9em] bg-[#b98222] ml-1 align-middle animate-cursor"></span>
-                  </span>
-                </span>
-              </h1>
+            <p className="text-base sm:text-lg text-[#dcdad1] leading-relaxed max-w-xl mb-6">
+              CAAP-accredited and DGCA-compliant Commercial Pilot Licence &amp; Instrument Rating training across 3 runway bases: Laoag International (RPLI), Mamburao, and Subic Bay.
+            </p>
 
-              <p className="text-base sm:text-lg text-[#62615d] leading-relaxed max-w-xl mb-6">
-                CAAP-accredited and DGCA-compliant Commercial Pilot Licence &amp; Instrument Rating training across 3 runway bases: Laoag International (RPLI), Mamburao, and Subic Bay.
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-8">
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25] shadow-2xs">
-                  2,000+ Graduates
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25] shadow-2xs">
-                  9–12 Months CPL
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#d8d4ca] text-xs font-semibold text-[#020e25] shadow-2xs">
-                  3 Runway Bases
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full sm:w-auto">
-                <Link
-                  href="/admissions"
-                  className="inline-flex items-center justify-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#e4a83b] text-[#020e25] text-sm font-bold tracking-wide border border-[#020e25] tactile-shadow group"
-                >
-                  <span>Explore Tuition &amp; Admissions</span>
-                  <span className="w-8 h-8 rounded-full bg-[#020e25] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
-                    <span className="material-symbols-outlined text-[16px]">north_east</span>
-                  </span>
-                </Link>
-                <span className="text-xs text-[#62615d] font-medium">
-                  Hotline: +1 800-FLY-HIGH
-                </span>
-              </div>
+            <div className="flex flex-wrap gap-2 mb-8">
+              <span className="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
+                2,000+ Graduates
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
+                9–12 Months CPL
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
+                3 Runway Bases
+              </span>
             </div>
 
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-3xl bg-[#e4e8f0] border border-[#d8d4ca] p-3 sm:p-4 tactile-card">
-                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#020e25]/10">
-                  <img
-                    alt="IP Aviation Cessna 172 Skyhawk over Philippine coastline"
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    src="/images/hero-aviation.jpg"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#020e25]/60 via-transparent to-transparent pointer-events-none"></div>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full sm:w-auto">
+              <Link
+                href="/admissions"
+                className="inline-flex items-center justify-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#e4a83b] text-[#020e25] text-sm font-bold tracking-wide border border-[#020e25] shadow-[4px_5px_0_#fffaf3] hover:-translate-y-0.5 transition-all group"
+              >
+                <span>Explore Tuition &amp; Admissions</span>
+                <span className="w-8 h-8 rounded-full bg-[#020e25] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+                  <span className="material-symbols-outlined text-[16px]">north_east</span>
+                </span>
+              </Link>
+              <span className="text-xs text-[#dcdad1] font-medium">
+                Hotline: +1 800-FLY-HIGH
+              </span>
+            </div>
+          </div>
 
-                  <Link
-                    href="#highlights"
-                    className="absolute bottom-4 right-4 px-4 py-2 rounded-full bg-[#f7f4ed] text-[#020e25] text-xs font-bold border border-[#020e25] shadow-[2px_3px_0_#020e25] hover:bg-[#e4a83b] transition-colors flex items-center gap-1.5"
-                  >
-                    <span>3 Runway Bases</span>
-                    <span className="material-symbols-outlined text-[15px]">arrow_downward</span>
-                  </Link>
-                </div>
+          {/* Bottom-Right Floating Tactile Sticky Note & Video Controls */}
+          <div className="mt-10 lg:mt-0 lg:absolute lg:bottom-8 lg:right-8 flex flex-wrap items-center justify-between lg:justify-end gap-3">
+            <div className="hidden sm:block bg-[#f9ea78] text-[#090909] px-4 py-2 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] animate-float-slow font-headline-sm italic text-sm font-bold">
+              Excellence. Quality. Safety.
+            </div>
 
-                <div className="hidden sm:block absolute -top-4 -left-3 bg-[#f9ea78] text-[#090909] px-4 py-2.5 rounded-lg border border-[#090909] shadow-[3px_4px_0_#090909] animate-float-slow font-headline-sm italic text-base font-medium">
-                  Excellence. Quality. Safety.
-                </div>
-              </div>
+            <div className="inline-flex items-center gap-1.5 bg-[#090e1a]/80 backdrop-blur-md p-1.5 rounded-full border border-white/20">
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#e4a83b] hover:text-[#020e25] text-white flex items-center justify-center transition-colors cursor-pointer"
+                aria-label={isPlaying ? "Pause Background Video" : "Play Background Video"}
+                title={isPlaying ? "Pause Video" : "Play Video"}
+              >
+                <span className="material-symbols-outlined text-[17px]">
+                  {isPlaying ? "pause" : "play_arrow"}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#e4a83b] hover:text-[#020e25] text-white flex items-center justify-center transition-colors cursor-pointer"
+                aria-label={isMuted ? "Unmute Background Video" : "Mute Background Video"}
+                title={isMuted ? "Unmute" : "Mute"}
+              >
+                <span className="material-symbols-outlined text-[17px]">
+                  {isMuted ? "volume_off" : "volume_up"}
+                </span>
+              </button>
+              <Link
+                href="#highlights"
+                className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#e4a83b] hover:text-white transition-colors flex items-center gap-1"
+              >
+                <span>Scroll</span>
+                <span className="material-symbols-outlined text-[14px]">arrow_downward</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -264,17 +316,15 @@ export default function HomePage() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveCard(item.id)}
-                  className={`text-left p-6 rounded-xl transition-all duration-300 flex flex-col justify-between min-h-[210px] cursor-pointer ${
-                    isSelected
+                  className={`text-left p-6 rounded-xl transition-all duration-300 flex flex-col justify-between min-h-[210px] cursor-pointer ${isSelected
                       ? "bg-[#e4a83b] text-[#090909] -translate-y-1 -rotate-1 shadow-[4px_5px_0_#fffaf3] border border-[#090909]"
                       : "bg-[#151b2b] text-[#fffaf3] border border-white/15 hover:border-[#e4a83b]/50 hover:-translate-y-0.5"
-                  }`}
+                    }`}
                 >
                   <div>
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-widest block mb-3 ${
-                        isSelected ? "text-[#090909]/80" : "text-[#e4a83b]"
-                      }`}
+                      className={`text-[10px] font-bold uppercase tracking-widest block mb-3 ${isSelected ? "text-[#090909]/80" : "text-[#e4a83b]"
+                        }`}
                     >
                       {item.tag}
                     </span>
@@ -284,9 +334,8 @@ export default function HomePage() {
                     <h3 className="text-base font-bold mb-2">{item.title}</h3>
                   </div>
                   <p
-                    className={`text-xs leading-relaxed ${
-                      isSelected ? "text-[#090909]/85 font-medium" : "text-[#a5aab8]"
-                    }`}
+                    className={`text-xs leading-relaxed ${isSelected ? "text-[#090909]/85 font-medium" : "text-[#a5aab8]"
+                      }`}
                   >
                     {item.desc}
                   </p>
@@ -544,16 +593,14 @@ export default function HomePage() {
                     key={item.step}
                     type="button"
                     onClick={() => setActiveStep(idx)}
-                    className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                      isActive
+                    className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${isActive
                         ? "bg-[#020e25] text-white border-[#020e25] shadow-[4px_5px_0_#e4a83b] -translate-y-0.5"
                         : "bg-white text-[#020e25] border-[#d8d4ca] hover:border-[#020e25]/40"
-                    }`}
+                      }`}
                   >
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-widest block mb-1 ${
-                        isActive ? "text-[#e4a83b]" : "text-[#62615d]"
-                      }`}
+                      className={`text-[10px] font-bold uppercase tracking-widest block mb-1 ${isActive ? "text-[#e4a83b]" : "text-[#62615d]"
+                        }`}
                     >
                       {item.step} • {item.duration}
                     </span>

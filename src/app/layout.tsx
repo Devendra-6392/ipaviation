@@ -37,7 +37,7 @@ export default function RootLayout({
       </head>
       <body className="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col justify-between">
         <Navbar />
-        <main className="w-full pt-20 bg-surface flex-grow">
+        <main className="w-full pt-[56px] sm:pt-[64px] bg-surface flex-grow">
           {children}
         </main>
         <Footer />

@@ -40,20 +40,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand Info */}
           <div className="lg:col-span-4 flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="inline-flex items-center bg-white rounded-xl px-3 py-1.5 w-fit shadow-sm">
               <img
-                alt="IP Aviation Logo"
-                className="h-8 w-auto object-contain brightness-110"
-                src="https://lh3.googleusercontent.com/aida/ALJJyrABR1bpNhbST3BbWlBcOu8SIYesvxjOC_hFmfHR9nOgnqW0Gj18CWhqxpZTz2WjDtwHwcqqUNXczEw4h10uMWZK8zPjs5xXiLYwu59x50F76P8D--HpkfD1yts5hdCnybM-TELUPDn9mJBhZfiJQK6sQu5WM2SuBh_ylNIHjHVT6TsD_5wRJjY3yqsLHVWIP-oKtiIPrQIZDh87VS-859GuxrTLHH_S1spRpnNZ6kQZ"
+                alt="IP Aviation Solutions Inc."
+                className="h-10 w-auto object-contain"
+                src="/images/logo.jpg"
               />
-              <div className="flex flex-col">
-                <span className="font-headline-sm text-lg font-bold text-white tracking-wider leading-tight">
-                  IP AVIATION SOLUTIONS INC.
-                </span>
-                <span className="text-[10px] text-secondary font-semibold tracking-widest uppercase">
-                  Excellence. Quality. Safety.
-                </span>
-              </div>
             </Link>
             <p className="text-sm text-[#9aa0b0] leading-relaxed">
               Trusted pilot training academy in the Philippines. 2,000+ graduates trained under experienced leadership with 3 runway bases: Laoag (RPLI), Mamburao, and Subic Bay.

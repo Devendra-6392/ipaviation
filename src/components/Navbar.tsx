@@ -4,39 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
-const TELEMETRY_MESSAGES = [
-  "CAAP ACCREDITED • DGCA COMPLIANT",
-  "3 RUNWAY BASES: LAOAG • MAMBURAO • SUBIC BAY",
-  "9–12 MONTHS CPL + IR • 2,000+ GRADUATES",
-  "HOTLINE: +1 800-FLY-HIGH",
-];
-
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const [tickerIndex, setTickerIndex] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolledPct = height > 0 ? (winScroll / height) * 100 : 0;
-      setScrollProgress(scrolledPct);
       setScrolled(winScroll > 15);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTickerIndex((prev) => (prev + 1) % TELEMETRY_MESSAGES.length);
-    }, 3500);
-    return () => clearInterval(interval);
   }, []);
 
   // Exactly 4 clean options
@@ -57,45 +38,23 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
         scrolled
-          ? "py-2 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/92 backdrop-blur-xl border-b border-[#d8d4ca]/80 shadow-[0_6px_24px_-8px_rgba(2,14,37,0.08)]"
-          : "py-3 sm:py-4 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/80 backdrop-blur-md border-b border-transparent"
+          ? "py-1.5 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/92 backdrop-blur-xl border-b border-[#d8d4ca]/80 shadow-[0_6px_24px_-8px_rgba(2,14,37,0.08)]"
+          : "py-2 sm:py-2.5 px-3 sm:px-5 lg:px-8 bg-[#f7f4ed]/85 backdrop-blur-md border-b border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 relative">
-        {/* Left: Brand Mark + Wordmark + Telemetry Ticker */}
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center p-1.5 border border-primary transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2 shadow-sm shrink-0">
-            <img
-              alt="IP Aviation Solutions"
-              className="h-full w-full object-contain brightness-125"
-              src="https://lh3.googleusercontent.com/aida/ALJJyrABR1bpNhbST3BbWlBcOu8SIYesvxjOC_hFmfHR9nOgnqW0Gj18CWhqxpZTz2WjDtwHwcqqUNXczEw4h10uMWZK8zPjs5xXiLYwu59x50F76P8D--HpkfD1yts5hdCnybM-TELUPDn9mJBhZfiJQK6sQu5WM2SuBh_ylNIHjHVT6TsD_5wRJjY3yqsLHVWIP-oKtiIPrQIZDh87VS-859GuxrTLHH_S1spRpnNZ6kQZ"
-            />
-          </div>
-
-          <div className="flex flex-col min-w-0">
-            <span className="font-headline-sm text-base sm:text-lg font-bold tracking-tight leading-tight">
-              <span className="text-secondary">IP </span>
-              <span className="text-primary">AVIATION</span>
-            </span>
-
-            <div className="flex items-center gap-1.5 h-4 overflow-hidden">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-radar-wave absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
-              </span>
-              <span
-                key={tickerIndex}
-                className="text-[9px] sm:text-[10px] text-[#62615d] font-semibold tracking-wider uppercase animate-fadeIn whitespace-nowrap truncate max-w-[150px] sm:max-w-[230px] lg:max-w-[190px] xl:max-w-none"
-              >
-                {TELEMETRY_MESSAGES[tickerIndex]}
-              </span>
-            </div>
-          </div>
+      <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 relative">
+        {/* Left: Direct Logo (No Container, No Padding) */}
+        <Link href="/" className="flex items-center group shrink-0">
+          <img
+            alt="IP Aviation Solutions Inc."
+            className="h-9 sm:h-10 lg:h-11 w-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.03]"
+            src="/images/logo.jpg"
+          />
         </Link>
 
         {/* Center: Floating Warm-Stone Pill Nav (4 Options) */}
         <nav
-          className="hidden lg:flex items-center gap-1 bg-[#eee8dd] p-1.5 rounded-full border border-[#dfd7ca] relative"
+          className="hidden lg:flex items-center gap-1 bg-[#eee8dd] p-1 rounded-full border border-[#dfd7ca] relative"
           onMouseLeave={() => setHoveredIdx(null)}
         >
           {navLinks.map((link, idx) => {
@@ -107,7 +66,7 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onMouseEnter={() => setHoveredIdx(idx)}
-                className={`relative lg:px-3.5 xl:px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ease-out z-10 flex items-center gap-1.5 whitespace-nowrap ${
+                className={`relative lg:px-4 xl:px-5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ease-out z-10 flex items-center gap-1.5 whitespace-nowrap ${
                   active
                     ? "text-white font-bold"
                     : "text-[#090909]/75 hover:text-[#090909]"
@@ -158,12 +117,6 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-
-      {/* Bottom Scroll Progress Micro-Bar */}
-      <div
-        className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-secondary/50 via-secondary to-primary transition-all duration-150 ease-out pointer-events-none"
-        style={{ width: `${scrollProgress}%` }}
-      ></div>
 
       {/* Mobile & Tablet Slide Drawer */}
       <div
