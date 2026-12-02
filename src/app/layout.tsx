@@ -7,9 +7,6 @@ export const metadata: Metadata = {
   title: "IP Aviation Solutions — Flagship Pilot Academy",
   description:
     "Professional flight training in the Philippines with uncompromising Swiss instructional precision, Garmin glass-cockpit fleets, and dual sea-to-runway flight environments.",
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export default function RootLayout({
