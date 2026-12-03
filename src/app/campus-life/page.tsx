@@ -3,6 +3,25 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import DriftWall, { DriftWallItem } from "@/components/DriftWall";
+
+const DRIFT_GALLERY_ITEMS: DriftWallItem[] = [
+  { image: "/images/gallery/gal-01.jpg", title: "Student Residence Room" },
+  { image: "/images/gallery/gal-02.jpg", title: "Cockpit Runway Takeoff View" },
+  { image: "/images/gallery/gal-03.jpg", title: "Flight Simulator Training" },
+  { image: "/images/gallery/gal-04.jpg", title: "Ocean-View Dining & Lounge" },
+  { image: "/images/gallery/gal-05.jpg", title: "Coastal Residence Balcony" },
+  { image: "/images/gallery/gal-06.jpg", title: "Aircraft Hangar Briefing" },
+  { image: "/images/gallery/gal-07.jpg", title: "Waterfront Swimming Pool" },
+  { image: "/images/gallery/gal-08.jpg", title: "Piper Twin-Engine Aircraft" },
+  { image: "/images/gallery/gal-09.jpg", title: "Open-Air Student Lounge" },
+  { image: "/images/gallery/gal-10.jpg", title: "Pre-Flight Walkaround" },
+  { image: "/images/gallery/gal-11.jpg", title: "Mamburao Coastal Runway" },
+  { image: "/images/gallery/gal-12.jpg", title: "Airport Runway Complex" },
+  { image: "/images/gallery/gal-13.jpg", title: "Coastal Flight Shoreline" },
+  { image: "/images/gallery/gal-14.jpg", title: "Mamburao Town & Runway" },
+  { image: "/images/leaders-team.jpg", title: "IP Aviation Flight Leaders" },
+];
 
 const CAMPUS_METRICS = [
   {
@@ -37,46 +56,343 @@ const CAMPUS_METRICS = [
 
 const GALLERY_ITEMS = [
   {
-    id: "suites",
-    category: "suites",
-    tag: "01 / STUDENT ROOMS",
-    badge: "Air-Conditioned Suites",
-    title: "Officer Residential Suites & Twin Dorms",
-    desc: "Minimalist, quiet sleeping quarters with acoustic insulation, dedicated study desks, and daily housekeeping.",
-    image: "/images/campus-suite.png",
-    surface: "bg-[#e4e2f5] text-[#020e25]",
-    descColor: "text-[#3c3b46]",
-  },
-  {
-    id: "recreation",
-    category: "recreation",
-    tag: "02 / OCEAN-VIEW TERRACE",
-    badge: "Coastal Wellness",
-    title: "Seaside Pool, Lounge & Terrace",
-    desc: "Relax after flight hours at the coastal recreation pool, open lounge area, and fitness center.",
-    image: "/images/campus-pool.jpg",
-    surface: "bg-[#fbe2c4] text-[#020e25]",
-    descColor: "text-[#4a3a28]",
-  },
-  {
-    id: "dining",
-    category: "dining",
-    tag: "03 / DINING HALL",
-    badge: "3 Daily Meals",
-    title: "Aviators Bistro & Nutritional Mess",
-    desc: "Bright architectural dining space serving Indian, Filipino, and continental menus tailored for cadets.",
-    image: "/images/campus-dining.jpg",
+    id: "sim-g1000",
+    category: "simulators",
+    tag: "01 / REDBIRD SIMULATOR",
+    badge: "FAA Approved",
+    title: "Redbird G1000 Glass-Cockpit Simulator",
+    desc: "40+ hours of Instrument Rating (IR) and emergency procedure training on our multi-screen Redbird flight simulator.",
+    image: "/images/gallery/gal-15.jpg",
     surface: "bg-[#090e1a] text-white",
     descColor: "text-[#a5aab8]",
   },
   {
-    id: "study",
-    category: "study",
-    tag: "04 / GROUND & BRIEFING",
-    badge: "24/7 Access",
-    title: "Ground Class & Flight Planning Library",
-    desc: "Charting tables, Jeppesen airways charts, METAR/TAF displays, and Cessna/Redbird simulator briefing rooms.",
-    image: "/images/campus-study.png",
+    id: "cockpit-cadet",
+    category: "flightline",
+    tag: "02 / COCKPIT TRAINING",
+    badge: "Dual & Solo",
+    title: "Cadet at the Flight Controls",
+    desc: "Hands-on Cessna flight training with instructor guidance, radio telephony, and real-world crosswind mastery.",
+    image: "/images/gallery/gal-16.jpg",
+    surface: "bg-[#fbe2c4] text-[#020e25]",
+    descColor: "text-[#4a3a28]",
+  },
+  {
+    id: "sim-ifr",
+    category: "simulators",
+    tag: "03 / IFR PROCEDURES",
+    badge: "45 Total Sim Hrs",
+    title: "Instrument Approach & Navigation Bay",
+    desc: "Dedicated visual wrap-around simulator bay for VOR/ILS approaches, night IFR practice, and checkride prep.",
+    image: "/images/gallery/gal-17.jpg",
+    surface: "bg-[#e4e2f5] text-[#020e25]",
+    descColor: "text-[#3c3b46]",
+  },
+  {
+    id: "hangar-apron",
+    category: "flightline",
+    tag: "04 / HANGAR & APRON",
+    badge: "Active Flight Line",
+    title: "Academy Hangar & Aircraft Ramp",
+    desc: "Dedicated hangar bays, maintenance support, and direct apron access for quick pre-flight dispatch and turnarounds.",
+    image: "/images/gallery/gal-18.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "preflight-c172",
+    category: "flightline",
+    tag: "05 / PRE-FLIGHT CHECKS",
+    badge: "Cessna 172 Fleet",
+    title: "Ramp Walkaround & Pre-Flight Inspection",
+    desc: "Students perform thorough pre-flight inspections, fuel sampling, and safety checks before every training sortie.",
+    image: "/images/gallery/gal-19.jpg",
+    surface: "bg-[#fbe2c4] text-[#020e25]",
+    descColor: "text-[#4a3a28]",
+  },
+  {
+    id: "suites-dining",
+    category: "suites",
+    tag: "06 / STUDENT RESIDENCE",
+    badge: "Air-Conditioned Stay",
+    title: "On-Campus Rooms & Coastal Dining",
+    desc: "Quiet air-conditioned student rooms, ocean-view dining lounge, and 3× daily meals minutes from the runway.",
+    image: "/images/gallery/gal-01.jpg",
+    surface: "bg-[#090e1a] text-white",
+    descColor: "text-[#a5aab8]",
+  },
+  {
+    id: "cessna-hangar-1",
+    category: "flightline",
+    tag: "07 / FLEET",
+    badge: "Cessna 152",
+    title: "Cessna 152 Inside Academy Hangar",
+    desc: "",
+    image: "/images/gallery/gal-20.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "pilot-cockpit-headset",
+    category: "flightline",
+    tag: "08",
+    badge: "",
+    title: "Pilot in Cockpit with Headset",
+    desc: "",
+    image: "/images/gallery/gal-29.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "cadets-cessna-172n",
+    category: "flightline",
+    tag: "09",
+    badge: "",
+    title: "Cadets Pre-Flight Briefing by Cessna 172N",
+    desc: "",
+    image: "/images/gallery/gal-30.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "piper-twin-hangar",
+    category: "flightline",
+    tag: "10",
+    badge: "",
+    title: "Piper Twin-Engine Aircraft in Hangar",
+    desc: "",
+    image: "/images/gallery/gal-31.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "sim-triple-screen",
+    category: "simulators",
+    tag: "11",
+    badge: "",
+    title: "Triple-Screen Flight Simulator Session",
+    desc: "",
+    image: "/images/gallery/gal-32.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "airport-aerial-complex",
+    category: "runways",
+    tag: "12",
+    badge: "",
+    title: "Airport Runways & Apron Complex",
+    desc: "",
+    image: "/images/gallery/gal-33.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "coastal-pool-terrace",
+    category: "suites",
+    tag: "13",
+    badge: "",
+    title: "Waterfront Pool & Residence Terrace",
+    desc: "",
+    image: "/images/gallery/gal-34.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "airbus-a320-sim",
+    category: "simulators",
+    tag: "14",
+    badge: "",
+    title: "Airbus A320 Fixed-Base Simulator",
+    desc: "",
+    image: "/images/gallery/gal-35.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "coastal-runway-bay",
+    category: "runways",
+    tag: "15",
+    badge: "",
+    title: "Coastal Runway & Tropical Bay",
+    desc: "",
+    image: "/images/gallery/gal-36.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "mamburao-coastal-strip",
+    category: "runways",
+    tag: "16",
+    badge: "",
+    title: "Mamburao Coastal Runway",
+    desc: "",
+    image: "/images/gallery/gal-37.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "flight-line-fleet",
+    category: "flightline",
+    tag: "17",
+    badge: "",
+    title: "Flight Line Training Fleet",
+    desc: "",
+    image: "/images/gallery/gal-38.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "aerial-coastline-1",
+    category: "runways",
+    tag: "18",
+    badge: "",
+    title: "Aerial Coastal Runway Approach",
+    desc: "",
+    image: "/images/gallery/gal-39.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "aerial-coastline-2",
+    category: "runways",
+    tag: "19",
+    badge: "",
+    title: "Wingtip View Over Ocean Runway",
+    desc: "",
+    image: "/images/gallery/gal-40.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "aerial-mountains-bay",
+    category: "runways",
+    tag: "20",
+    badge: "",
+    title: "Coastal Mountains & Runway View",
+    desc: "",
+    image: "/images/gallery/gal-41.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "aerial-town-strip",
+    category: "runways",
+    tag: "21",
+    badge: "",
+    title: "Mamburao Aerodrome & Coast",
+    desc: "",
+    image: "/images/gallery/gal-42.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "laoag-intl-runway",
+    category: "runways",
+    tag: "22",
+    badge: "",
+    title: "Laoag International Airport",
+    desc: "",
+    image: "/images/gallery/gal-43.avif",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "ground-class-1",
+    category: "simulators",
+    tag: "23",
+    badge: "",
+    title: "Ground School Briefing Class",
+    desc: "",
+    image: "/images/gallery/gal-44.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "ground-class-atc",
+    category: "simulators",
+    tag: "24",
+    badge: "",
+    title: "Radio Telephony & ATC Ground Lecture",
+    desc: "",
+    image: "/images/gallery/gal-45.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "hangar-maint-c8068",
+    category: "flightline",
+    tag: "25",
+    badge: "",
+    title: "Aircraft Maintenance in Hangar",
+    desc: "",
+    image: "/images/gallery/gal-46.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "ground-class-whiteboard",
+    category: "simulators",
+    tag: "26",
+    badge: "",
+    title: "Flight Theory & Whiteboard Session",
+    desc: "",
+    image: "/images/gallery/gal-47.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "cockpit-duo-1",
+    category: "flightline",
+    tag: "27",
+    badge: "",
+    title: "Instructor & Cadet in Cockpit",
+    desc: "",
+    image: "/images/gallery/gal-48.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "cockpit-duo-2",
+    category: "flightline",
+    tag: "28",
+    badge: "",
+    title: "Pre-Flight Cockpit Headset Check",
+    desc: "",
+    image: "/images/gallery/gal-49.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "cockpit-trio",
+    category: "flightline",
+    tag: "29",
+    badge: "",
+    title: "Crew Briefing Inside Training Aircraft",
+    desc: "",
+    image: "/images/gallery/gal-50.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "cadet-headset-aviators",
+    category: "flightline",
+    tag: "30",
+    badge: "",
+    title: "Cadet Pilot Ready for Takeoff",
+    desc: "",
+    image: "/images/gallery/gal-51.jpg",
+    surface: "bg-white text-[#020e25]",
+    descColor: "text-[#62615d]",
+  },
+  {
+    id: "cadet-cockpit-smile",
+    category: "flightline",
+    tag: "31",
+    badge: "",
+    title: "Cadet Pilot Inside Cockpit",
+    desc: "",
+    image: "/images/gallery/gal-52.jpg",
     surface: "bg-white text-[#020e25]",
     descColor: "text-[#62615d]",
   },
@@ -149,18 +465,18 @@ export default function CampusLifePage() {
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#eee8dd] border border-[#d8d4ca] text-[11px] font-bold tracking-wider uppercase text-[#020e25] mb-5">
               <span className="w-2 h-2 rounded-full bg-[#e4a83b] animate-pulse"></span>
-              Residential Sanctuary • Laoag &amp; Mamburao
+              Gallery &amp; Student Stay • Laoag &amp; Mamburao
             </span>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.08] text-[#020e25] mb-4">
-              Living &amp; thriving{" "}
+              Life &amp; Training{" "}
               <span className="font-headline-lg italic font-normal text-[#b98222] tracking-normal">
-                above the horizon.
+                Gallery.
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#62615d] leading-relaxed mb-7">
-              Air-conditioned cadet suites, ocean-view terraces, chef-prepared dining, and dedicated ground &amp; simulator briefing rooms built for deep aeronautical focus.
+              Air-conditioned student rooms, ocean-view terraces, freshly prepared meals, and dedicated ground &amp; simulator briefing rooms built for focused pilot training.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -168,14 +484,14 @@ export default function CampusLifePage() {
                 href="#gallery"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#e4a83b] text-[#020e25] text-xs font-bold uppercase tracking-wider border border-[#020e25] tactile-shadow"
               >
-                <span>Explore Campus Gallery</span>
+                <span>Browse Photo Gallery</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_downward</span>
               </Link>
               <Link
                 href="/admissions"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#020e25] text-xs font-bold uppercase tracking-wider border border-[#020e25] shadow-[3px_4px_0_#020e25] hover:bg-[#eee8dd] transition-colors"
               >
-                <span>View Housing Fees</span>
+                <span>View Course Fees</span>
                 <span className="material-symbols-outlined text-[15px]">north_east</span>
               </Link>
             </div>
@@ -325,9 +641,53 @@ export default function CampusLifePage() {
       </div>
 
       {/* ==========================================
-          04. FILTERABLE TACTILE GALLERY CARDS
+          04. INTERACTIVE 3D DRIFT WALL SHOWCASE (14+ REAL PHOTOS)
           ========================================== */}
-      <section id="gallery" className="w-full py-16 sm:py-24 bg-[#f7f4ed]">
+      <section id="gallery" className="w-full bg-[#090e1a] text-white border-b border-[#020e25] pt-14 sm:pt-16 pb-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#e4a83b] block mb-2">
+              Real Campus &amp; Flight Wall
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
+              Inside{" "}
+              <span className="font-headline-lg italic font-normal text-[#e4a83b]">
+                IP Aviation.
+              </span>
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[#a5aab8] max-w-sm">
+            Hover over any tile to pause and lift — real photos from our runways, hangars, simulators, and coastal residences.
+          </p>
+        </div>
+
+        <div className="w-full h-[520px] sm:h-[600px] relative">
+          <DriftWall
+            items={DRIFT_GALLERY_ITEMS}
+            columns={5}
+            tileWidth={210}
+            tileHeight={140}
+            gap={18}
+            tilt={16}
+            turn={-14}
+            perspective={1200}
+            depth={120}
+            speed={42}
+            direction="up"
+            variance={0.45}
+            parallax={0.6}
+            lift={64}
+            fade={0.6}
+            dim={0.65}
+            overlayColor="#090e1a"
+          />
+        </div>
+      </section>
+
+      {/* ==========================================
+          05. FILTERABLE TACTILE GALLERY CARDS
+          ========================================== */}
+      <section className="w-full py-16 sm:py-24 bg-[#f7f4ed]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
@@ -346,10 +706,10 @@ export default function CampusLifePage() {
             <div className="flex flex-wrap gap-1.5 bg-[#eee8dd] p-1.5 rounded-2xl border border-[#d8d4ca]">
               {[
                 { key: "all", label: "All" },
-                { key: "suites", label: "Suites" },
-                { key: "dining", label: "Dining" },
-                { key: "study", label: "Study & Briefings" },
-                { key: "recreation", label: "Recreation" },
+                { key: "simulators", label: "Simulators" },
+                { key: "flightline", label: "Flight Line" },
+                { key: "runways", label: "Runways & Coast" },
+                { key: "suites", label: "Student Stay" },
               ].map((tab) => (
                 <button
                   key={tab.key}
@@ -367,35 +727,31 @@ export default function CampusLifePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {visibleGallery.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 80}>
-                <article
-                  className={`rounded-2xl border border-[#090909]/15 p-5 sm:p-6 tactile-card flex flex-col justify-between gap-5 h-full ${item.surface}`}
-                >
-                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#090909]/10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+            {visibleGallery.map((item, idx) => {
+              const spanClass =
+                visibleGallery.length === 1
+                  ? "md:col-span-12 h-72 sm:h-96"
+                  : visibleGallery.length === 2
+                  ? "md:col-span-6 h-64 sm:h-80"
+                  : idx % 5 === 0
+                  ? "md:col-span-7 h-64 sm:h-80"
+                  : idx % 5 === 1
+                  ? "md:col-span-5 h-64 sm:h-80"
+                  : "md:col-span-4 h-60 sm:h-68";
+
+              return (
+                <Reveal key={item.id} delay={(idx % 6) * 50} className={spanClass}>
+                  <figure className="group relative w-full h-full rounded-2xl overflow-hidden border border-[#020e25] shadow-[4px_5px_0_#020e25] bg-[#090e1a]">
                     <img
                       alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       src={item.image}
                     />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-[#020e25] text-[11px] font-bold border border-[#090909]/10">
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest opacity-75 block mb-1">
-                      {item.tag}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">
-                      {item.title}
-                    </h3>
-                    <p className={`text-sm leading-relaxed ${item.descColor}`}>{item.desc}</p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                  </figure>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

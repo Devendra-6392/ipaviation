@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageTransitionLoader from "@/components/PageTransitionLoader";
+import EnquiryModal from "@/components/EnquiryModal";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,11 +35,13 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col justify-between">
+        <PageTransitionLoader />
         <Navbar />
         <main className="w-full pt-[56px] sm:pt-[64px] bg-surface flex-grow">
           {children}
         </main>
         <Footer />
+        <EnquiryModal />
       </body>
     </html>
   );

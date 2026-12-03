@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ComparisonSlider from "@/components/ComparisonSlider";
+import EnquiryForm from "@/components/EnquiryForm";
 
 const TYPEWRITER_PHRASES = [
   "Your journey to the cockpit begins here.",
@@ -114,7 +115,6 @@ export default function HomePage() {
 
   const [activeCard, setActiveCard] = useState("alumni");
   const [activeStep, setActiveStep] = useState(0);
-  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
@@ -158,11 +158,6 @@ export default function HomePage() {
 
     return () => clearTimeout(timer);
   }, [typedText, isDeleting, phraseIdx]);
-
-  const handleQuickSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-  };
 
   return (
     <div className="flex flex-col w-full bg-[#f7f4ed] text-[#090909]">
@@ -302,7 +297,7 @@ export default function HomePage() {
               href="/routes"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e4a83b] hover:text-white transition-colors"
             >
-              <span>Inspect Airspace &amp; Bases</span>
+              <span>View Airports &amp; Routes</span>
               <span className="material-symbols-outlined text-[16px]">north_east</span>
             </Link>
           </div>
@@ -886,7 +881,7 @@ export default function HomePage() {
                   href="/campus-life"
                   className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#e4a83b] hover:text-white transition-colors"
                 >
-                  <span>Campus Gallery</span>
+                  <span>View Gallery</span>
                   <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
                 </Link>
               </div>
@@ -916,80 +911,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            {formSubmitted ? (
-              <div className="p-8 bg-[#e4a83b]/20 rounded-2xl border border-[#020e25] text-center animate-fadeIn">
-                <span className="material-symbols-outlined text-[#020e25] text-4xl mb-2">
-                  check_circle
-                </span>
-                <h3 className="text-2xl font-bold text-[#020e25] mb-1">
-                  Application Dossier Received
-                </h3>
-                <p className="text-xs sm:text-sm text-[#62615d] max-w-md mx-auto">
-                  Thank you. Our Admissions Board will reach out to you from ipaviationsolutions@gmail.com.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleQuickSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#020e25] uppercase mb-1">
-                      Full Legal Name
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      placeholder="e.g. Rahul Sharma"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#d8d4ca] text-sm text-[#020e25] focus:outline-none focus:border-[#020e25]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#020e25] uppercase mb-1">
-                      Email Address
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      placeholder="cadet@example.com"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#d8d4ca] text-sm text-[#020e25] focus:outline-none focus:border-[#020e25]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#020e25] uppercase mb-1">
-                      Phone Number (WhatsApp)
-                    </label>
-                    <input
-                      required
-                      type="tel"
-                      placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-[#d8d4ca] text-sm text-[#020e25] focus:outline-none focus:border-[#020e25]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#020e25] uppercase mb-1">
-                      Target Course Track
-                    </label>
-                    <select className="w-full px-4 py-3 rounded-xl bg-white border border-[#d8d4ca] text-sm text-[#020e25] focus:outline-none focus:border-[#020e25]">
-                      <option>Commercial Pilot (CPL + IR) — $55k–$65k</option>
-                      <option>Private Pilot Licence (PPL)</option>
-                      <option>DGCA India Conversion Pathway</option>
-                      <option>Flight Instructor Licence (FIL) — $3,000 Off</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full py-4 rounded-full bg-[#e4a83b] text-[#020e25] border border-[#020e25] text-xs font-bold uppercase tracking-wider tactile-shadow cursor-pointer"
-                  >
-                    Submit Preliminary Cadet Evaluation ↗
-                  </button>
-                </div>
-              </form>
-            )}
+            <EnquiryForm />
           </div>
         </div>
       </section>

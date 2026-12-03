@@ -281,6 +281,38 @@ body::before {
   animation: floatSlow 4.5s ease-in-out infinite;
 }
 
+@keyframes planeTakeoff {
+  0% {
+    left: 0%;
+    transform: translateY(-50%) rotate(-4deg) scale(0.95);
+  }
+  65% {
+    left: 68%;
+    transform: translateY(-58%) rotate(-10deg) scale(1.06);
+  }
+  100% {
+    left: 88%;
+    transform: translateY(-65%) rotate(-12deg) scale(1);
+  }
+}
+
+.animate-plane-takeoff {
+  animation: planeTakeoff 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes runwayFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-runway-fill {
+  animation: runwayFill 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-float-slow,

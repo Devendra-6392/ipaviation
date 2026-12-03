@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import { openEnquiryModal } from "@/components/EnquiryModal";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -23,9 +24,9 @@ export default function Navbar() {
   // Exactly 4 clean options
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "Training & Fleet", href: "/#programmes" },
-    { label: "Campus Life", href: "/campus-life" },
-    { label: "Tuition & Admissions", href: "/admissions" },
+    { label: "Courses & Fleet", href: "/#programmes" },
+    { label: "Gallery", href: "/campus-life" },
+    { label: "Fees & Admissions", href: "/admissions" },
   ];
 
   const isActive = (href: string) => {
@@ -89,15 +90,16 @@ export default function Navbar() {
 
         {/* Right: Tactile Hard-Offset Pill CTA + Mobile Hamburger */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <Link
-            href="/admissions"
-            className="hidden sm:inline-flex items-center gap-2.5 pl-5 pr-2 py-1.5 rounded-full bg-[#e4a83b] text-[#020e25] text-xs font-bold tracking-wide border border-[#020e25] tactile-shadow whitespace-nowrap group"
+          <button
+            type="button"
+            onClick={openEnquiryModal}
+            className="hidden sm:inline-flex items-center gap-2.5 pl-5 pr-2 py-1.5 rounded-full bg-[#e4a83b] text-[#020e25] text-xs font-bold tracking-wide border border-[#020e25] tactile-shadow whitespace-nowrap group cursor-pointer"
           >
             <span>Apply Now</span>
             <span className="w-7 h-7 rounded-full bg-[#020e25] text-white flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
               <span className="material-symbols-outlined text-[15px]">north_east</span>
             </span>
-          </Link>
+          </button>
 
           <button
             type="button"
@@ -140,14 +142,17 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="pt-2 mt-1 border-t border-[#d8d4ca]">
-            <Link
-              href="/admissions"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#e4a83b] text-[#020e25] border border-[#020e25] text-xs font-bold uppercase tracking-wider tactile-shadow"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openEnquiryModal();
+              }}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#e4a83b] text-[#020e25] border border-[#020e25] text-xs font-bold uppercase tracking-wider tactile-shadow cursor-pointer"
             >
-              <span>Apply for 2025 Cadet Cohorts</span>
+              <span>Apply Now</span>
               <span className="material-symbols-outlined text-[16px]">north_east</span>
-            </Link>
+            </button>
           </div>
         </div>
       </div>

@@ -31,7 +31,7 @@ export default function Footer() {
               href="/campus-life"
               className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-semibold tracking-wider text-center transition-all duration-300 border border-white/10"
             >
-              Explore Campus
+              View Gallery
             </Link>
           </div>
         </div>
@@ -73,19 +73,19 @@ export default function Footer() {
                 Home
               </Link>
               <Link href="/#programmes" className="hover:text-white transition-colors">
-                Programmes
+                Training Courses
               </Link>
               <Link href="/#fleet" className="hover:text-white transition-colors">
-                Fleet & Glass Cockpits
+                Aircraft &amp; Simulators
               </Link>
               <Link href="/campus-life" className="hover:text-white transition-colors">
-                Campus & Housing
+                Gallery &amp; Stay
               </Link>
               <Link href="/routes" className="hover:text-white transition-colors">
-                Flight Routes & Airspace
+                Airports &amp; Routes
               </Link>
               <Link href="/admissions" className="hover:text-white transition-colors">
-                Tuition Estimator
+                Fees &amp; Admissions
               </Link>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function Footer() {
                   href="/admissions"
                   className="inline-flex items-center gap-1.5 text-xs text-secondary hover:text-white font-semibold transition-colors"
                 >
-                  <span>Open Cadet Evaluation Portal</span>
+                  <span>Apply for Admission</span>
                   <span className="material-symbols-outlined text-[14px]">
                     arrow_forward
                   </span>
@@ -153,7 +153,7 @@ export default function Footer() {
           <div className="flex items-center gap-2 bg-white/5 px-3 py-1 rounded-full border border-white/10">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span className="text-white text-[11px] font-medium">
-              Flight Operations: Nominal • VFR CAVOK
+              Laoag &amp; Mamburao • Training Active
             </span>
           </div>
         </div>
