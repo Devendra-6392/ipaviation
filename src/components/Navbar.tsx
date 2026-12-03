@@ -43,11 +43,11 @@ export default function Navbar() {
         }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 relative">
-        {/* Left: Direct Logo (No Container, No Padding) */}
-        <Link href="/" className="flex items-center p-0 m-0 group shrink-0">
+        {/* Left: Direct Logo (No Border, Seamless Blend) */}
+        <Link href="/" className="flex items-center p-0 m-0 border-0 group shrink-0">
           <img
             alt="IP Aviation Solutions Inc."
-            className="h-[40px] sm:h-[44px] lg:h-[64px] w-[124px] sm:w-[118px] lg:w-[130px] object-contain p-0 m-0 rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-[52px] sm:h-[58px] lg:h-[70px] w-auto object-contain p-0 m-0 border-0 mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]"
             src="/images/logo.jpg"
           />
         </Link>

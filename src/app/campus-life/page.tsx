@@ -23,37 +23,6 @@ const DRIFT_GALLERY_ITEMS: DriftWallItem[] = [
   { image: "/images/leaders-team.jpg", title: "IP Aviation Flight Leaders" },
 ];
 
-const CAMPUS_METRICS = [
-  {
-    id: "housing",
-    tag: "01 / ACCOMMODATION",
-    stat: "100%",
-    title: "Air-Conditioned Rooms",
-    desc: "Guaranteed on-campus residential suites and twin-share cadet rooms minutes from the flight line.",
-  },
-  {
-    id: "dining",
-    tag: "02 / NUTRITION",
-    stat: "3× Daily",
-    title: "Chef-Prepared Dining",
-    desc: "Balanced international & Indian vegetarian/non-veg meals fueling high-focus flight and ground days.",
-  },
-  {
-    id: "terrace",
-    tag: "03 / COASTAL CALM",
-    stat: "Ocean-View",
-    title: "Lounge & Terrace",
-    desc: "Open-air sea-breeze lounge area and ocean-view terrace for post-sortie debriefs and recovery.",
-  },
-  {
-    id: "connectivity",
-    tag: "04 / BRIEFING TECH",
-    stat: "250 Mbps",
-    title: "Starlink & Simulators",
-    desc: "High-speed connectivity across study rooms, ground classes, and Cessna / Redbird simulator bays.",
-  },
-];
-
 const GALLERY_ITEMS = [
   {
     id: "sim-g1000",
@@ -446,7 +415,6 @@ const SUITE_HOTSPOTS = [
 ];
 
 export default function CampusLifePage() {
-  const [activeMetric, setActiveMetric] = useState("housing");
   const [category, setCategory] = useState("all");
   const [activeHotspot, setActiveHotspot] = useState(0);
 
@@ -497,59 +465,35 @@ export default function CampusLifePage() {
             </div>
           </div>
 
-          {/* 3-Photo Staggered Bento Strip */}
+          {/* 3-Photo Staggered Bento Strip (Real Photos, No Descriptions/Tags) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-            <div className="rounded-3xl bg-[#e4e2f5] border border-[#020e25]/15 p-3 tactile-card flex flex-col gap-3">
+            <div className="rounded-3xl bg-[#e4e2f5] border border-[#020e25]/15 p-3 tactile-card">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#020e25]/10">
                 <img
-                  alt="Air-conditioned cadet residence suite"
+                  alt="Student residence room"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src="/images/campus-suite.png"
+                  src="/images/gallery/gal-09.jpg"
                 />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#020e25] text-[10px] font-bold uppercase tracking-wider">
-                  Air-Conditioned Suites
-                </span>
-              </div>
-              <div className="px-2 pb-1 flex items-center justify-between text-xs font-bold text-[#020e25]">
-                <span>Private &amp; Twin Rooms</span>
-                <span className="text-[#62615d]">Rw 42dB Quiet</span>
               </div>
             </div>
 
-            <div className="rounded-3xl bg-[#fbe2c4] border border-[#020e25]/15 p-3 tactile-card flex flex-col gap-3 md:-translate-y-2 relative">
-              <div className="hidden sm:block absolute -top-3 right-4 z-10 bg-[#f9ea78] text-[#090909] px-3 py-1 rounded-lg border border-[#090909] shadow-[2px_3px_0_#090909] rotate-2 font-headline-sm italic text-xs font-bold">
-                ocean-view terrace
-              </div>
+            <div className="rounded-3xl bg-[#fbe2c4] border border-[#020e25]/15 p-3 tactile-card md:-translate-y-2">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#020e25]/10">
                 <img
-                  alt="Coastal recreation pool and terrace"
+                  alt="Waterfront swimming pool and terrace"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src="/images/campus-pool.jpg"
+                  src="/images/gallery/gal-07.jpg"
                 />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#020e25] text-[#e4a83b] text-[10px] font-bold uppercase tracking-wider">
-                  Lounge &amp; Pool
-                </span>
-              </div>
-              <div className="px-2 pb-1 flex items-center justify-between text-xs font-bold text-[#020e25]">
-                <span>Seaside Recovery</span>
-                <span className="text-[#795f20]">Occidental Mindoro</span>
               </div>
             </div>
 
-            <div className="rounded-3xl bg-[#090e1a] text-white border border-[#020e25] p-3 tactile-card flex flex-col gap-3">
+            <div className="rounded-3xl bg-[#090e1a] border border-[#020e25] p-3 tactile-card">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10">
                 <img
-                  alt="Aviators Bistro dining hall"
+                  alt="Ocean-view dining hall and lounge"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                  src="/images/campus-dining.jpg"
+                  src="/images/gallery/gal-04.jpg"
                 />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#e4a83b] text-[#020e25] text-[10px] font-bold uppercase tracking-wider">
-                  3× Daily Meals
-                </span>
-              </div>
-              <div className="px-2 pb-1 flex items-center justify-between text-xs font-bold">
-                <span>Aviators Bistro</span>
-                <span className="text-[#e4a83b]">Indian &amp; Int&apos;l</span>
               </div>
             </div>
           </div>
@@ -557,65 +501,7 @@ export default function CampusLifePage() {
       </section>
 
       {/* ==========================================
-          02. FULL-BLEED DARK BREAK: CAMPUS METRICS
-          ========================================== */}
-      <section className="w-full bg-[#090e1a] text-[#fffaf3] py-16 sm:py-20 border-y border-[#020e25]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <span className="text-[#e4a83b] text-xs font-bold uppercase tracking-widest block mb-2">
-              Complete Cadet Welfare
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-[-0.03em] leading-[1.08] text-white">
-              Life at{" "}
-              <span className="font-headline-lg italic font-normal text-[#e4a83b]">
-                IP Aviation.
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {CAMPUS_METRICS.map((item) => {
-              const isSelected = activeMetric === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveMetric(item.id)}
-                  className={`text-left p-6 rounded-xl transition-all duration-300 flex flex-col justify-between min-h-[200px] cursor-pointer ${
-                    isSelected
-                      ? "bg-[#e4a83b] text-[#090909] -translate-y-1 -rotate-1 shadow-[4px_5px_0_#fffaf3] border border-[#090909]"
-                      : "bg-[#151b2b] text-[#fffaf3] border border-white/15 hover:border-[#e4a83b]/50 hover:-translate-y-0.5"
-                  }`}
-                >
-                  <div>
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-widest block mb-3 ${
-                        isSelected ? "text-[#090909]/80" : "text-[#e4a83b]"
-                      }`}
-                    >
-                      {item.tag}
-                    </span>
-                    <div className="text-3xl sm:text-4xl font-bold tracking-tight mb-1">
-                      {item.stat}
-                    </div>
-                    <h3 className="text-base font-bold mb-2">{item.title}</h3>
-                  </div>
-                  <p
-                    className={`text-xs leading-relaxed ${
-                      isSelected ? "text-[#090909]/85 font-medium" : "text-[#a5aab8]"
-                    }`}
-                  >
-                    {item.desc}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ==========================================
-          03. GOLD MARQUEE STRIP
+          02. GOLD MARQUEE STRIP
           ========================================== */}
       <div className="w-full bg-[#e4a83b] text-[#020e25] py-3.5 border-b border-[#020e25] overflow-hidden">
         <div className="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap">
@@ -715,11 +601,10 @@ export default function CampusLifePage() {
                   key={tab.key}
                   type="button"
                   onClick={() => setCategory(tab.key)}
-                  className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    category === tab.key
-                      ? "bg-[#020e25] text-white shadow-sm"
-                      : "text-[#020e25]/75 hover:text-[#020e25]"
-                  }`}
+                  className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${category === tab.key
+                    ? "bg-[#020e25] text-white shadow-sm"
+                    : "text-[#020e25]/75 hover:text-[#020e25]"
+                    }`}
                 >
                   {tab.label}
                 </button>
@@ -733,12 +618,12 @@ export default function CampusLifePage() {
                 visibleGallery.length === 1
                   ? "md:col-span-12 h-72 sm:h-96"
                   : visibleGallery.length === 2
-                  ? "md:col-span-6 h-64 sm:h-80"
-                  : idx % 5 === 0
-                  ? "md:col-span-7 h-64 sm:h-80"
-                  : idx % 5 === 1
-                  ? "md:col-span-5 h-64 sm:h-80"
-                  : "md:col-span-4 h-60 sm:h-68";
+                    ? "md:col-span-6 h-64 sm:h-80"
+                    : idx % 5 === 0
+                      ? "md:col-span-7 h-64 sm:h-80"
+                      : idx % 5 === 1
+                        ? "md:col-span-5 h-64 sm:h-80"
+                        : "md:col-span-4 h-60 sm:h-68";
 
               return (
                 <Reveal key={item.id} delay={(idx % 6) * 50} className={spanClass}>
@@ -782,16 +667,14 @@ export default function CampusLifePage() {
                     key={spec.id}
                     type="button"
                     onClick={() => setActiveHotspot(idx)}
-                    className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? "bg-[#020e25] text-white border-[#020e25] shadow-[4px_5px_0_#e4a83b] -translate-y-0.5"
-                        : "bg-white text-[#020e25] border-[#d8d4ca] hover:border-[#020e25]/40"
-                    }`}
+                    className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${isActive
+                      ? "bg-[#020e25] text-white border-[#020e25] shadow-[4px_5px_0_#e4a83b] -translate-y-0.5"
+                      : "bg-white text-[#020e25] border-[#d8d4ca] hover:border-[#020e25]/40"
+                      }`}
                   >
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-widest block mb-1 ${
-                        isActive ? "text-[#e4a83b]" : "text-[#62615d]"
-                      }`}
+                      className={`text-[10px] font-bold uppercase tracking-widest block mb-1 ${isActive ? "text-[#e4a83b]" : "text-[#62615d]"
+                        }`}
                     >
                       {spec.step}
                     </span>

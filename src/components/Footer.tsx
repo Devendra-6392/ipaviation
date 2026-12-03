@@ -40,10 +40,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand Info */}
           <div className="lg:col-span-4 flex flex-col gap-4">
-            <Link href="/" className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 w-fit shadow-sm">
+            <Link href="/" className="inline-flex items-center w-fit p-0 m-0 border-0">
               <img
                 alt="IP Aviation Solutions Inc."
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-14 sm:h-16 lg:h-[72px] w-auto object-contain border-0"
                 src="/images/logo.jpg"
               />
             </Link>
