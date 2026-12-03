@@ -21,12 +21,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Exactly 4 clean options
+  // Clean layman-friendly navigation options
   const navLinks = [
     { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
     { label: "Courses & Fleet", href: "/#programmes" },
     { label: "Gallery", href: "/campus-life" },
     { label: "Fees & Admissions", href: "/admissions" },
+    { label: "Contact Us", href: "/contact" },
   ];
 
   const isActive = (href: string) => {
@@ -66,7 +68,7 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onMouseEnter={() => setHoveredIdx(idx)}
-                className={`relative lg:px-4 xl:px-5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ease-out z-10 flex items-center gap-1.5 whitespace-nowrap ${active
+                className={`relative lg:px-3 xl:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ease-out z-10 flex items-center gap-1.5 whitespace-nowrap ${active
                     ? "text-white font-bold"
                     : "text-[#090909]/75 hover:text-[#090909]"
                   }`}

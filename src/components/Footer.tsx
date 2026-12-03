@@ -72,6 +72,9 @@ export default function Footer() {
               <Link href="/" className="hover:text-white transition-colors">
                 Home
               </Link>
+              <Link href="/about" className="hover:text-white transition-colors">
+                About Us
+              </Link>
               <Link href="/#programmes" className="hover:text-white transition-colors">
                 Training Courses
               </Link>
@@ -86,6 +89,9 @@ export default function Footer() {
               </Link>
               <Link href="/admissions" className="hover:text-white transition-colors">
                 Fees &amp; Admissions
+              </Link>
+              <Link href="/contact" className="hover:text-white transition-colors">
+                Contact Us
               </Link>
             </div>
           </div>
