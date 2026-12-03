@@ -1,8 +1,19 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { Lottie } from "lottie-react";
 import Reveal from "@/components/Reveal";
+import confettiAnimation from "@/animations/confetti-burst.json";
+import { openEnquiryModal } from "@/components/EnquiryModal";
+
+const maskSecondDigit = (formatted: string) => {
+  let digitCount = 0;
+  return formatted.replace(/[0-9]/g, (d) => {
+    digitCount += 1;
+    return digitCount === 2 ? "*" : d;
+  });
+};
 
 interface TrackPricing {
   total: number;
@@ -51,7 +62,7 @@ const TRACK_PRICING: Record<string, TrackPricing> = {
 const FAQ_ITEMS = [
   {
     q: "What is the official CPL + IR training fee and instalment schedule?",
-    a: "The CPL + IR training package ranges between USD 55,000 – 65,000 (confirmed in your written student agreement), payable in 3 instalments: 50% (USD 27,500–32,500) at enrolment, 25% (USD 13,750–16,250) at mid-programme, and 25% (USD 13,750–16,250) before final training/completion.",
+    a: "The CPL + IR training package ranges around USD 5*,000 – 6*,000 (exact figure finalised in your discussion and written student agreement), payable in 3 instalments: 50% (USD 2*,500–3*,500) at enrolment, 25% (USD 1*,750–1*,250) at mid-programme, and 25% before final training/completion.",
   },
   {
     q: "Are there any extra bank exchange charges for Indian cadets?",
@@ -81,14 +92,30 @@ export default function AdmissionsPage() {
   const [activeFaq, setActiveFaq] = useState<number>(0);
   const [fileNotice, setFileNotice] = useState<string>("");
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [confettiKey, setConfettiKey] = useState<number>(1);
+  const [showConfetti, setShowConfetti] = useState<boolean>(true);
+
+  useEffect(() => {
+    if (!showConfetti) return;
+    const timer = setTimeout(() => {
+      setShowConfetti(false);
+    }, 4800);
+    return () => clearTimeout(timer);
+  }, [showConfetti, confettiKey]);
+
+  const triggerConfetti = () => {
+    setConfettiKey((prev) => prev + 1);
+    setShowConfetti(true);
+  };
 
   const formatPrice = (usdAmount: number) => {
+    let raw = "$" + Math.round(usdAmount).toLocaleString();
     if (currency === "INR") {
-      return "₹" + Math.round(usdAmount * 83.5).toLocaleString("en-IN");
+      raw = "₹" + Math.round(usdAmount * 83.5).toLocaleString("en-IN");
     } else if (currency === "PHP") {
-      return "₱" + Math.round(usdAmount * 58.2).toLocaleString();
+      raw = "₱" + Math.round(usdAmount * 58.2).toLocaleString();
     }
-    return "$" + Math.round(usdAmount).toLocaleString();
+    return maskSecondDigit(raw);
   };
 
   const calculation = useMemo(() => {
@@ -150,6 +177,25 @@ export default function AdmissionsPage() {
 
   return (
     <div className="flex flex-col w-full bg-[#f7f4ed] text-[#090909]">
+      {/* FULL-SCREEN LOTTIE CONFETTI BURST FOR USD 3,000 DISCOUNT */}
+      {showConfetti && (
+        <div className="fixed inset-0 z-[95] pointer-events-none flex items-center justify-center overflow-hidden">
+          <Lottie
+            key={confettiKey}
+            src={confettiAnimation}
+            loop={false}
+            autoplay
+            className="w-full h-full"
+          />
+          <div className="absolute top-20 sm:top-24 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#090e1a]/95 text-white border-2 border-[#e4a83b] shadow-2xl flex items-center gap-2.5 animate-fadeIn whitespace-nowrap">
+            <span className="text-lg">🎉</span>
+            <span className="text-xs sm:text-sm font-bold tracking-wide">
+              <strong className="text-[#e4a83b]">USD 3,000 DISCOUNT</strong> Available on Post-CPL FI &amp; Hour Building!
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* ==========================================
           01. DARK NAVY BRIEFING HERO + 3-COLUMN FEE TICKET STRIP
           ========================================== */}
@@ -201,10 +247,10 @@ export default function AdmissionsPage() {
                 01 / CPL + IR Package
               </span>
               <div className="text-2xl sm:text-3xl font-bold tracking-tight mb-1">
-                USD 55,000 – 65,000
+                USD 5*,000 – 6*,000
               </div>
               <p className="text-xs font-medium opacity-85">
-                Final fee confirmed in your written student agreement.
+                Final fee decided after personal discussion &amp; written student agreement.
               </p>
             </div>
 
@@ -216,21 +262,55 @@ export default function AdmissionsPage() {
                 50% · 25% · 25%
               </div>
               <p className="text-xs text-[#a5aab8]">
-                $27.5k–$32.5k start • $13.75k–$16.25k mid • $13.75k–$16.25k final
+                $2*.5k–$3*.5k start • $1*.75k–$1*.25k mid • $1*.75k–$1*.25k final
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[#151b2b] border border-white/15 flex flex-col justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#e4a83b] block mb-1">
-                03 / Build Beyond CPL
+            <div className="p-6 rounded-2xl bg-gradient-to-br from-[#1f2942] to-[#090e1a] border-2 border-[#e4a83b] shadow-[0_0_30px_-8px_rgba(228,168,59,0.55)] flex flex-col justify-between relative overflow-hidden">
+              <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#e4a83b] text-[#020e25] text-[10px] font-extrabold uppercase tracking-wider">
+                Special Offer
               </span>
-              <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">
-                USD 3,000 Off
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#e4a83b] block mb-1">
+                  03 / Build Beyond CPL
+                </span>
+                <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#e4a83b] mb-1">
+                  USD 3,000 OFF
+                </div>
+                <p className="text-xs text-[#dcdad1] mb-3">
+                  Flat <strong className="text-white">USD 3,000 Discount</strong> for Flight Instructor (FI) &amp; hour building + zero bank exchange fees.
+                </p>
               </div>
-              <p className="text-xs text-[#a5aab8]">
-                Post-CPL Flight Instructor (FI) discount + no bank exchange charges.
+              <button
+                type="button"
+                onClick={() => {
+                  triggerConfetti();
+                  openEnquiryModal();
+                }}
+                className="w-full py-2 rounded-full bg-[#e4a83b] text-[#020e25] text-[11px] font-bold uppercase tracking-wider hover:bg-white transition-colors cursor-pointer"
+              >
+                🎉 Claim USD 3,000 Discount
+              </button>
+            </div>
+          </div>
+
+          {/* Curiosity Note explaining the * (2nd Digit) */}
+          <div className="mt-5 p-4 rounded-2xl bg-white/10 border border-[#e4a83b]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start sm:items-center gap-3">
+              <span className="px-2.5 py-1 rounded-lg bg-[#e4a83b] text-[#020e25] font-mono text-xs font-extrabold shrink-0">
+                5*,000
+              </span>
+              <p className="text-xs sm:text-sm text-[#dcdad1]">
+                <strong className="text-white">Why &ldquo;*&rdquo; on the 2nd digit?</strong> Tuition varies based on your personal discussion, intake batch, and scholarship eligibility — talk to our team to unlock your exact customised fee.
               </p>
             </div>
+            <button
+              type="button"
+              onClick={openEnquiryModal}
+              className="px-4 py-2 rounded-full bg-[#e4a83b] text-[#020e25] text-xs font-bold shrink-0 cursor-pointer hover:bg-white transition-colors"
+            >
+              Unlock Exact Fee →
+            </button>
           </div>
         </div>
       </section>
@@ -240,7 +320,7 @@ export default function AdmissionsPage() {
           ========================================== */}
       <div className="w-full bg-[#e4a83b] text-[#020e25] py-3.5 border-b border-[#020e25] overflow-hidden">
         <div className="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap">
-          <span>CPL + IR Package: USD 55,000 – 65,000</span>
+          <span>CPL + IR Package: USD 5*,000 – 6*,000</span>
           <span>✳</span>
           <span>50% / 25% / 25% Instalment Plan</span>
           <span>✳</span>
@@ -248,7 +328,7 @@ export default function AdmissionsPage() {
           <span>✳</span>
           <span>USD 3,000 Post-CPL FI Discount</span>
           <span>✳</span>
-          <span>CPL + IR Package: USD 55,000 – 65,000</span>
+          <span>CPL + IR Package: USD 5*,000 – 6*,000</span>
           <span>✳</span>
           <span>50% / 25% / 25% Instalment Plan</span>
           <span>✳</span>
@@ -344,7 +424,7 @@ export default function AdmissionsPage() {
                   <div className="space-y-2.5">
                     {[
                       { val: "laoag_and_mamburao", label: "Laoag + Mamburao (Standard)" },
-                      { val: "laoag_only", label: "Laoag Int'l Dedicated (+$1,500)" },
+                      { val: "laoag_only", label: "Laoag Int'l Dedicated (+$1,*00)" },
                     ].map((opt) => (
                       <button
                         key={opt.val}
@@ -369,7 +449,7 @@ export default function AdmissionsPage() {
                   <div className="space-y-2.5">
                     {[
                       { val: "twin_dorm", label: "Twin-Share AC Room (Included)" },
-                      { val: "private_suite", label: "Private Officer Suite (+$3,400)" },
+                      { val: "private_suite", label: "Private Officer Suite (+$3,*00)" },
                     ].map((opt) => (
                       <button
                         key={opt.val}
@@ -439,9 +519,12 @@ export default function AdmissionsPage() {
               <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1">
                 {formatPrice(calculation.grandTotal)}
               </div>
-              <p className="text-xs text-[#a5aab8] mb-6">
+              <p className="text-xs text-[#a5aab8] mb-3">
                 {calculation.label} • {calculation.housingLabel}
               </p>
+              <div className="p-2.5 rounded-xl bg-[#151b2b] border border-[#e4a83b]/30 text-[11px] text-[#dcdad1] mb-4">
+                <strong className="text-[#e4a83b]">* Flexible Digit:</strong> Final amount is confirmed during your personal discussion with our Admissions Board.
+              </div>
 
               <div className="space-y-2.5 py-4 border-y border-white/15 text-xs">
                 <div className="flex justify-between">
